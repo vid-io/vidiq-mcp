@@ -189,7 +189,7 @@ openclaw skills list
 ```
 
 Review the requested capabilities before accepting. Confirm that inspection lists `skills` and
-`mcpServers`, and that the skill list includes the 14 `vidiq-` workflows.
+`mcpServers`, and that the skill list includes `vidiq-get-started`.
 Register the server for OpenClaw's login command, then authorize your vidIQ account:
 
 ```bash
@@ -233,7 +233,7 @@ hermes mcp add vidiq --url https://mcp.vidiq.com/mcp --auth oauth
 ```
 
 Complete vidIQ authorization in your browser, then start a new session and ask Hermes to use
-vidIQ Get Started. The plugin installs all 14 workflows; the separate MCP connection provides
+vidIQ Get Started. The plugin installs the guided workflows; the separate MCP connection provides
 the live tools. A vidIQ account is required, and hosted tools may consume credits.
 
 Check the connection with `hermes mcp test vidiq`. If already configured, sign in again or switch
