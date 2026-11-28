@@ -27,8 +27,8 @@ guide's routing table maps creator wording to each skill.
 
 Read [Discovery evidence](../references/discovery-evidence.md) when evaluating recurring discovery
 patterns, and [Job lifecycle](../references/job-lifecycle.md) before asynchronous work. The agent
-guide lists the rules for tools without a workflow: earnings, clips and uploads, media generation,
-bookmarks, and deprecated aliases.
+guide lists the rules for tools without a workflow: channel audit, earnings, clips and uploads,
+media generation, bookmarks, and deprecated aliases.
 
 For media generation, confirm the relevant source, likeness, and speaker rights; preserve
 attribution. Reuse rights already established for the supplied assets. Voice cloning requires

@@ -3,7 +3,7 @@
 > Official vidIQ MCP plugin for YouTube creators. Bring live YouTube analytics, keyword research,
 > outlier and trending videos, competitor channels, comments, transcripts, title and thumbnail scoring,
 > and Instagram and TikTok short-form research into ChatGPT, Claude, Codex, Cursor, Gemini CLI, GitHub
-> Copilot, Grok Build, Hermes Agent, and OpenClaw, with 15 guided creator workflows.
+> Copilot, Grok Build, Hermes Agent, and OpenClaw, with guided creator workflows.
 
 The service endpoint is https://mcp.vidiq.com/mcp and uses browser-based vidIQ authorization in
 compatible clients. This repository contains public plugin manifests, connection metadata, and
@@ -50,7 +50,6 @@ workflow guidance for the hosted service.
 - [YouTube SEO](skills/vidiq-youtube-seo/SKILL.md): Keyword research, search demand, tags, descriptions, title angles
 - [Trend Radar](skills/vidiq-trend-radar/SKILL.md): Which trends are urgent, durable, mature, or misleading
 - [Competitor Watchlist](skills/vidiq-competitor-watchlist/SKILL.md): Find competitors and manage the tracked list
-- [Channel Audit](skills/vidiq-channel-audit/SKILL.md): 30-, 60-, or 90-day channel analytics review
 - [New Upload Review](skills/vidiq-new-upload-review/SKILL.md): Triage a fresh upload against the channel's curve
 - [Retention Analysis](skills/vidiq-retention-analysis/SKILL.md): Where and why viewers drop off
 - [Comment Insights](skills/vidiq-comment-insights/SKILL.md): What viewers ask and want, with identities removed
@@ -64,7 +63,7 @@ workflow guidance for the hosted service.
 
 Keyword research, YouTube search, trending videos, outliers, similar videos and channels, channel
 stats and growth, video stats and title or thumbnail change history, transcripts, comments and
-niche-wide comment insights, earnings estimates, audience retention and channel analytics, own-video
+niche-wide comment insights, earnings estimates, channel audits, audience retention and channel analytics, own-video
 listing, title and thumbnail scoring and generation, script preparation and length checks, chapters, comment reply drafts,
 competitor tracking, bookmarks, approved updates to owned videos, media
 production (clips, uploads, b-roll, compose, music, voiceover, video), Instagram and TikTok

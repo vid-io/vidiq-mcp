@@ -156,7 +156,8 @@ recovery are part of Get Started. Version 0.2.0 adds `/vidiq:vidiq-youtube-seo`,
 hosted tools: niche-wide comment insights and reply drafts, chapters, title and thumbnail change
 history, own-video listing, earnings estimates, bookmarks, and YouTube channel connection. It also
 folds Packaging Comparison into Packaging Studio as a compare mode and shortens every skill
-description so the full list fits in Codex and ChatGPT.
+description so the full list fits in Codex and ChatGPT. Version 0.2.8 removes Channel Audit; the
+hosted `vidiq_youtube_channel_audit` tool runs the audit directly.
 
 #### Grok Build
 
@@ -188,7 +189,7 @@ openclaw skills list
 ```
 
 Review the requested capabilities before accepting. Confirm that inspection lists `skills` and
-`mcpServers`, and that the skill list includes the 15 `vidiq-` workflows.
+`mcpServers`, and that the skill list includes `vidiq-get-started`.
 Register the server for OpenClaw's login command, then authorize your vidIQ account:
 
 ```bash
@@ -232,7 +233,7 @@ hermes mcp add vidiq --url https://mcp.vidiq.com/mcp --auth oauth
 ```
 
 Complete vidIQ authorization in your browser, then start a new session and ask Hermes to use
-vidIQ Get Started. The plugin installs all 15 workflows; the separate MCP connection provides
+vidIQ Get Started. The plugin installs the guided workflows; the separate MCP connection provides
 the live tools. A vidIQ account is required, and hosted tools may consume credits.
 
 Check the connection with `hermes mcp test vidiq`. If already configured, sign in again or switch
@@ -437,7 +438,6 @@ request.
 
 | Workflow | Best for | Say |
 | --- | --- | --- |
-| [Channel Audit](skills/vidiq-channel-audit/SKILL.md) | Audit 30–90 days of channel performance and prioritize the next actions. | “Why did my views drop this month?” |
 | [New Upload Review](skills/vidiq-new-upload-review/SKILL.md) | Compare a new upload with the channel's normal curve before deciding whether to wait or intervene. | “I uploaded yesterday and it's underperforming. Change the thumbnail or wait?” |
 | [Retention Analysis](skills/vidiq-retention-analysis/SKILL.md) | Align retention changes with transcript, scenes, and comments to find moments worth improving. | “Where do viewers drop off in this video?” |
 | [Comment Insights](skills/vidiq-comment-insights/SKILL.md) | Turn recurring, de-identified viewer language into hooks, briefs, titles, and audience insight. | “What questions keep coming up in my comments?” |
@@ -467,7 +467,7 @@ verification, and your approval of the exact change.
 | Ideas and outliers | `vidiq_outliers`, `vidiq_similar_videos`, `vidiq_similar_thumbnails`, `vidiq_instagram_tiktok_outlier_search` | all |
 | Channels and competitors | `vidiq_channel_search`, `vidiq_channel_stats`, `vidiq_get_channels_by_ids`, `vidiq_similar_channels`, `vidiq_channel_videos`, *`vidiq_list_competitors`*, *`vidiq_update_competitors`* | all |
 | Video evidence | `vidiq_get_videos_by_ids`, `vidiq_video_stats`, `vidiq_video_change_history`, `vidiq_video_transcript`, `vidiq_video_comments`, `vidiq_comment_insights` (async), `vidiq_video_watch` (async), `vidiq_watch_shortform_content` (async), `vidiq_video_earnings_estimate`, `vidiq_earnings_calculate` | all except `vidiq_comment_insights` |
-| Private analytics (authorized channel) | `vidiq_channel_analytics`, `vidiq_channel_performance_trends`, `vidiq_subscriber_insights`, `vidiq_user_videos` | all |
+| Private analytics (authorized channel) | `vidiq_youtube_channel_audit` (async; public-only for other channels), `vidiq_channel_analytics`, `vidiq_channel_performance_trends`, `vidiq_subscriber_insights`, `vidiq_user_videos` | all |
 | Titles, thumbnails, chapters, and comment replies | `vidiq_generate_titles`, `vidiq_score_title`, `vidiq_generate_thumbnail` (async), `vidiq_refine_thumbnail` (async), `vidiq_score_thumbnail`, `vidiq_generate_video_chapters` (async), `vidiq_generate_comment_replies` | all except `vidiq_generate_thumbnail`, `vidiq_refine_thumbnail`, `vidiq_generate_video_chapters`, `vidiq_generate_comment_replies` |
 | Script preparation and spoken length | *`vidiq_before_scripts_outlines_and_edits`*, *`vidiq_before_stating_script_length`* | Check the connected client's tool list |
 | Changes to your channel (owner access, approval required) | `vidiq_update_video`, `vidiq_update_video_thumbnail` | none |

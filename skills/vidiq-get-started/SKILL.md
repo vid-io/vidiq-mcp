@@ -54,7 +54,8 @@ After setup, use the creator's stated decision. If it is unclear, ask one compac
 - **Package an existing idea or video:** `vidiq-packaging-studio`.
 - **Discover an idea:** `vidiq-video-ideas`; feed its concept cards into packaging for an
   end-to-end request.
-- **Review performance:** `vidiq-channel-audit`, or `vidiq-new-upload-review` for a recent upload.
+- **Review performance:** the `vidiq_youtube_channel_audit` tool for the whole channel, or
+  `vidiq-new-upload-review` for a recent upload.
 - **Change something on YouTube:** `vidiq-video-metadata` for a video's details or thumbnail.
 - **Prepare or publish social posts:** `vidiq-publishing`, also for saved drafts and delivery.
 

@@ -1,6 +1,6 @@
 ---
 name: vidiq-new-upload-review
-description: Triage a just-published YouTube video or Short against the channel's own curve at the same publication age and decide whether to wait, investigate, or change packaging. Use when a creator says 'I just uploaded', 'my new video is not getting views or impressions', 'is my latest video flopping', 'my Shorts are getting 0 views', or 'should I change the thumbnail or title'.
+description: Triage a just-published YouTube video or Short against the channel's own curve at the same publication age and decide whether to wait, investigate, or change packaging. Use when a creator says 'I just uploaded', 'my new video is not getting views or impressions', 'is my latest video flopping', 'my Shorts are getting 0 views', or 'should I change the thumbnail or title'. One upload only; a whole-channel review is the vidiq_youtube_channel_audit tool.
 ---
 
 # vidIQ New Upload Review
@@ -9,8 +9,8 @@ Read [Live surface notes](references/live-surface-notes.md) first, even when usi
 
 Judge a new upload against the channel's performance at the same publication age. Recommend
 whether to hold, inspect, or prepare a packaging change; do not change YouTube metadata/settings.
-For whole-channel trends switch to `vidiq-channel-audit`; apply an approved change through
-`vidiq-video-metadata`.
+For whole-channel trends use the `vidiq_youtube_channel_audit` tool; apply an approved change
+through `vidiq-video-metadata`.
 
 ## Compare the trajectory
 
