@@ -28,7 +28,6 @@ vidIQ account.
 | Keywords, search volume, tags, description, YouTube SEO | `vidiq-youtube-seo` |
 | What's trending, is this trend worth it, timing | `vidiq-trend-radar` |
 | Who are my competitors, similar channels, watchlist changes | `vidiq-competitor-watchlist` |
-| How is my channel doing, views dropped, 30-, 60-, or 90-day review | `vidiq-channel-audit` |
 | I just uploaded and it is underperforming | `vidiq-new-upload-review` |
 | Where viewers drop off, retention, watch time | `vidiq-retention-analysis` |
 | What viewers say or want in the comments, niche-wide audience requests, draft a comment reply | `vidiq-comment-insights` |
@@ -54,6 +53,11 @@ claims, and [Job lifecycle](references/job-lifecycle.md) before asynchronous wor
 
 Tools with no workflow of their own, and the rule for each:
 
+- **Channel audit:** for "how is my channel doing", "views or subscribers dropped", a 30-, 60-, or
+  90-day review, or "audit my channel", call `vidiq_youtube_channel_audit`, then
+  `vidiq_job_poll` with the returned `mcpJobId` until the written audit returns. If no channel is
+  named, pick the connected one with `vidiq_user_channels` or ask. Channels not connected to
+  vidIQ get only the public half. Answer metric follow-ups with `vidiq_channel_analytics`.
 - **Earnings:** `vidiq_earnings_calculate` is a what-if calculator (`subject`, `monthlyViews`,
   `category`, `format`); `vidiq_video_earnings_estimate` prices one real video. Both are estimates
   that assume a monetized channel.

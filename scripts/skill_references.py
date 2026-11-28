@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = frozenset(
     f"vidiq-{name}"
     for name in (
-        "channel-audit", "comment-insights", "competitor-watchlist", "get-started",
+        "comment-insights", "competitor-watchlist", "get-started",
         "new-upload-review", "next-video-planner", "packaging-studio", "publishing",
         "retention-analysis", "shorts-inspiration", "trend-radar",
         "video-breakdown", "video-ideas", "video-metadata", "youtube-seo",
