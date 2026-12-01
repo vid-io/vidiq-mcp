@@ -49,9 +49,8 @@ Decide from what the creator just asked:
 - **They want to mark, note, or point at changes**: open the review now.
 - **You just delivered a cut they asked for, or showed them a finished one, and they asked for
   nothing else**: end the reply by offering the review once, in one short sentence. For a cut
-  that is a local file, say in that sentence that a review needs the file on vidIQ. In Claude
-  Code or a terminal, where no player shows, say they would leave the notes in the Claude or
-  ChatGPT app and you would apply them here.
+  that is a local file, say in that sentence that a review needs the file on vidIQ. This holds
+  in the Claude and ChatGPT apps and in Claude Code alike.
 - **They answer a cut with another take, a change they describe, a request for your opinion, or
   to publish**: do that, and do not mention a review.
 - **They want a change but not where** ("the middle drags"): make it when the footage or their

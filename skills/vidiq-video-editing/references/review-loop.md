@@ -34,11 +34,12 @@ each note with Enter and tells you when they are done. Then read the notes once 
 `vidiq_review_notes`. When the result is empty, call once more; if it is still empty, say no
 notes are saved. Never ask them to submit again.
 
-The player shows in apps that draw vidIQ's widgets, such as the Claude and ChatGPT apps. Claude
-Code in a terminal draws none, and the result carries no link. There, open the review, then
-give the creator the `reviewId` and one line to paste into the Claude or ChatGPT app with vidIQ
-connected: "Open my vidIQ review <reviewId>". They leave the notes there and tell you here when
-they are done; read the notes here with `vidiq_review_notes`.
+The player shows in apps that draw vidIQ's widgets: the Claude and ChatGPT apps, including
+Claude Code inside the Claude app. A plain terminal draws nothing, and the result carries no
+link. You cannot see which one the creator is in, so after opening a review from Claude Code
+add one line: if no player appeared, they paste "Open my vidIQ review <reviewId>" into the
+Claude or ChatGPT app with vidIQ connected, leave the notes there, and tell you here when they
+are done. Read the notes here with `vidiq_review_notes` either way.
 
 ## Next version
 
