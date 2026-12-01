@@ -1,6 +1,6 @@
 ---
 name: vidiq-video-editing
-description: Edit a creator's own video with whatever editor is at hand, then let them mark changes on the cut. Covers rough cuts, trims, removing pauses, filler and retakes, tightening pace, recutting for Shorts or Reels, and applying their change notes as the next version. Use when asked 'edit this video', 'cut the dead air', 'make a rough cut', 'tighten this cut', 'I want to mark what to change', 'leave notes on my cut', or 'I left notes, fix it'. Works beside any editing tool or skill already in use and adds a vidIQ review player for frame-accurate notes. Script and title edits belong to vidiq-packaging-studio; a published video's performance to vidiq-new-upload-review. Not for your opinion of a video.
+description: Edit a creator's own video with whatever editor is at hand (rough cuts, trims, removing pauses, filler and retakes, tightening pace, recutting for Shorts or Reels), and apply the change notes they left on a cut as its next version. Use when asked 'edit this video', 'cut the dead air', 'make a rough cut', 'tighten this cut', 'I want to mark what to change', 'leave notes on my cut', or 'I left notes, fix it'. Any editing tool or skill already in use decides the edit. Not for script or title edits (vidiq-packaging-studio), a published video's performance (vidiq-new-upload-review), an opinion of a video, another take, or publishing.
 ---
 
 # vidIQ Video Editing
@@ -34,9 +34,8 @@ review and the notes parts below.
   descriptions decide when a cost needs confirming.
 - Add no review step before the cut is delivered: no review upload, account check, or setup.
 
-With no editing workflow in play, cut with the tools this session has. For spoken footage
-(pauses, filler, retakes, a rough cut), read [Cut decisions](references/cut-decisions.md) before
-planning. For anything else, the request and the editor's own rules are the guide.
+With no editing workflow in play, cut with the tools this session has, as you would without this
+skill. The request and the editor's own rules are the guide.
 
 ## Let the creator mark the cut
 
@@ -50,17 +49,19 @@ Decide from what the creator just asked:
 - **They want to mark, note, or point at changes**: open the review now.
 - **You just delivered a cut they asked for, or showed them a finished one, and they asked for
   nothing else**: end the reply by offering the review once, in one short sentence. For a cut
-  that is a local file, say in that sentence that the review uploads it to vidIQ.
+  that is a local file, say in that sentence that a review needs the file on vidIQ. In Claude
+  Code or a terminal, where no player shows, say they would leave the notes in the Claude or
+  ChatGPT app and you would apply them here.
 - **They answer a cut with another take, a change they describe, a request for your opinion, or
   to publish**: do that, and do not mention a review.
 - **They want a change but not where** ("the middle drags"): make it when the footage or their
-  workflow lets you locate it. Only when you must ask where, ask, and add that they can mark the
-  spot in a review.
+  workflow lets you locate it. Only when you must ask where, ask one question. For a vidIQ job's
+  video, do not mention a review. For a cut of their own, the question may end with "or mark the spot in
+  a review".
 
 Offer once per video, not again for its later versions. A tool result that tells you to offer a
 review is this same offer: follow its wording, once. Skip the offer when the creator already saw
-or declined one, and in a client that cannot show the player. Never open a review the creator
-did not ask for or accept. Only the signed-in creator can leave notes in it.
+or declined one. Never open a review the creator did not ask for or accept. Only the signed-in creator can leave notes in it.
 
 ## Apply the notes
 

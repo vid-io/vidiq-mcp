@@ -36,7 +36,7 @@ vidIQ account.
 | Update a video's title, description, tags, chapters, schedule, or thumbnail | `vidiq-video-metadata` |
 | Shorts ideas from Reels and TikTok | `vidiq-shorts-inspiration` |
 | Post, cross-post, tweet, save or edit a social draft, schedule posts, check delivery | `vidiq-publishing` |
-| Edit, cut, trim, or tighten a video; mark changes on a cut; apply review notes | `vidiq-video-editing` |
+| Mark changes on a cut, apply review notes, or edit a video when the creator has no editor of their own | `vidiq-video-editing` |
 
 For end-to-end "find an idea and package it" requests, run `vidiq-video-ideas` first and feed its
 concept cards into `vidiq-packaging-studio`. When the creator already has a script draft, a rough idea
@@ -46,8 +46,9 @@ studio stage; its compare section handles distinct creative directions. Apply ap
 owned video only through `vidiq-video-metadata`. New posts across connected accounts use
 `vidiq-publishing`, including regular Instagram Reels; its platform reference covers
 Trial Reels and AI labels. A status request enters that workflow at delivery, without drafting.
-A video edit, or notes on a cut, uses `vidiq-video-editing`: it keeps the creator's own editor and
-adds the review player.
+Notes on a cut, and an edit when the creator has no editor of their own, use
+`vidiq-video-editing`: the creator's own editing skill or tool always decides the edit, and the
+review player opens only after the creator asks or accepts.
 
 ## Calls without a dedicated workflow
 

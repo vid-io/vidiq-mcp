@@ -34,10 +34,11 @@ each note with Enter and tells you when they are done. Then read the notes once 
 `vidiq_review_notes`. When the result is empty, call once more; if it is still empty, say no
 notes are saved. Never ask them to submit again.
 
-The player shows in apps that draw vidIQ's widgets, such as Claude and ChatGPT. A client that
-draws none, such as a plain terminal, shows nothing: do not offer a review there. When the
-creator asks for one anyway, open it and give them the `reviewId` to reopen in an app that shows
-the player.
+The player shows in apps that draw vidIQ's widgets, such as the Claude and ChatGPT apps. Claude
+Code in a terminal draws none, and the result carries no link. There, open the review, then
+give the creator the `reviewId` and one line to paste into the Claude or ChatGPT app with vidIQ
+connected: "Open my vidIQ review <reviewId>". They leave the notes there and tell you here when
+they are done; read the notes here with `vidiq_review_notes`.
 
 ## Next version
 
