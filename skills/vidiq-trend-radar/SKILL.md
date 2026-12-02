@@ -9,7 +9,8 @@ Read [Live surface notes](references/live-surface-notes.md) first, even when usi
 
 Separate current velocity, channel-relative breakout, durable demand, and creator accessibility.
 Recommend timing from evidence and production lead time. Switch to `vidiq-youtube-seo` for keyword
-volume and tags, and to `vidiq-next-video-planner` for a ranked next-video choice.
+volume and tags, to `vidiq-niche-research` for whether a niche is worth entering, and to
+`vidiq-next-video-planner` for a ranked next-video choice.
 
 ## Gather a bounded evidence set
 

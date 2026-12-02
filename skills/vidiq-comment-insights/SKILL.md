@@ -32,7 +32,7 @@ videos, research a whole niche, or draft replies, as the request requires.
    `minLikes`. Like filtering can leave a page short or empty while more pages remain.
    Filter dates locally; undated comments have unknown recency.
 5. Use representative `vidiq_video_transcript` results only when useful; `transcription` is
-   untimed creator language, not viewer evidence.
+   creator language (preserve timestamps only if returned), not viewer evidence.
 
 ## Research a niche instead of named videos
 
@@ -72,6 +72,11 @@ Count support by videos: N of M with usable sampled comments, with M out of all 
 Multiple replies in one thread are not independent video support. Preserve per-video caps,
 returned/retained threads and replies, exclusions, and date coverage. Empty, disabled, or missing
 comments are coverage gaps, not absence of audience concerns.
+
+When the sample includes both own-channel and similar-channel videos, count the two groups
+separately. Mark a theme found only on similar channels as **not observed in the sampled
+own-channel comments**; that is a sample or coverage gap, not proof the topic was never raised.
+Treat comment likes as a secondary signal alongside video-count support, never a replacement.
 
 Use `vidiq_keyword_research` only to test a requested or decision-relevant search-demand
 hypothesis; conversational phrasing does not establish search intent. Do not infer demographics

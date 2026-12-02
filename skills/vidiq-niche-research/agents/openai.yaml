@@ -1,0 +1,12 @@
+interface:
+  display_name: "vidIQ Niche Research"
+  short_description: "Find and validate YouTube niche opportunities"
+  default_prompt: "Use $vidiq-niche-research to tell me whether [niche] is worth starting a channel in, with the evidence and the strongest reason not to."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "vidiq"
+      description: "Live creator intelligence from vidIQ"
+      transport: "streamable_http"
+      url: "https://mcp.vidiq.com/mcp"

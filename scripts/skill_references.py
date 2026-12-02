@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = frozenset(
     f"vidiq-{name}"
     for name in (
-        "comment-insights", "competitor-watchlist", "get-started",
-        "new-upload-review", "next-video-planner", "packaging-studio", "publishing",
-        "retention-analysis", "shorts-inspiration", "trend-radar",
+        "channel-playbook", "comment-insights", "competitor-watchlist", "get-started",
+        "new-upload-review", "next-video-planner", "niche-research", "packaging-studio",
+        "publishing", "retention-analysis", "shorts-inspiration", "trend-radar",
         "video-breakdown", "video-ideas", "video-metadata", "youtube-seo",
     )
 )
@@ -22,8 +22,8 @@ SHARED_REFERENCES = {
     "discovery-evidence.md": frozenset(
         f"vidiq-{name}"
         for name in (
-            "comment-insights", "competitor-watchlist", "next-video-planner",
-            "packaging-studio", "shorts-inspiration",
+            "channel-playbook", "comment-insights", "competitor-watchlist",
+            "next-video-planner", "niche-research", "packaging-studio", "shorts-inspiration",
             "trend-radar", "video-breakdown", "video-ideas", "youtube-seo",
         )
     ),

@@ -68,8 +68,8 @@ claim a visual winner before inspecting renders.
 
 Return the requested script work, titles, thumbnail directions, edited assets, or critique, with the rationale
 and material limitations. Include source-to-adaptation reasoning when references informed the
-work. For executed tools, report generated URLs or pending job IDs, relevant scores and their
-context.
+work, keeping references observed in the niche apart from untested cross-niche hypotheses. For
+executed tools, report generated URLs or pending job IDs, relevant scores and their context.
 
 Omit unused stages and empty report sections. Include a comparison table or iteration log
 only when requested or useful to understand work actually performed.

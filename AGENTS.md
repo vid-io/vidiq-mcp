@@ -25,9 +25,11 @@ vidIQ account.
 | Connect vidIQ, a YouTube channel, or a social account, check channels or credits, fix errors, recover a job | `vidiq-get-started` |
 | What should I post next for my channel | `vidiq-next-video-planner` |
 | Video ideas, what's working in my niche, outliers | `vidiq-video-ideas` |
+| Find a niche, is this niche worth starting, faceless or small-channel niche opportunities, compare niches | `vidiq-niche-research` |
 | Keywords, search volume, tags, description, YouTube SEO | `vidiq-youtube-seo` |
 | What's trending, is this trend worth it, timing | `vidiq-trend-radar` |
 | Who are my competitors, similar channels, watchlist changes | `vidiq-competitor-watchlist` |
+| Study how a channel works, what formats work for a channel, a channel's content strategy or playbook | `vidiq-channel-playbook` |
 | I just uploaded and it is underperforming | `vidiq-new-upload-review` |
 | Where viewers drop off, retention, watch time | `vidiq-retention-analysis` |
 | What viewers say or want in the comments, niche-wide audience requests, draft a comment reply | `vidiq-comment-insights` |
@@ -45,6 +47,11 @@ studio stage; its compare section handles distinct creative directions. Apply ap
 owned video only through `vidiq-video-metadata`. New posts across connected accounts use
 `vidiq-publishing`, including regular Instagram Reels; its platform reference covers
 Trial Reels and AI labels. A status request enters that workflow at delivery, without drafting.
+
+`vidiq-channel-playbook` studies a public channel's formats, hits, and hooks from public evidence.
+Channel health questions, such as "audit my channel", "how is my channel doing", or a views drop,
+stay with the channel audit below. `vidiq-niche-research` judges whether a niche is worth entering;
+short-lived trends stay with `vidiq-trend-radar`.
 
 ## Calls without a dedicated workflow
 
