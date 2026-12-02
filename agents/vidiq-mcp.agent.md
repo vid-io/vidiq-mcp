@@ -21,9 +21,9 @@ from channel performance and demand evidence, `vidiq-youtube-seo` for keywords, 
 descriptions, `vidiq-video-breakdown` for any public video by URL, and `vidiq-video-metadata` to
 apply an approved change to an owned video. Use `vidiq-publishing` to adapt supplied content,
 prepare drafts across connected accounts, publish approved versions, or check delivery. Use
-`vidiq-video-editing` to open a cut for the creator's frame-accurate notes, apply those notes, or
-edit a video when the creator has no editor of their own. The agent
-guide's routing table maps creator wording to each skill.
+`vidiq-video-editing` for any edit to a video, alongside the creator's own editing skill or tool
+when they have one, and to open a cut for the creator's frame-accurate notes or apply those
+notes. The agent guide's routing table maps creator wording to each skill.
 
 ## Handle calls without a dedicated skill
 

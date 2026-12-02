@@ -451,7 +451,7 @@ request.
 | [Packaging Studio](skills/vidiq-packaging-studio/SKILL.md) | Develop or compare titles and thumbnails from a concept, script draft, or published video. Draft or edit scripts, outlines, and hooks using the creator's voice and check the spoken length. | “Write five titles and a thumbnail idea for this video.” |
 | [Video Metadata](skills/vidiq-video-metadata/SKILL.md) | Apply an approved title, description, tags, schedule, or thumbnail change to a video you own, with a snapshot and readback. | “Update my video with this title and these tags.” |
 | [Shorts Inspiration](skills/vidiq-shorts-inspiration/SKILL.md) | Study short-form content patterns and develop original YouTube Shorts ideas. | “What's working on TikTok in my niche that I could adapt for Shorts?” |
-| [Video Editing](skills/vidiq-video-editing/SKILL.md) | Edit a video with the editor you already use. When you ask, mark changes on exact frames in a review player and get your notes applied as the next version. | “Cut the dead air from this take, then let me mark what to change.” |
+| [Video Editing](skills/vidiq-video-editing/SKILL.md) | Edit a video with the editor you already use, or with vidIQ's tools. After a cut, mark changes on exact frames in a review player and get your notes applied as the next version. | “Cut the dead air from this take, then let me mark what to change.” |
 | [Publishing](skills/vidiq-publishing/SKILL.md) | Adapt supplied content for connected social accounts, review drafts, publish or schedule approved versions, and track delivery. | “Prepare this clip for Reels, TikTok, and Shorts tomorrow, and show me the drafts.” |
 
 ## Tools the workflows use

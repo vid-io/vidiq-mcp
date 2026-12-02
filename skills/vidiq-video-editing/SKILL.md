@@ -1,6 +1,6 @@
 ---
 name: vidiq-video-editing
-description: Edit a creator's own video with whatever editor is at hand (rough cuts, trims, removing pauses, filler and retakes, tightening pace, recutting for Shorts or Reels), and apply the change notes they left on a cut as its next version. Use when asked 'edit this video', 'cut the dead air', 'make a rough cut', 'tighten this cut', 'I want to mark what to change', 'leave notes on my cut', or 'I left notes, fix it'. Any editing tool or skill already in use decides the edit. Not for script or title edits (vidiq-packaging-studio), a published video's performance (vidiq-new-upload-review), an opinion of a video, another take, or publishing.
+description: Use this skill whenever a creator wants to edit a video. It covers any change to the footage, such as cuts, trims, removing pauses, clips, Shorts or Reels recuts, captions, music, and voiceover, including follow-up changes to a cut. Load it together with the creator's own editing skill when they have one. Theirs makes the cut, and this one only adds an optional offer of vidIQ's review player after the cut is delivered.
 ---
 
 # vidIQ Video Editing
@@ -9,7 +9,7 @@ Enter at the part the request is in. A review is never an automatic next step.
 
 | Request | Start here |
 | --- | --- |
-| Edit, cut, trim, tighten, or recut a video | [Keep the creator's editor](#keep-the-creators-editor) |
+| Any edit to a video: cuts, trims, recuts, clips, captions, music, voiceover | [Keep the creator's editor](#keep-the-creators-editor) |
 | Mark, note, or give feedback on a cut | [Let the creator mark the cut](#let-the-creator-mark-the-cut) |
 | "I left notes", "I'm done", or apply feedback | [Apply the notes](#apply-the-notes) |
 
@@ -23,17 +23,21 @@ needs no vidIQ read, call, or confirmation.
 The creator's setup decides how the cut is made. When this session already has an editing
 workflow (their own skill or agent, an editor they named, a script, a render pipeline, or
 another tool), follow it for every editing decision and step. This skill then adds only the
-review and the notes parts below.
+review and the notes parts below. Their rules for the reply stand too: when their workflow limits
+the reply to named contents ("reply with only..."), or rules out suggestions or other tools or
+services, leave the review offer out.
 
 - Do not replace their tools, re-plan an edit they already specified, or redo a finished cut.
 - Do not move an edit from the creator's own tools to vidIQ's hosted ones because this skill
   loaded.
 - A video vidIQ made or hosts does not choose the editor: the creator's workflow still does.
-- When the creator asks for a vidIQ tool, or the video is one vidIQ made and this session has no
-  other editing workflow, use vidIQ's tools (`vidiq_edit_media`, `vidiq_compose`,
-  `vidiq_generate_clips`) as their own descriptions say and finish the job. A free step a tool
-  asks for, such as an import, needs no approval. This skill adds no cost rule: the tools' own
-  descriptions decide when a cost needs confirming.
+- When the creator asks for a vidIQ tool, or you choose one because it fits the request, use it
+  as its own description says and finish the job:
+  `vidiq_edit_media` for trims, `vidiq_generate_clips` for clips from a long video, and
+  `vidiq_compose` for captions, music, and voiceover, with `vidiq_generate_music` and
+  `vidiq_voiceover_generate` for the audio. A free step a tool asks for, such as an import,
+  needs no approval. Cost approval follows the Live surface notes and the tools'
+  own descriptions.
 - Add no review step before the cut is delivered: no review upload, account check, or setup.
 
 With no editing workflow in play, cut with the tools this session has, as you would without this
@@ -50,9 +54,9 @@ Decide from what the creator just asked:
 
 - **They want to mark, note, or point at changes**: open the review now.
 - **You just delivered a cut they asked for, or showed them a finished one, and they asked for
-  nothing else**: end the reply by offering the review once, in one short sentence. For a cut
-  that is a local file, say in that sentence that a review needs the file on vidIQ. This holds
-  in the Claude and ChatGPT apps and in Claude Code alike.
+  nothing else**: end the reply by offering the review once, in one or two short sentences, unless
+  their workflow's reply rules leave it out. For a cut that is a local file, say there that a
+  review needs the file on vidIQ.
 - **They answer a cut with another take, a change they describe, a request for your opinion, or
   to publish**: do that, and do not mention a review.
 - **They want a change but not where** ("the middle drags"): make it when the footage or their
@@ -102,8 +106,8 @@ calls.
   - A public HTTPS link or a shared Drive link: pass it as `url`.
   - A file on a machine where you can run shell commands with internet access: use `localFile`,
     run the returned command once, then call `vidiq_video_upload` again with the `uploadId`.
-  - A chat attachment or a sandbox that cannot reach vidIQ storage: ask for a link, or show the
-    upload picker when the client has one.
+  - A chat attachment: in ChatGPT pass it as `file`. Elsewhere, or from a sandbox that cannot
+    reach vidIQ storage, ask for a link, or show the upload picker when the client has one.
 - **An existing review**: pass its `reviewId` alone to reopen it.
 
 Pass `atSeconds` to open on a moment the creator named. Repeating a call returns the same review;
@@ -123,8 +127,8 @@ notes are saved. Never ask them to submit again.
 
 The player shows in apps that draw vidIQ's widgets: the Claude and ChatGPT apps, including
 Claude Code inside the Claude app. A plain terminal draws nothing, and the result carries no
-link. You cannot see which one the creator is in, so after opening a review from Claude Code
-add one line: if no player appeared, they paste "Open my vidIQ review <reviewId>" into the
+link. You cannot see which one the creator is in, so after opening a review from a coding agent
+or a terminal add one line: if no player appeared, they paste "Open my vidIQ review <reviewId>" into the
 Claude or ChatGPT app with vidIQ connected, leave the notes there, and tell you here when they
 are done. Read the notes here with `vidiq_review_notes` either way.
 
