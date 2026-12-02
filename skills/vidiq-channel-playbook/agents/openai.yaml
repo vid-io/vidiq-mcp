@@ -1,0 +1,12 @@
+interface:
+  display_name: "vidIQ Channel Playbook"
+  short_description: "Study a YouTube channel's content playbook"
+  default_prompt: "Use $vidiq-channel-playbook to study how [channel] works, including its winning formats, standout videos, and opening hooks, with lessons I can adapt."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "vidiq"
+      description: "Live creator intelligence from vidIQ"
+      transport: "streamable_http"
+      url: "https://mcp.vidiq.com/mcp"

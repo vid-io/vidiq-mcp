@@ -41,7 +41,8 @@ samples, and near-end drops lower confidence without establishing an editing fau
 
 ## Align content only with appropriate evidence
 
-`vidiq_video_transcript` returns untimed `transcription`. Use it for spoken themes.
+`vidiq_video_transcript` returns `transcription`; preserve timestamps only if returned. Caption
+timing is not an analytics position or scene timing. Use it for spoken themes.
 For scene alignment within the requested analysis, verify the source before watching:
 `vidiq_video_watch` serves long-form; `vidiq_watch_shortform_content` serves Shorts.
 Verify eligibility separately for live streams or recordings. Before a watch call, read

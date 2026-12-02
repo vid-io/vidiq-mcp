@@ -6,7 +6,8 @@ Use only the sections needed to resolve an evidence gap within the requested sco
 
 Resolve a needed channel using supplied context, `vidiq_user_channels`, or
 `vidiq_channel_search`. For a published video, use `vidiq_get_videos_by_ids` and, when useful,
-`vidiq_video_transcript`. Its `transcription` is untimed text.
+`vidiq_video_transcript`. Preserve timestamps in `transcription` only if returned; captions
+cannot establish visual scene timing.
 
 Identify the promise, curiosity, proof, opening payoff, and possible thumbnail objects. Distinguish
 observations from interpretation; proposed hook changes must not silently assume the content
@@ -35,6 +36,12 @@ Read [Discovery evidence](discovery-evidence.md) when evaluating reference candi
 Search title or promise mechanisms across niches with shared viewer motivation. Use semantic
 `vidiq_outliers` queries with `requireAllTitleTerms: false` first; strict `true` phrases are
 supporting evidence, not proof of an exact contiguous phrase. Verify returned wording.
+
+When the video pairs a familiar viewer problem with its own angle, build two reference pools:
+outliers on the familiar problem and outliers on the video's unique angle. Combine one
+transferable visual or framing principle from each pool in original work. Label every reference
+as **observed in sampled niche examples** or as a **cross-niche hypothesis (untested in this
+niche)**.
 
 Preserve format and language. Outliers rejects non-English Shorts and has no live-only lane.
 For non-English outliers, `all` narrows to long-form and discovery is capped at six months.

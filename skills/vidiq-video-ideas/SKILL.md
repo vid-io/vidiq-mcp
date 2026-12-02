@@ -55,13 +55,18 @@ Keep these evidence lanes distinct:
 3. Use `vidiq_similar_videos` selectively for independent executions of a seed. Choose the live
    `matchOn`, set `excludeSeedChannel: true` when appropriate, and inspect `signalsUsed`,
    `signalsFailed`, and `matchedBy` before relying on matches.
-4. Apply the shared relevance/independence rule to inspected titles and images. Test whether the
+4. When studying one channel's breakout premise, also inspect its comparable weaker uploads (same
+   format, comparable age) for execution or framing pitfalls. One channel's underperformer does
+   not prove a dead premise.
+5. Apply the shared relevance/independence rule to inspected titles and images. Test whether the
    promise survives adaptation, audience overlap is credible, and production is feasible.
    Exclude fame-dependent or unaffordable mechanisms from feasible adaptations.
-5. Name each surviving mechanism and explain its transfer. Rank with an editorial rubric for
+6. Name each surviving mechanism and explain its transfer. Rank with an editorial rubric for
    audience fit, originality, truthful payoff, and feasibility; label the rubric result separately
-   from evidence confidence. Consider views, channel size, publication age, baseline stability,
-   and market. Nonpositive or tiny baselines cannot establish reliable relative uplift.
+   from evidence confidence. Keep **audience demand** and **channel fit** distinct: high demand
+   without channel fit is not a strong recommendation for this creator. Consider views, channel
+   size, publication age, baseline stability, and market. Nonpositive or tiny baselines cannot
+   establish reliable relative uplift.
    Favor feasible small-channel examples without excluding larger sources.
    Parse outlier `videoPublishedAt` as epoch seconds before comparing ages with ISO dates.
    Validate adapted-topic demand with `vidiq_keyword_research`, `mode: research`, only if useful.

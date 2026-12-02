@@ -39,6 +39,8 @@ Use live vidIQ data to decide what to make next and understand how your content 
   (`vidiq_keyword_research`).
 - Research competitors, successful videos, and the questions viewers ask in comments
   (`vidiq_channel_search`, `vidiq_similar_channels`, `vidiq_comment_insights`).
+- Study how a public channel's formats and hooks work, and evaluate a niche before you enter it
+  (`vidiq_channel_videos`, `vidiq_channel_search`, `vidiq_earnings_calculate`).
 - Analyze any public video to learn why it performed (`vidiq_video_stats`,
   `vidiq_video_transcript`, `vidiq_video_watch`).
 - Review your channel's performance, new uploads, and audience retention
@@ -157,7 +159,8 @@ hosted tools: niche-wide comment insights and reply drafts, chapters, title and 
 history, own-video listing, earnings estimates, bookmarks, and YouTube channel connection. It also
 folds Packaging Comparison into Packaging Studio as a compare mode and shortens every skill
 description so the full list fits in Codex and ChatGPT. Version 0.2.8 removes Channel Audit; the
-hosted `vidiq_youtube_channel_audit` tool runs the audit directly.
+hosted `vidiq_youtube_channel_audit` tool runs the audit directly. Version 0.2.9 adds
+`/vidiq:vidiq-channel-playbook` and `/vidiq:vidiq-niche-research`.
 
 #### Grok Build
 
@@ -398,6 +401,10 @@ Use natural language. Replace the bracketed details, or give the assistant a cha
 - **Find an opening:** “Show me `[niche]` channels between `[subscriber floor]` and 100K
   subscribers that are breaking out this month. Explain the patterns I can adapt without copying
   them.”
+- **Validate a niche:** “Is `[niche]` worth starting a channel in? Show the evidence, the
+  strongest reason not to, and a clear verdict.”
+- **Study a channel:** “Study how `[channel]` works: which formats win, how its hits differ from
+  typical uploads, and what I can adapt without copying it.”
 - **Triage a launch:** “Compare my latest upload's first 48 hours with my normal channel baseline.
   Show the evidence before recommending any change.”
 - **Diagnose retention:** “Align this video's retention changes with its transcript and comments.
@@ -430,6 +437,7 @@ request.
 | [Get Started](skills/vidiq-get-started/SKILL.md) | Connect vidIQ, check channels and credits, troubleshoot errors, recover jobs, and choose a workflow. | “Is vidIQ connected, and which channel is linked?” |
 | [Next Video Planner](skills/vidiq-next-video-planner/SKILL.md) | Build an evidence-backed next-video brief from channel fit, search demand, trends, outliers, and competitor patterns. | “What should my next video be?” |
 | [Video Ideas](skills/vidiq-video-ideas/SKILL.md) | Scan outliers across the creator's channel, niche, and adjacent-audience niches for adaptable concept candidates. | “Give me 10 video ideas based on what's breaking out in my niche.” |
+| [Niche Research](skills/vidiq-niche-research/SKILL.md) | Find emerging, small-channel, or faceless niche opportunities, or judge up to three niches on sampled demand, accessibility, search demand, and what-if earnings. | “Is `[niche]` worth starting a channel in?” |
 | [YouTube SEO](skills/vidiq-youtube-seo/SKILL.md) | Research keywords and search demand, then draft tags, a description, and title angles. | “Which keywords should I target for a video about `[topic]`?” |
 | [Trend Radar](skills/vidiq-trend-radar/SKILL.md) | Separate urgent breakouts and short-lived spikes from durable search demand. | “What's trending in `[niche]` this week, and is it too late?” |
 | [Competitor Watchlist](skills/vidiq-competitor-watchlist/SKILL.md) | Propose precise additions and removals before changing the competitors tracked in vidIQ. | “Who are my competitors, and should I track any emerging channels?” |
@@ -438,6 +446,7 @@ request.
 
 | Workflow | Best for | Say |
 | --- | --- | --- |
+| [Channel Playbook](skills/vidiq-channel-playbook/SKILL.md) | Study any public channel's winning formats, standout hits, underused premises, audience anchors, and opening hooks. | “Study how `[channel]` works and what I can adapt.” |
 | [New Upload Review](skills/vidiq-new-upload-review/SKILL.md) | Compare a new upload with the channel's normal curve before deciding whether to wait or intervene. | “I uploaded yesterday and it's underperforming. Change the thumbnail or wait?” |
 | [Retention Analysis](skills/vidiq-retention-analysis/SKILL.md) | Align retention changes with transcript, scenes, and comments to find moments worth improving. | “Where do viewers drop off in this video?” |
 | [Comment Insights](skills/vidiq-comment-insights/SKILL.md) | Turn recurring, de-identified viewer language into hooks, briefs, titles, and audience insight. | “What questions keep coming up in my comments?” |
@@ -466,7 +475,7 @@ verification, and your approval of the exact change.
 | Keyword and topic research | `vidiq_keyword_research`, `vidiq_trending_videos`, *`vidiq_trend_categories`*, `vidiq_youtube_search` | all |
 | Ideas and outliers | `vidiq_outliers`, `vidiq_similar_videos`, `vidiq_similar_thumbnails`, `vidiq_instagram_tiktok_outlier_search` | all |
 | Channels and competitors | `vidiq_channel_search`, `vidiq_channel_stats`, `vidiq_get_channels_by_ids`, `vidiq_similar_channels`, `vidiq_channel_videos`, *`vidiq_list_competitors`*, *`vidiq_update_competitors`* | all |
-| Video evidence | `vidiq_get_videos_by_ids`, `vidiq_video_stats`, `vidiq_video_change_history`, `vidiq_video_transcript`, `vidiq_video_comments`, `vidiq_comment_insights` (async), `vidiq_video_watch` (async), `vidiq_watch_shortform_content` (async), `vidiq_video_earnings_estimate`, `vidiq_earnings_calculate` | all except `vidiq_comment_insights` |
+| Video evidence | `vidiq_get_videos_by_ids`, *`vidiq_get_images`*, `vidiq_video_stats`, `vidiq_video_change_history`, `vidiq_video_transcript`, `vidiq_video_comments`, `vidiq_comment_insights` (async), `vidiq_video_watch` (async), `vidiq_watch_shortform_content` (async), `vidiq_video_earnings_estimate`, `vidiq_earnings_calculate` | all except `vidiq_comment_insights` |
 | Private analytics (authorized channel) | `vidiq_youtube_channel_audit` (async; public-only for other channels), `vidiq_channel_analytics`, `vidiq_channel_performance_trends`, `vidiq_subscriber_insights`, `vidiq_user_videos` | all |
 | Titles, thumbnails, chapters, and comment replies | `vidiq_generate_titles`, `vidiq_score_title`, `vidiq_generate_thumbnail` (async), `vidiq_refine_thumbnail` (async), `vidiq_score_thumbnail`, `vidiq_generate_video_chapters` (async), `vidiq_generate_comment_replies` | all except `vidiq_generate_thumbnail`, `vidiq_refine_thumbnail`, `vidiq_generate_video_chapters`, `vidiq_generate_comment_replies` |
 | Script preparation and spoken length | *`vidiq_before_scripts_outlines_and_edits`*, *`vidiq_before_stating_script_length`* | Check the connected client's tool list |

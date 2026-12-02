@@ -47,9 +47,11 @@ workflow guidance for the hosted service.
 - [Get Started](skills/vidiq-get-started/SKILL.md): Connect vidIQ, check channels and credits, troubleshoot, recover jobs
 - [Next Video Planner](skills/vidiq-next-video-planner/SKILL.md): Decide what to publish next from channel data and demand
 - [Video Ideas](skills/vidiq-video-ideas/SKILL.md): Video ideas from outlier videos in the niche and adjacent niches
+- [Niche Research](skills/vidiq-niche-research/SKILL.md): Find emerging or faceless niches and validate one before entering it
 - [YouTube SEO](skills/vidiq-youtube-seo/SKILL.md): Keyword research, search demand, tags, descriptions, title angles
 - [Trend Radar](skills/vidiq-trend-radar/SKILL.md): Which trends are urgent, durable, mature, or misleading
 - [Competitor Watchlist](skills/vidiq-competitor-watchlist/SKILL.md): Find competitors and manage the tracked list
+- [Channel Playbook](skills/vidiq-channel-playbook/SKILL.md): Study a public channel's winning formats, standout hits, and opening hooks
 - [New Upload Review](skills/vidiq-new-upload-review/SKILL.md): Triage a fresh upload against the channel's curve
 - [Retention Analysis](skills/vidiq-retention-analysis/SKILL.md): Where and why viewers drop off
 - [Comment Insights](skills/vidiq-comment-insights/SKILL.md): What viewers ask and want, with identities removed

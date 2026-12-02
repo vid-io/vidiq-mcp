@@ -30,9 +30,14 @@ private analytics are neither required nor assumed.
   Shorts, or live URL and returns observed title and thumbnail `changes`, with archived snapshots,
   plus thumbnail `abTests`. Align them with the stats timeline; an empty history means no change
   was observed, not that none happened.
-- **Content:** `vidiq_video_transcript` returns untimed `transcription`; use it for the hook,
-  promise, structure, and payoff. Read [Discovery evidence](references/discovery-evidence.md) before
-  claiming a pattern from the transcript or from similar videos.
+- **Content:** `vidiq_video_transcript` returns `transcription`. Map the narrative beat by beat,
+  naming only beats that are present: hook, promise, stakes, open loop, proof, re-hook,
+  mini-payoff, payoff, and call to action. Preserve timestamps only if returned; otherwise order
+  beats by position in the text. When the opening looks decisive, optionally contrast it with a
+  comparable weaker upload from the same channel (same format, comparable age) and label the
+  result a single-channel observation. Read
+  [Discovery evidence](references/discovery-evidence.md) before claiming a pattern from the
+  transcript or from similar videos.
 - **Audience response:** sample `vidiq_video_comments` with explicit `order` and singular
   `maxResult`. Summarize themes with paraphrases; never reproduce usernames or full comments. Hand a
   deeper language bank to `vidiq-comment-insights`.
@@ -47,8 +52,8 @@ private analytics are neither required nor assumed.
   `vidiq_earnings_calculate` with `subject`, `monthlyViews`, `category`, and `format`.
 - **Moving image:** only when pacing or on-screen structure changes the conclusion, read
   [Job lifecycle](references/job-lifecycle.md), then submit `vidiq_video_watch` for long-form or
-  `vidiq_watch_shortform_content` for Shorts. Transcripts and thumbnails cannot establish scene
-  timing.
+  `vidiq_watch_shortform_content` for Shorts. Transcripts, even with timestamps, and thumbnails
+  cannot establish visual scene timing.
 
 ## Explain the result
 
@@ -64,4 +69,6 @@ audience themes, transferable lessons, confidence, and the next read that would 
 Keep adaptations original.
 
 For the creator's own fresh upload use `vidiq-new-upload-review`; for an authorized channel's
-retention curve use `vidiq-retention-analysis`; to repackage the video use `vidiq-packaging-studio`.
+retention curve use `vidiq-retention-analysis`. To repackage the video use
+`vidiq-packaging-studio`; for an original outline or script informed by the beat map, its script
+stage calls `vidiq_before_scripts_outlines_and_edits` where available.
