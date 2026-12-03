@@ -24,9 +24,9 @@ connected, then offer the host's own method.
 
 The tool starts only a first part within the user's balance and holds the rest for their yes, so
 the request to make the video approves the first call. Ask nothing before it unless the subject
-is missing. If the listed tool has no `voiceover` field, it is an older version that charges the
-whole clip at once: follow its own description and inputs instead, and ask once first, naming
-the vidIQ credits it states.
+is missing. If the listed tool has no `voiceover` field, it is an older version that charges each
+clip on submit: follow its own description and inputs instead. Before several shots, tell the
+user the total cost in vidIQ credits; wait for a yes only when they asked to see it first.
 
 Call `vidiq_generate_video` once with:
 
