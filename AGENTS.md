@@ -35,6 +35,7 @@ vidIQ account.
 | Titles, thumbnails, script drafts or edits, outlines, hooks, compare packaging directions, repackage a video | `vidiq-packaging-studio` |
 | Update a video's title, description, tags, chapters, schedule, or thumbnail | `vidiq-video-metadata` |
 | Shorts ideas from Reels and TikTok | `vidiq-shorts-inspiration` |
+| Generate, make, or create a new video, clip, animation, b-roll, or ad from a prompt, a script, or pictures | `vidiq-video-generation` |
 | Make a Short, turn an idea or a script into a narrated YouTube Short, make and post a Short | `vidiq-idea-to-short` |
 | Post, cross-post, tweet, save or edit a social draft, schedule posts, check delivery | `vidiq-publishing` |
 | Edit a video (cuts, trims, clips, captions, music, voiceover), mark changes on a cut, or apply review notes | `vidiq-video-editing` |
@@ -46,7 +47,8 @@ diagnosis and reference discovery itself. For a focused title or thumbnail edit,
 studio stage; its compare section handles distinct creative directions. Apply approved changes to an
 owned video only through `vidiq-video-metadata`. To make a narrated YouTube Short from an idea or a
 script and offer to post it, use `vidiq-idea-to-short`; it takes ideas from the research skills
-without repeating them. New posts across connected accounts use
+without repeating them. Any other new video, clip, or ad made with vidIQ uses
+`vidiq-video-generation`. New posts across connected accounts use
 `vidiq-publishing`, including regular Instagram Reels; its platform reference covers
 Trial Reels and AI labels. A status request enters that workflow at delivery, without drafting.
 Any edit to a video, and notes on a cut, use `vidiq-video-editing`, together with the creator's
@@ -74,8 +76,9 @@ Tools with no workflow of their own, and the rule for each:
   first. `vidiq_video_upload` imports an MP4 or public URL and returns a hosted `videoUrl` at no
   charge.
 - **Media generation:** `vidiq_generate_broll`, `vidiq_compose`, `vidiq_edit_media`,
-  `vidiq_motion_graphics`, `vidiq_generate_music`, the `vidiq_voiceover_*` tools, and
-  `vidiq_generate_video` are asynchronous jobs; confirm the cost before starting.
+  `vidiq_motion_graphics`, `vidiq_generate_music`, and the `vidiq_voiceover_*` tools are
+  asynchronous jobs; confirm the cost before starting. `vidiq_generate_video` follows
+  `vidiq-video-generation`.
 - **Bookmarks:** `vidiq_bookmarks_save`, `vidiq_bookmarks_list`, and `vidiq_bookmarks_remove` keep
   the creator's saved research; save or remove only on an explicit request.
 - **Deprecated aliases:** `vidiq_breakout_channels`, `vidiq_ig_reel_watch`,
