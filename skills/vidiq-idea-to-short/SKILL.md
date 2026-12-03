@@ -9,8 +9,9 @@ Read [Live surface notes](references/live-surface-notes.md) first, even when usi
 
 Make one narrated, vertical Short with `vidiq_generate_video` and carry it to a post. The tool
 plans the scenes, their lengths, and the cut; you bring the angle, the script, and the creator's
-approvals. If `vidiq_generate_video` is not listed, deliver the script and the package, and say
-that making the video needs a vidIQ connection that lists the video tools.
+approvals. If `vidiq_generate_video` is not listed, or its listed schema has no `narration` and
+`voiceover` fields, deliver the script and the package, and say that a narrated video needs a
+vidIQ connection whose video tool takes them.
 
 ## Start from what works
 
