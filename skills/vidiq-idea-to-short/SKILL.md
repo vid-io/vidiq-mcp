@@ -59,9 +59,11 @@ Keep the returned `videoId`, follow the result's `message`, and poll `vidiq_job_
 
 ## Preview, then the full video
 
-Tell the creator in one line what the result says: what started, what it charged, and what the
-rest costs. Where the card carries the button, ask no separate question. On a yes in the chat,
-call `vidiq_generate_video` with the result's `planId` alone. The finished video is put together
+The start result means the preview is being made; call it ready only when the card or a later
+`vidiq_job_poll` read says so. Then tell the creator in one line what the result says: what
+started, what it charged, and what the rest costs. Where the card carries the button, ask no
+separate question. On a yes in the chat, call `vidiq_generate_video` with the result's `planId`
+alone. The finished video is put together
 by itself: never call `vidiq_compose` for it. A change after the preview goes to one scene:
 `videoId`, `scene`, and a `prompt` saying only what to change, charged as a clip. A scene refused
 by content rules needs a new description from the creator, never the same words. When credits
@@ -75,7 +77,8 @@ with `type: "short"` helps) with the payoff in its first words, and a two-line d
 the topic's search phrase. Offer once to post it. On a yes, follow `vidiq-publishing`:
 `vidiq_video_upload` with the exact `videoUrl`, then `vidiq_social_post_draft_create` with a
 YouTube destination; ask for the channel, title, and privacy, show the draft, and publish only on
-approval. A card's Post button does the same.
+approval. Call it posted only once `vidiq_social_post_status` shows the destination completed,
+with its link. A card's Post button does the same.
 
 ## Do not
 
