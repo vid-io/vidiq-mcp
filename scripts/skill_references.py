@@ -33,7 +33,7 @@ SHARED_REFERENCES = {
         for name in (
             "comment-insights", "idea-to-short", "next-video-planner", "packaging-studio",
             "publishing", "retention-analysis", "shorts-inspiration",
-            "video-breakdown", "video-generation", "video-metadata",
+            "video-breakdown", "video-metadata",
         )
     ),
 }
