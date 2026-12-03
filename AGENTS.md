@@ -77,8 +77,9 @@ Tools with no workflow of their own, and the rule for each:
   charge.
 - **Media generation:** `vidiq_generate_broll`, `vidiq_compose`, `vidiq_edit_media`,
   `vidiq_motion_graphics`, `vidiq_generate_music`, and the `vidiq_voiceover_*` tools are
-  asynchronous jobs; confirm the cost before starting. `vidiq_generate_video` follows
-  `vidiq-video-generation`.
+  asynchronous jobs; confirm the cost before starting. A Short the creator asks to be made follows
+  `vidiq-idea-to-short`, and any other new video follows `vidiq-video-generation`:
+  `vidiq_generate_video` starts its priced preview at once and holds the rest for the user's yes.
 - **Bookmarks:** `vidiq_bookmarks_save`, `vidiq_bookmarks_list`, and `vidiq_bookmarks_remove` keep
   the creator's saved research; save or remove only on an explicit request.
 - **Deprecated aliases:** `vidiq_breakout_channels`, `vidiq_ig_reel_watch`,
