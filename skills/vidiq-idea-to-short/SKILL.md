@@ -77,7 +77,9 @@ The finished video is put together by itself: never call `vidiq_compose` for it.
 the preview goes to one scene: `videoId`, `scene`, and a `prompt` saying only what to change,
 charged as a clip. A scene refused by content rules needs a new description from the creator,
 never the same words. When credits fall short, offer only what the result offers. More cases are
-in [Troubleshooting](references/troubleshooting.md).
+in [Troubleshooting](references/troubleshooting.md). Changes to a scene, the voice, captions, or
+music stay on this video through `videoId`; for a cut of the finished file, or frame-exact notes in
+a review player, hand over to `vidiq-video-editing`.
 
 ## Post on the creator's word
 

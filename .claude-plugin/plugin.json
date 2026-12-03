@@ -1,7 +1,7 @@
 {
   "name": "vidiq",
   "displayName": "vidIQ",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "description": "Official vidIQ plugin for YouTube creators. Find video ideas, trending topics, and keywords; research competitors and outlier videos; audit channel analytics, new uploads, retention, and comments; write and score titles, refine thumbnails, and draft or edit scripts; study Instagram Reels and TikTok for YouTube Shorts; make narrated YouTube Shorts from an idea or a script; prepare, schedule, and publish social posts. Guided workflows on vidIQ's hosted MCP server (OAuth, vidIQ account required).",
   "author": {
     "name": "vidIQ"

@@ -158,7 +158,8 @@ history, own-video listing, earnings estimates, bookmarks, and YouTube channel c
 folds Packaging Comparison into Packaging Studio as a compare mode and shortens every skill
 description so the full list fits in Codex and ChatGPT. Version 0.2.8 removes Channel Audit; the
 hosted `vidiq_youtube_channel_audit` tool runs the audit directly. Version 0.2.9 adds
-`/vidiq:vidiq-idea-to-short`, which makes a narrated YouTube Short from an idea or a script.
+`/vidiq:vidiq-video-editing`. Version 0.2.10 adds `/vidiq:vidiq-idea-to-short`, which makes a
+narrated YouTube Short from an idea or a script.
 
 #### Grok Build
 
@@ -452,6 +453,7 @@ request.
 | [Video Metadata](skills/vidiq-video-metadata/SKILL.md) | Apply an approved title, description, tags, schedule, or thumbnail change to a video you own, with a snapshot and readback. | “Update my video with this title and these tags.” |
 | [Shorts Inspiration](skills/vidiq-shorts-inspiration/SKILL.md) | Study short-form content patterns and develop original YouTube Shorts ideas. | “What's working on TikTok in my niche that I could adapt for Shorts?” |
 | [Idea to Short](skills/vidiq-idea-to-short/SKILL.md) | Go from an idea to a narrated YouTube Short in one sitting: choose the angle from your channel, write a hook-first script, approve a preview, finish the video, and post it once you approve the draft. | “Make me a Short about why banana bread sinks, and post it to my channel.” |
+| [Video Editing](skills/vidiq-video-editing/SKILL.md) | Edit a video with the editor you already use, or with vidIQ's tools. After a cut, mark changes on exact frames in a review player and get your notes applied as the next version. | “Cut the dead air from this take, then let me mark what to change.” |
 | [Publishing](skills/vidiq-publishing/SKILL.md) | Adapt supplied content for connected social accounts, review drafts, publish or schedule approved versions, and track delivery. | “Prepare this clip for Reels, TikTok, and Shorts tomorrow, and show me the drafts.” |
 
 ## Tools the workflows use
