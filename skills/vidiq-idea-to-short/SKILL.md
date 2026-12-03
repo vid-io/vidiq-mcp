@@ -59,19 +59,24 @@ Keep the returned `videoId` and follow the result's `message`.
 
 ## Preview, then the full video
 
-Where the result says a card shows the video, do not poll: reply at once with what started, what
-it charged, and what the rest costs, in the result's words, and that the card shows the preview
-when it is ready, with the button for the rest; ask no separate question. Where the result says
-this chat shows no card, poll `vidiq_job_poll` with the `videoId` until the preview is ready, then
-say the same with its link. On a yes in the chat, call `vidiq_generate_video` with the result's
-`planId` alone.
+When the result holds part of the video back with a `planId`, it is a preview. Where the result
+says a card shows the video, do not poll: reply at once with what started, what it charged, and
+what the rest costs, in the result's words, and that the card shows the preview when it is ready,
+with the button for the rest; ask no separate question. Where the result says this chat shows no
+card, poll `vidiq_job_poll` with the `videoId` until the preview is ready, then say the same with
+its link. On a yes in the chat, call `vidiq_generate_video` with the result's `planId` alone.
 
-Answer that yes in one reply: what started and what it charged, in the result's words; a title
-with the payoff in its first words (`vidiq_generate_titles` with `type: "short"` helps); a
-two-line description with the topic's search phrase; and one offer to post, through the card's
-Post button once the video is ready, or on the creator's word. Where a card shows progress, do
-not poll or wait for the finished link. In a chat with no card, poll until the result gives the
-link and include it. Never promise to come back later: you speak only when the creator writes.
+When nothing is held back (no `planId`: a script of one or two shots, or a creator who asked for
+the whole video at once), the whole video started and no second yes comes. Package it in the
+reply to that start result, as below.
+
+Package in one reply, to the full video's start or to the yes: what started and what it charged,
+in the result's words; a title with the payoff in its first words (`vidiq_generate_titles` with
+`type: "short"` helps); a two-line description with the topic's search phrase; and one offer to
+post, through the card's Post button once the video is ready, or on the creator's word. Where a
+card shows progress, do not poll or wait for the finished link. In a chat with no card, poll until
+the result gives the link and include it. Never promise to come back later: you speak only when
+the creator writes.
 
 The finished video is put together by itself: never call `vidiq_compose` for it. A change after
 the preview goes to one scene: `videoId`, `scene`, and a `prompt` saying only what to change,
