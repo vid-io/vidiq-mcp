@@ -32,8 +32,10 @@ or a resolution: the tool decides them.
 
 Read [Script guide](references/script-guide.md). Call `vidiq_before_scripts_outlines_and_edits`
 with the request verbatim and `task: "short"`, write the script, and measure it with
-`vidiq_before_stating_script_length`. The script is exactly what the narrator says: the hook in
-the first line, one idea per short sentence, and one ask at the end.
+`vidiq_before_stating_script_length`. The script is exactly what the narrator says, about 60 to
+110 words: the hook in the first line (no greeting), one idea per sentence of 5 to 14 words, each
+naming something to show, and one ask at the end. End on Subscribe when the channel keeps making
+Shorts like this one; ask for a comment when the topic invites an opinion; never stack asks.
 
 Use a script the creator supplies word for word. If its hook is weak, suggest one change once;
 keep their words unless they accept it.
@@ -60,7 +62,10 @@ Keep the returned `videoId`, follow the result's `message`, and poll `vidiq_job_
 Tell the creator in one line what the result says: what started, what it charged, and what the
 rest costs. Where the card carries the button, ask no separate question. On a yes in the chat,
 call `vidiq_generate_video` with the result's `planId` alone. The finished video is put together
-by itself: never call `vidiq_compose` for it. A change after the preview goes to one scene; read
+by itself: never call `vidiq_compose` for it. A change after the preview goes to one scene:
+`videoId`, `scene`, and a `prompt` saying only what to change, charged as a clip. A scene refused
+by content rules needs a new description from the creator, never the same words. When credits
+fall short, offer only what the result offers. More cases are in
 [Troubleshooting](references/troubleshooting.md).
 
 ## Package and offer to post
