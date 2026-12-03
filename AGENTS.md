@@ -74,8 +74,10 @@ Tools with no workflow of their own, and the rule for each:
   first. `vidiq_video_upload` imports an MP4 or public URL and returns a hosted `videoUrl` at no
   charge.
 - **Media generation:** `vidiq_generate_broll`, `vidiq_compose`, `vidiq_edit_media`,
-  `vidiq_motion_graphics`, `vidiq_generate_music`, the `vidiq_voiceover_*` tools, and
-  `vidiq_generate_video` are asynchronous jobs; confirm the cost before starting.
+  `vidiq_motion_graphics`, `vidiq_generate_music`, and the `vidiq_voiceover_*` tools are
+  asynchronous jobs; confirm the cost before starting. A Short the creator asks to be made follows
+  `vidiq-idea-to-short`: `vidiq_generate_video` starts its priced preview at once and holds the
+  rest for the creator's yes.
 - **Bookmarks:** `vidiq_bookmarks_save`, `vidiq_bookmarks_list`, and `vidiq_bookmarks_remove` keep
   the creator's saved research; save or remove only on an explicit request.
 - **Deprecated aliases:** `vidiq_breakout_channels`, `vidiq_ig_reel_watch`,
