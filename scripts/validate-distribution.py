@@ -82,6 +82,8 @@ ALLOWED_FILES = {
     "skills/vidiq-packaging-studio/references/research.md",
     "skills/vidiq-get-started/references/job-recovery.md",
     "skills/vidiq-get-started/references/troubleshooting.md",
+    "skills/vidiq-idea-to-short/references/script-guide.md",
+    "skills/vidiq-idea-to-short/references/troubleshooting.md",
     "skills/vidiq-publishing/references/platforms-and-media.md",
     "skills/vidiq-publishing/references/delivery-and-recovery.md",
     "skills/vidiq-publishing/references/platform-limits.md",

@@ -1,0 +1,101 @@
+# Write a Short's narration
+
+The script is the narration, word for word: `vidiq_generate_video` makes the voice first, gives
+each sentence its own shot, and cuts the picture to the voice. Every word you write is heard,
+and every sentence is something to show.
+
+## Size
+
+- Aim for about 60 to 110 words, roughly 25 to 50 seconds spoken. Go longer only when the creator
+  asks; YouTube treats an upright video of up to three minutes as a Short.
+- Measure the final words with `vidiq_before_stating_script_length` and report the runtime as an
+  estimate. The finished video's real length comes from the voice; the result states it.
+- Write sentences of about 5 to 14 words. Each becomes a shot of a few seconds; a long sentence
+  is split between its words, which reads less cleanly.
+
+## Shape
+
+1. **Hook, first line.** State the payoff, the stakes, or the surprise in at most about 12 words.
+   No greeting, channel name, or "in this video".
+2. **Body.** One idea per sentence, in the order the viewer needs them. Name something visible in
+   each sentence (a hand, a tool, a place, a result) so its shot has a subject.
+3. **Payoff.** Deliver what the hook promised before the ask.
+4. **One ask, last line.** Give it a reason and keep it under about 10 words.
+
+## Choose the ask
+
+- **Subscribe** when the channel keeps making this kind of Short and the creator wants the
+  viewer back: "Subscribe for one fix like this every week." A narration that asks viewers to
+  subscribe can show an animated Subscribe button over those words; mention it only once the
+  result or card shows it.
+- **A comment question** when the topic invites a choice or an opinion: "Which one would you
+  pick? Tell me below."
+- **A pointer** when the Short leads to something the creator already has, such as a longer
+  video. Name it; do not promise a link the post will not carry.
+
+Never stack asks ("like, comment, and subscribe").
+
+## Write for the voice
+
+- Write in the audience's language; the narration is spoken in the language it is written in.
+- Write numbers, units, and names the way they should be said.
+- Leave out stage directions, speaker labels, emojis, hashtags, and on-screen text cues: anything
+  in `narration` is read aloud. Put the look in `prompt` instead.
+- Keep claims to what the creator can stand behind; a Short's speed does not prove a method is
+  quick.
+
+## Worked example: from the creator's channel
+
+The creator runs a home-baking channel. `vidiq_channel_videos` with `videoFormat: "short"` and
+`popular: true` shows that their quick troubleshooting Shorts outperform their recipe Shorts. The
+assistant offers three angles and recommends "why banana bread sinks"; the creator agrees and
+wants it in English. Script, 85 words:
+
+> Your banana bread sinks in the middle because it isn't done yet.
+> The edges set first, so the top looks ready long before the center is.
+> Skip the timer and grab a skewer.
+> Push it into the very middle of the loaf.
+> If wet batter clings to it, bake ten more minutes.
+> Cover the top with foil so it doesn't burn.
+> Then let it cool in the tin for fifteen minutes before you turn it out.
+> Subscribe for one baking fix like this every week.
+
+The ask is Subscribe because the channel posts a fix like this every week. After the creator
+approves the script and the look, the call is:
+
+```json
+{
+  "prompt": "A YouTube Short for my baking channel on why banana bread sinks in the middle. Look: a bright home kitchen, close-ups of the loaf, a skewer, hands, warm daylight.",
+  "narration": "Your banana bread sinks in the middle because it isn't done yet. The edges set first, so the top looks ready long before the center is. Skip the timer and grab a skewer. Push it into the very middle of the loaf. If wet batter clings to it, bake ten more minutes. Cover the top with foil so it doesn't burn. Then let it cool in the tin for fifteen minutes before you turn it out. Subscribe for one baking fix like this every week.",
+  "voiceover": "on",
+  "aspectRatio": "9:16"
+}
+```
+
+## Worked example: the creator's own script
+
+A personal-finance creator pastes a script and asks for a Short from it:
+
+> Hi everyone, today I want to talk about the fifty thirty twenty rule.
+> Fifty percent of your pay goes to needs.
+> Thirty percent goes to wants.
+> Twenty percent goes to savings and paying off debt.
+> If your rent alone takes half, start with the twenty and build from there.
+> Which part is hardest for you? Tell me in the comments.
+
+The assistant suggests one change, once: open on the payoff instead of the greeting, for example
+"Here's how to split every paycheck in ten seconds." The creator keeps their own opening, so the
+`narration` is their script exactly, greeting included. Their ask is a comment question, which
+suits a topic people disagree about; the assistant does not add Subscribe. The call is:
+
+```json
+{
+  "prompt": "A YouTube Short explaining the 50/30/20 budgeting rule. Look: a clean flat-lay desk, cash split into three glass jars, a calculator, soft natural light.",
+  "narration": "Hi everyone, today I want to talk about the fifty thirty twenty rule. Fifty percent of your pay goes to needs. Thirty percent goes to wants. Twenty percent goes to savings and paying off debt. If your rent alone takes half, start with the twenty and build from there. Which part is hardest for you? Tell me in the comments.",
+  "voiceover": "on",
+  "aspectRatio": "9:16"
+}
+```
+
+Neither call names a duration, scenes, a model, or a resolution: the voice sets the length and
+the tool plans the shots.

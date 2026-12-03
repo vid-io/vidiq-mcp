@@ -35,6 +35,7 @@ vidIQ account.
 | Titles, thumbnails, script drafts or edits, outlines, hooks, compare packaging directions, repackage a video | `vidiq-packaging-studio` |
 | Update a video's title, description, tags, chapters, schedule, or thumbnail | `vidiq-video-metadata` |
 | Shorts ideas from Reels and TikTok | `vidiq-shorts-inspiration` |
+| Make a Short, turn an idea or a script into a narrated YouTube Short, make and post a Short | `vidiq-idea-to-short` |
 | Post, cross-post, tweet, save or edit a social draft, schedule posts, check delivery | `vidiq-publishing` |
 
 For end-to-end "find an idea and package it" requests, run `vidiq-video-ideas` first and feed its
@@ -42,7 +43,9 @@ concept cards into `vidiq-packaging-studio`. When the creator already has a scri
 pitch, or a published video that needs repackaging, go straight to `vidiq-packaging-studio`; it handles
 diagnosis and reference discovery itself. For a focused title or thumbnail edit, use only the relevant
 studio stage; its compare section handles distinct creative directions. Apply approved changes to an
-owned video only through `vidiq-video-metadata`. New posts across connected accounts use
+owned video only through `vidiq-video-metadata`. To make a narrated YouTube Short from an idea or a
+script and offer to post it, use `vidiq-idea-to-short`; it takes ideas from the research skills
+without repeating them. New posts across connected accounts use
 `vidiq-publishing`, including regular Instagram Reels; its platform reference covers
 Trial Reels and AI labels. A status request enters that workflow at delivery, without drafting.
 
