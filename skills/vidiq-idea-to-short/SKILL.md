@@ -88,11 +88,14 @@ a review player, hand over to `vidiq-video-editing`.
 
 ## Post on the creator's word
 
-Follow `vidiq-publishing`: read the finished `videoUrl` with `vidiq_job_poll` and the `videoId`,
-call `vidiq_video_upload` with it exactly, then `vidiq_social_post_draft_create` with a YouTube
-destination; ask for the channel, title, and privacy, show the draft, and publish only on
-approval. Call it posted only once `vidiq_social_post_status` shows the destination completed,
-with its link. A card's Post button does the same.
+Follow `vidiq-publishing`. First settle where it goes: `vidiq_social_account_list` for YouTube;
+with several channels, ask which and use its exact `platformAccountId`; in the same question
+confirm the title and ask the privacy. Then read the finished `videoUrl` with `vidiq_job_poll` and
+the `videoId`, import it with `vidiq_video_upload` exactly as returned, and wait for its
+`uploadId`. Only then call `vidiq_social_post_draft_create` with that `uploadId` as the video in
+`media` and a YouTube destination carrying the account, title, and privacy; show the draft and
+publish only on approval. Call it posted only once `vidiq_social_post_status` shows the
+destination completed, with its link. A card's Post button does the same.
 
 ## Do not
 
