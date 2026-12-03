@@ -1,6 +1,6 @@
 ---
 name: vidiq-idea-to-short
-description: Take a creator from an idea to a narrated YouTube Short in one sitting, then offer to post it. Picks the angle from their channel, writes a hook-first script, makes the video voice-first, finishes it after the preview, and packages it for upload. Use when asked 'make me a Short', 'turn this idea into a YouTube Short', 'make a video about [topic] for Shorts', 'make a narrated Short from my script', or 'make and post a Short'. Spends credits only after approval. For Shorts ideas alone use vidiq-shorts-inspiration or vidiq-video-ideas; for a script without a video use vidiq-packaging-studio.
+description: Take a creator from an idea to a narrated YouTube Short in one sitting, then offer to post it. Picks the angle from their channel, writes a hook-first script, makes the video voice-first, finishes it after the preview, and packages it for upload. Use when asked 'make me a Short', 'turn this idea into a YouTube Short', 'make a video about [topic] for Shorts', 'make a narrated Short from my script', or 'make and post a Short'. Starts a priced preview at once; the full video waits for the creator's yes. For Shorts ideas alone use vidiq-shorts-inspiration or vidiq-video-ideas; for a script without a video use vidiq-packaging-studio.
 ---
 
 # vidIQ Idea to Short
@@ -23,12 +23,13 @@ with `videoFormat: "short"`. For a deeper scan, run one of those skills and retu
 
 ## Settle the angle only for an open request
 
-When the creator names a concrete topic or supplies a script, skip this step: the go-ahead below
-is the only question before the preview. For an open request ("make me a Short for my channel"),
-offer two or three angles in one message, each a one-line hook and payoff, with your pick, and
-ask anything else that changes the script, such as its language. Two questions before the preview
-are the ceiling, not the norm. Never ask for scene counts, shot or video lengths, a model, or a
-resolution: the tool decides them.
+When the creator names a concrete topic or supplies a script, skip this step and ask nothing:
+write the script and start the video in the same turn. For an open request ("make me a Short for
+my channel"), start with the angle the channel's data supports best, and name the two or three
+other angles in the reply. Only when the data points to no clear pick, offer two or three angles
+in one message, each a one-line hook and payoff, with your pick, and ask anything else that
+changes the script, such as its language. Never ask for scene counts, shot or video lengths, a
+model, or a resolution: the tool decides them.
 
 ## Write the script
 
@@ -38,19 +39,22 @@ words, each naming something to show, and one ask at the end. End on Subscribe w
 keeps making Shorts like this one; ask for a comment when the topic invites an opinion; never
 stack asks. Measure the final words once with `vidiq_before_stating_script_length`.
 
-Use a script the creator supplies word for word. If its hook is weak, suggest one change in the
-go-ahead message; keep their words unless they accept it.
+Use a script the creator supplies word for word and start with it at once. If its hook is weak,
+offer one stronger opening line in the reply to the start, as an optional change; never hold the
+video for it.
 
-Show the script and the look in one line (subject, setting, style), and ask one go-ahead: the
-preview spends credits, and its result gives the full video's price. That yes approves the first
-call.
+When the creator asked for a video or a Short to be made, that request approves the first call:
+the tool starts only a priced preview and holds the rest for their yes. Do not ask a go-ahead.
+Ask first only when the creator asked for ideas or a script without a video, or when a result
+says a yes is needed.
 
 ## Make it voice-first
 
-Read [Job lifecycle](references/job-lifecycle.md). Call `vidiq_generate_video` once with:
+Read [Job lifecycle](references/job-lifecycle.md). In the same turn as the script, call
+`vidiq_generate_video` once with:
 
-- `prompt`: the creator's request and the agreed look, never words to be heard;
-- `narration`: the approved script, character for character;
+- `prompt`: the creator's request and the look (subject, setting, style), never words to be heard;
+- `narration`: the script, character for character;
 - `voiceover: "on"` and `aspectRatio: "9:16"`.
 
 Leave out `duration`, `scenes`, `model`, `resolution`, and `startWhole` unless the creator asked
@@ -60,11 +64,12 @@ Keep the returned `videoId` and follow the result's `message`.
 ## Preview, then the full video
 
 When the result holds part of the video back with a `planId`, it is a preview. Where the result
-says a card shows the video, do not poll: reply at once with what started, what it charged, and
-what the rest costs, in the result's words, and that the card shows the preview when it is ready,
-with the button for the rest; ask no separate question. Where the result says this chat shows no
-card, poll `vidiq_job_poll` with the `videoId` until the preview is ready, then say the same with
-its link. On a yes in the chat, call `vidiq_generate_video` with the result's `planId` alone.
+says a card shows the video, do not poll: reply at once with the script being voiced, what
+started, what it charged, and what the rest costs, in the result's words, and that the card shows
+the preview when it is ready, with the button for the rest; ask no separate question. Changes to
+the script or the look come after the preview. Where the result says this chat shows no card,
+poll `vidiq_job_poll` with the `videoId` until the preview is ready, then say the same with its
+link. On a yes in the chat, call `vidiq_generate_video` with the result's `planId` alone.
 
 When nothing is held back (no `planId`: a script of one or two shots, or a creator who asked for
 the whole video at once), the whole video started and no second yes comes. Package it in the
@@ -101,9 +106,10 @@ the description on the video, post from the chat as above.
 
 ## Do not
 
+- Ask permission to start a video the creator asked to be made, or hold it for a hook suggestion.
 - Ask for scene counts, lengths, seconds, a model, or a resolution.
-- Paraphrase, trim, or polish an approved or supplied script in `narration`, or put spoken words
-  in `prompt`.
+- Paraphrase, trim, or polish the script or a supplied one in `narration`, or put spoken words in
+  `prompt`.
 - Leave out `voiceover`: state `off_user_declined` only when the creator refuses a voice, and
   `off_not_suited` for a visuals-only video, which this workflow does not make.
 - Quote a price, length, voice, button, or result the tool did not state.

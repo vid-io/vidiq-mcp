@@ -48,9 +48,10 @@ Never stack asks ("like, comment, and subscribe").
 
 The creator asks, openly, "make me a Short for my channel". They run a home-baking channel, and
 `vidiq_channel_videos` with `videoFormat: "short"` and `popular: true` shows that their quick
-troubleshooting Shorts outperform their recipe Shorts. Because the request names no topic, the
-assistant offers three angles and recommends "why banana bread sinks"; the creator agrees. With a
-named topic it would have gone straight to the script and the go-ahead. Script, 85 words:
+troubleshooting Shorts clearly outperform their recipe Shorts. That makes the pick clear, so the
+assistant writes "why banana bread sinks" and starts it in the same turn, naming two other
+troubleshooting angles in the reply. With a named topic it would also go straight to the script
+and the call. Script, 85 words:
 
 > Your banana bread sinks in the middle because it isn't done yet.
 > The edges set first, so the top looks ready long before the center is.
@@ -61,8 +62,8 @@ named topic it would have gone straight to the script and the go-ahead. Script, 
 > Then let it cool in the tin for fifteen minutes before you turn it out.
 > Subscribe for one baking fix like this every week.
 
-The ask is Subscribe because the channel posts a fix like this every week. After the creator
-approves the script and the look, the call is:
+The ask is Subscribe because the channel posts a fix like this every week. In the same turn as
+the script, the call is:
 
 ```json
 {
@@ -84,11 +85,12 @@ A personal-finance creator pastes a script and asks for a Short from it:
 > If your rent alone takes half, start with the twenty and build from there.
 > Which part is hardest for you? Tell me in the comments.
 
-In the same message as the script and the look, the assistant suggests one change, once: open on
-the payoff instead of the greeting, for example "Here's how to split every paycheck in ten
-seconds." The creator answers "keep my original, go ahead", so that one reply approves the video
-and the `narration` is their script exactly, greeting included. Their ask is a comment question,
-which suits a topic people disagree about; the assistant does not add Subscribe. The call is:
+The assistant starts the video with their words at once: the `narration` is their script exactly,
+greeting included. In the reply to the start, beside what started and what the rest costs, it
+offers one change, once: open on the payoff instead of the greeting, for example "Here's how to
+split every paycheck in ten seconds", which would start a new, charged preview with that line.
+Their ask is a comment question, which suits a topic people disagree about; the assistant does
+not add Subscribe. The call is:
 
 ```json
 {
