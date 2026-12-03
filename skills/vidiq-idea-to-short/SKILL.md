@@ -20,29 +20,29 @@ research. With no idea yet, call `vidiq_user_channels`, then `vidiq_channel_vide
 `videoFormat: "short"` and `popular: true` for the chosen channel, and `vidiq_youtube_video_idea`
 with `videoFormat: "short"`. For a deeper scan, run one of those skills and return with its pick.
 
-## Settle the angle
+## Settle the angle only for an open request
 
-Ask two questions at most before the preview. In one message, offer two or three angles, each a
-one-line hook and payoff, recommend one, and ask anything else that changes the script: its
-language if unclear, and whether the creator has their own script. Ask a second question only
-when the answer leaves the angle open. Never ask for scene counts, shot or video lengths, a model,
-or a resolution: the tool decides them.
+When the creator names a concrete topic or supplies a script, skip this step: the go-ahead below
+is the only question before the preview. For an open request ("make me a Short for my channel"),
+offer two or three angles in one message, each a one-line hook and payoff, with your pick, and
+ask anything else that changes the script, such as its language. Two questions before the preview
+are the ceiling, not the norm. Never ask for scene counts, shot or video lengths, a model, or a
+resolution: the tool decides them.
 
 ## Write the script
 
-Read [Script guide](references/script-guide.md). Call `vidiq_before_scripts_outlines_and_edits`
-with the request verbatim and `task: "short"`, write the script, and measure it with
-`vidiq_before_stating_script_length`. The script is exactly what the narrator says, about 60 to
-110 words: the hook in the first line (no greeting), one idea per sentence of 5 to 14 words, each
-naming something to show, and one ask at the end. End on Subscribe when the channel keeps making
-Shorts like this one; ask for a comment when the topic invites an opinion; never stack asks.
+Read [Script guide](references/script-guide.md). The script is exactly what the narrator says,
+about 60 to 110 words: the hook in the first line (no greeting), one idea per sentence of 5 to 14
+words, each naming something to show, and one ask at the end. End on Subscribe when the channel
+keeps making Shorts like this one; ask for a comment when the topic invites an opinion; never
+stack asks. Measure the final words once with `vidiq_before_stating_script_length`.
 
-Use a script the creator supplies word for word. If its hook is weak, suggest one change once;
-keep their words unless they accept it.
+Use a script the creator supplies word for word. If its hook is weak, suggest one change in the
+go-ahead message; keep their words unless they accept it.
 
-Show the script and the look in one line (subject, setting, style), and ask for the go-ahead:
-the preview spends credits, and its result gives the full video's price. That yes approves the
-first call.
+Show the script and the look in one line (subject, setting, style), and ask one go-ahead: the
+preview spends credits, and its result gives the full video's price. That yes approves the first
+call.
 
 ## Make it voice-first
 
@@ -54,29 +54,35 @@ Read [Job lifecycle](references/job-lifecycle.md). Call `vidiq_generate_video` o
 
 Leave out `duration`, `scenes`, `model`, `resolution`, and `startWhole` unless the creator asked
 for them. The voice is made first and the picture is cut to it, so the script sets the length.
-Keep the returned `videoId`, follow the result's `message`, and poll `vidiq_job_poll` with the
-`videoId` when no card shows progress.
+Keep the returned `videoId` and follow the result's `message`.
 
 ## Preview, then the full video
 
-The start result means the preview is being made; call it ready only when the card or a later
-`vidiq_job_poll` read says so. Then tell the creator in one line what the result says: what
-started, what it charged, and what the rest costs. Where the card carries the button, ask no
-separate question. On a yes in the chat, call `vidiq_generate_video` with the result's `planId`
-alone. The finished video is put together
-by itself: never call `vidiq_compose` for it. A change after the preview goes to one scene:
-`videoId`, `scene`, and a `prompt` saying only what to change, charged as a clip. A scene refused
-by content rules needs a new description from the creator, never the same words. When credits
-fall short, offer only what the result offers. More cases are in
-[Troubleshooting](references/troubleshooting.md).
+Where the result says a card shows the video, do not poll: reply at once with what started, what
+it charged, and what the rest costs, in the result's words, and that the card shows the preview
+when it is ready, with the button for the rest; ask no separate question. Where the result says
+this chat shows no card, poll `vidiq_job_poll` with the `videoId` until the preview is ready, then
+say the same with its link. On a yes in the chat, call `vidiq_generate_video` with the result's
+`planId` alone.
 
-## Package and offer to post
+Answer that yes in one reply: what started and what it charged, in the result's words; a title
+with the payoff in its first words (`vidiq_generate_titles` with `type: "short"` helps); a
+two-line description with the topic's search phrase; and one offer to post, through the card's
+Post button once the video is ready, or on the creator's word. Where a card shows progress, do
+not poll or wait for the finished link. In a chat with no card, poll until the result gives the
+link and include it. Never promise to come back later: you speak only when the creator writes.
 
-Give the creator the finished video's link from the result. Draft a title (`vidiq_generate_titles`
-with `type: "short"` helps) with the payoff in its first words, and a two-line description with
-the topic's search phrase. Offer once to post it. On a yes, follow `vidiq-publishing`:
-`vidiq_video_upload` with the exact `videoUrl`, then `vidiq_social_post_draft_create` with a
-YouTube destination; ask for the channel, title, and privacy, show the draft, and publish only on
+The finished video is put together by itself: never call `vidiq_compose` for it. A change after
+the preview goes to one scene: `videoId`, `scene`, and a `prompt` saying only what to change,
+charged as a clip. A scene refused by content rules needs a new description from the creator,
+never the same words. When credits fall short, offer only what the result offers. More cases are
+in [Troubleshooting](references/troubleshooting.md).
+
+## Post on the creator's word
+
+Follow `vidiq-publishing`: read the finished `videoUrl` with `vidiq_job_poll` and the `videoId`,
+call `vidiq_video_upload` with it exactly, then `vidiq_social_post_draft_create` with a YouTube
+destination; ask for the channel, title, and privacy, show the draft, and publish only on
 approval. Call it posted only once `vidiq_social_post_status` shows the destination completed,
 with its link. A card's Post button does the same.
 
@@ -90,4 +96,5 @@ with its link. A card's Post button does the same.
 - Quote a price, length, voice, button, or result the tool did not state.
 - Re-plan, rewrite, or start another video after the preview unless the creator asks; never
   resend a call because it is slow.
+- Promise to come back later, or to send the link when the video is ready.
 - Publish or schedule anything the creator has not approved as a draft.

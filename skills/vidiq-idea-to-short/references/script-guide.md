@@ -8,8 +8,8 @@ and every sentence is something to show.
 
 - Aim for about 60 to 110 words, roughly 25 to 50 seconds spoken. Go longer only when the creator
   asks; YouTube treats an upright video of up to three minutes as a Short.
-- Measure the final words with `vidiq_before_stating_script_length` and report the runtime as an
-  estimate. The finished video's real length comes from the voice; the result states it.
+- Measure the final words once with `vidiq_before_stating_script_length` and report the runtime
+  as an estimate. The finished video's real length comes from the voice; the result states it.
 - Write sentences of about 5 to 14 words. Each becomes a shot of a few seconds; a long sentence
   is split between its words, which reads less cleanly.
 
@@ -46,10 +46,11 @@ Never stack asks ("like, comment, and subscribe").
 
 ## Worked example: from the creator's channel
 
-The creator runs a home-baking channel. `vidiq_channel_videos` with `videoFormat: "short"` and
-`popular: true` shows that their quick troubleshooting Shorts outperform their recipe Shorts. The
-assistant offers three angles and recommends "why banana bread sinks"; the creator agrees and
-wants it in English. Script, 85 words:
+The creator asks, openly, "make me a Short for my channel". They run a home-baking channel, and
+`vidiq_channel_videos` with `videoFormat: "short"` and `popular: true` shows that their quick
+troubleshooting Shorts outperform their recipe Shorts. Because the request names no topic, the
+assistant offers three angles and recommends "why banana bread sinks"; the creator agrees. With a
+named topic it would have gone straight to the script and the go-ahead. Script, 85 words:
 
 > Your banana bread sinks in the middle because it isn't done yet.
 > The edges set first, so the top looks ready long before the center is.
@@ -83,10 +84,11 @@ A personal-finance creator pastes a script and asks for a Short from it:
 > If your rent alone takes half, start with the twenty and build from there.
 > Which part is hardest for you? Tell me in the comments.
 
-The assistant suggests one change, once: open on the payoff instead of the greeting, for example
-"Here's how to split every paycheck in ten seconds." The creator keeps their own opening, so the
-`narration` is their script exactly, greeting included. Their ask is a comment question, which
-suits a topic people disagree about; the assistant does not add Subscribe. The call is:
+In the same message as the script and the look, the assistant suggests one change, once: open on
+the payoff instead of the greeting, for example "Here's how to split every paycheck in ten
+seconds." The creator answers "keep my original, go ahead", so that one reply approves the video
+and the `narration` is their script exactly, greeting included. Their ask is a comment question,
+which suits a topic people disagree about; the assistant does not add Subscribe. The call is:
 
 ```json
 {
