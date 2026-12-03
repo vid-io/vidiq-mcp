@@ -42,14 +42,17 @@ If the listed tool has no `voiceover` field, it is an older version that charges
 submit: follow its own description and inputs. Before several shots, tell the user the total cost
 in vidIQ credits; wait for a yes only when they asked to see it first.
 
-## After the start
+## After the call
 
-Follow the result's `message` and keep its `videoId`. Reply at once with what started, what it
-charged, and what the rest costs, in the result's words; credits come only from what the result
-states. Where a card shows the video, do not poll: the card shows progress and the button for the
-rest. Without a card, call `vidiq_job_poll` with the `videoId` until it is ready, then give its
-link exactly as returned. On the user's yes, call `vidiq_generate_video` with the result's
-`planId` alone. With no `planId`, the whole video started.
+When `videoStatus` is `confirm` or `plan_needed`, nothing started or was charged: relay the
+result's question or next step, and on the user's answer call again as its `message` says.
+
+When it is `started`, keep its `videoId` and reply at once with what started, what it charged,
+and what the rest costs, in the result's words; credits come only from what the result states.
+Where a card shows the video, do not poll: the card shows progress and the button for the rest.
+Without a card, call `vidiq_job_poll` with the `videoId` until it is ready, then give its link
+exactly as returned. On the user's yes, call `vidiq_generate_video` with the held rest's `planId`
+alone. When the result holds nothing back, the whole video started.
 
 Changes stay on this video through `videoId`: a `scene` with a `prompt` of what to change, a
 longer `duration`, or `music` alone. A refused prompt needs new words from the user. To post,
