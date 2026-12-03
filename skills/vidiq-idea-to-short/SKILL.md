@@ -55,7 +55,10 @@ Read [Job lifecycle](references/job-lifecycle.md). Call `vidiq_generate_video` o
 
 Leave out `duration`, `scenes`, `model`, `resolution`, and `startWhole` unless the creator asked
 for them. The voice is made first and the picture is cut to it, so the script sets the length.
-Keep the returned `videoId` and follow the result's `message`.
+Keep the returned `videoId` and follow the result's `message`. If it says a narrated video is not
+available here, say so once in its words, do not call again, and deliver the approved script, title,
+and description; offer nothing paid the result does not name, and never drop the narration to get a
+silent video made.
 
 ## Preview, then the full video
 
