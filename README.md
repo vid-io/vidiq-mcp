@@ -159,7 +159,8 @@ folds Packaging Comparison into Packaging Studio as a compare mode and shortens 
 description so the full list fits in Codex and ChatGPT. Version 0.2.8 removes Channel Audit; the
 hosted `vidiq_youtube_channel_audit` tool runs the audit directly. Version 0.2.9 adds
 `/vidiq:vidiq-video-editing`. Version 0.2.10 adds `/vidiq:vidiq-idea-to-short`, which makes a
-narrated YouTube Short from an idea or a script.
+narrated YouTube Short from an idea or a script, and `/vidiq:vidiq-video-generation`, which makes
+any other new video from a prompt, a script, or pictures.
 
 #### Grok Build
 
