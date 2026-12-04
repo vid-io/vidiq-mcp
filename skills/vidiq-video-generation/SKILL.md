@@ -17,12 +17,12 @@ is not available, say that vidIQ's video tool is not connected.
   rocket launch, a paper boat on a rainy street), or an explainer with visuals:
   `vidiq_generate_video`. This covers requests like "make a video about X" or "make an
   animation of X".
-- An intro, a title sequence, or anything that must show exact words or a logo:
-  `vidiq_motion_graphics`. It renders a layout you describe (`root`: text, numbers, icons, the
-  user's image or logo, with animations) for `durationSeconds`, in 16:9, vertical, or square. It
-  charges the whole render on submit, so in one message ask for any words it must show that the
-  request lacks (a channel name) and confirm its cost in vidIQ credits, as its description states,
-  before starting.
+- A motion graphic the user asks for by name (an animated title card, kinetic text, a lower
+  third, a stat or milestone card): `vidiq_motion_graphics`. It renders a layout you describe
+  (`root`: text, numbers, icons, the user's image or logo, with animations) for
+  `durationSeconds`, in 16:9, vertical, or square. It charges the whole render on submit, so in
+  one message ask for any words it must show that the request lacks (a channel name) and confirm
+  its cost in vidIQ credits, as its description states, before starting.
 - No subject ("generate a video"): ask only what it should show, then start.
 - Something drawn from the user's own data or text (a chart from numbers, a diagram, a GIF, a
   slideshow of their bullet points), or an animation for a page or interface asked for as such (a
@@ -89,4 +89,5 @@ charge the same way and poll it with `vidiq_job_poll` until the `videoUrl` is re
 - Ask a go-ahead before the first `vidiq_generate_video` call, or add a question beside the tool's
   own for the rest.
 - Quote a price, length, or link the result did not give.
+- Suggest or add a motion graphic, intro, or title card the user did not ask for.
 - Start the rest without the user's yes, or resend a call because it is slow.

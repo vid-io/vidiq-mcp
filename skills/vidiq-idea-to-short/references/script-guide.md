@@ -19,21 +19,20 @@ and every sentence is something to show.
    No greeting, channel name, or "in this video".
 2. **Body.** One idea per sentence, in the order the viewer needs them. Name something visible in
    each sentence (a hand, a tool, a place, a result) so its shot has a subject.
-3. **Payoff.** Deliver what the hook promised before the ask.
-4. **One ask, last line.** Give it a reason and keep it under about 10 words.
+3. **Payoff, last line.** Deliver what the hook promised, and end there.
 
-## Choose the ask
+## An ask only when the creator wants one
 
-- **Subscribe** when the channel keeps making this kind of Short and the creator wants the
-  viewer back: "Subscribe for one fix like this every week." A narration that asks viewers to
-  subscribe can show an animated Subscribe button over those words; mention it only once the
-  result or card shows it.
-- **A comment question** when the topic invites a choice or an opinion: "Which one would you
-  pick? Tell me below."
-- **A pointer** when the Short leads to something the creator already has, such as a longer
-  video. Name it; do not promise a link the post will not carry.
+By default the script has no call to action. Add one ask, as its last line, only when the creator
+asked for one or named a goal that needs it, such as more subscribers or more comments; never more
+than one. Give it a reason and keep it under about 10 words:
 
-Never stack asks ("like, comment, and subscribe").
+- **Subscribe** for a goal of subscribers: "Subscribe for one fix like this every week." A
+  narration that asks viewers to subscribe can show an animated Subscribe button over those words;
+  mention it only once the result or card shows it.
+- **A comment question** for a goal of comments: "Which one would you pick? Tell me below."
+- **A follow, or a pointer** to something the creator already has, such as a longer video. Name
+  it; do not promise a link the post will not carry.
 
 ## Write for the voice
 
@@ -51,7 +50,8 @@ The creator asks, openly, "make me a Short for my channel". They run a home-baki
 troubleshooting Shorts clearly outperform their recipe Shorts. That makes the pick clear, so the
 assistant writes "why banana bread sinks" and starts it in the same turn, naming two other
 troubleshooting angles in the reply. With a named topic it would also go straight to the script
-and the call. Script, 85 words:
+and the call. The creator asked for no call to action, so the script ends on the payoff. Script, 86
+words:
 
 > Your banana bread sinks in the middle because it isn't done yet.
 > The edges set first, so the top looks ready long before the center is.
@@ -60,15 +60,14 @@ and the call. Script, 85 words:
 > If wet batter clings to it, bake ten more minutes.
 > Cover the top with foil so it doesn't burn.
 > Then let it cool in the tin for fifteen minutes before you turn it out.
-> Subscribe for one baking fix like this every week.
+> The skewer, not the clock, tells you when it's done.
 
-The ask is Subscribe because the channel posts a fix like this every week. In the same turn as
-the script, the call is:
+In the same turn as the script, the call is:
 
 ```json
 {
   "prompt": "A YouTube Short for my baking channel on why banana bread sinks in the middle. Look: a bright home kitchen, close-ups of the loaf, a skewer, hands, warm daylight.",
-  "narration": "Your banana bread sinks in the middle because it isn't done yet. The edges set first, so the top looks ready long before the center is. Skip the timer and grab a skewer. Push it into the very middle of the loaf. If wet batter clings to it, bake ten more minutes. Cover the top with foil so it doesn't burn. Then let it cool in the tin for fifteen minutes before you turn it out. Subscribe for one baking fix like this every week.",
+  "narration": "Your banana bread sinks in the middle because it isn't done yet. The edges set first, so the top looks ready long before the center is. Skip the timer and grab a skewer. Push it into the very middle of the loaf. If wet batter clings to it, bake ten more minutes. Cover the top with foil so it doesn't burn. Then let it cool in the tin for fifteen minutes before you turn it out. The skewer, not the clock, tells you when it's done.",
   "voiceover": "on",
   "aspectRatio": "9:16"
 }
@@ -89,8 +88,8 @@ The assistant starts the video with their words at once: the `narration` is thei
 greeting included. In the reply to the start, beside what started and what the rest costs, it
 offers one change, once: open on the payoff instead of the greeting, for example "Here's how to
 split every paycheck in ten seconds", which would start a new, charged first part with that line.
-Their ask is a comment question, which suits a topic people disagree about; the assistant does
-not add Subscribe. The call is:
+The comment question is the creator's own line, so it stays; the assistant adds no ask of its own.
+The call is:
 
 ```json
 {

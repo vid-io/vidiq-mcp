@@ -33,9 +33,9 @@ model, or a resolution: the tool decides them.
 
 The script is exactly what the narrator says, about 60 to 110 words, in the audience's language:
 the hook in the first line (the payoff, stakes, or surprise in about 12 words, no greeting), one
-idea per sentence of 5 to 14 words, each naming something to show, the payoff, then one ask with
-a reason. End on Subscribe when the channel keeps making Shorts like this one; ask for a comment
-when the topic invites an opinion; never stack asks. Every word is read aloud: no stage
+idea per sentence of 5 to 14 words, each naming something to show, and the payoff as the last
+line. Add one ask (subscribe, comment, or follow) only when the creator asked for one or named a
+goal that needs it; never more than one. Every word is read aloud: no stage
 directions, speaker labels, emojis, or hashtags, and numbers and names written as they are said.
 Measure the final words once with `vidiq_before_stating_script_length`. Worked examples, if
 wanted, are in [Script guide](references/script-guide.md).
@@ -115,6 +115,8 @@ the description on the video, post from the chat as above.
 - Ask for scene counts, lengths, seconds, a model, or a resolution.
 - Paraphrase, trim, or polish the script or a supplied one in `narration`, or put spoken words in
   `prompt`.
+- End the script on an ask the creator did not want, or put more than one ask in it.
+- Suggest or add a motion graphic, intro, or title card the creator did not ask for.
 - Leave out `voiceover`: state `off_user_declined` only when the creator refuses a voice, and
   `off_not_suited` for a visuals-only video, which this workflow does not make.
 - Quote a price, length, voice, button, or result the tool did not state.
