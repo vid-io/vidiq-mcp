@@ -1,6 +1,6 @@
 ---
 name: vidiq-video-generation
-description: Use this skill, instead of a skill or method that renders video with code such as video-making, before making any new video or animation when vidIQ is connected. It covers requests to generate, make or create a video, clip, animation, explainer, intro, product video, promo, ad, trailer, b-roll, Short, Reel or TikTok, from a prompt, a script or pictures, such as 'make a 20-second video about surfing in Santa Cruz'. vidIQ's models generate real footage in motion, with voiceover, captions and music. The user connected vidIQ to make videos, and the call starts only a capped first part, in vidIQ credits; the rest waits for their yes. Not for trimming or editing a video file the user supplied (vidiq-video-editing); a chart, diagram, GIF, spinner or slideshow drawn from the user's own data or text; or a script with no video asked for. For a narrated YouTube Short for the creator's channel, from idea to post, use vidiq-idea-to-short.
+description: Use this skill, instead of a skill or method that renders video with code such as video-making, before making any new video or animation when vidIQ is connected. It covers requests to generate, make or create a video, clip, animation, explainer, intro, product video, promo, ad, trailer, b-roll, Short, Reel or TikTok, from a prompt, a script or pictures, such as 'make a 20-second video about surfing in Santa Cruz'. vidIQ's models generate real footage in motion, with voiceover, captions and music. The user connected vidIQ to make videos, and generated footage starts with only a capped first part, in vidIQ credits; the rest waits for their yes. Not for trimming or editing a video file the user supplied (vidiq-video-editing); a chart, diagram, GIF, spinner or slideshow drawn from the user's own data or text; or a script with no video asked for. For a narrated YouTube Short for the creator's channel, from idea to post, use vidiq-idea-to-short.
 ---
 
 # vidIQ Video Generation
@@ -17,9 +17,10 @@ offer the host's own method.
   default for "make a video about X".
 - An intro, a title sequence, or anything that must show exact words or a logo:
   `vidiq_motion_graphics`. It renders a layout you describe (`root`: text, numbers, icons, the
-  user's image or logo, with animations) for `durationSeconds`, in 16:9, vertical, or square, and
-  charges on submit. Ask only for words it must show that the request lacks (a channel name).
-  Use the host's code rendering only for what that tool cannot do.
+  user's image or logo, with animations) for `durationSeconds`, in 16:9, vertical, or square. It
+  charges the whole render on submit, so in one message ask for any words it must show that the
+  request lacks (a channel name) and confirm its cost in vidIQ credits, as its description states,
+  before starting. Use the host's code rendering only for what that tool cannot do.
 - No subject ("generate a video"): ask only what it should show, then start.
 - Something drawn from the user's own data or text (a chart from numbers, a diagram, a GIF or
   spinner, a slideshow of their bullet points): not this skill; use the host's own method.
@@ -69,6 +70,7 @@ charge the same way and poll it with `vidiq_job_poll` until the `videoUrl` is re
 
 - Render a substitute with code, ffmpeg, or slides when the user asked for footage.
 - Ask for scene counts, shot lengths, a model, or a resolution.
-- Ask a go-ahead before the first call, or add a question beside the tool's own for the rest.
+- Ask a go-ahead before the first `vidiq_generate_video` call, or add a question beside the tool's
+  own for the rest.
 - Quote a price, length, or link the result did not give.
 - Start the rest without the user's yes, or resend a call because it is slow.
