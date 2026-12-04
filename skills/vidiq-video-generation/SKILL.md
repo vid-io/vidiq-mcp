@@ -50,7 +50,7 @@ with the same arguments without `quoteOnly`. Call `vidiq_generate_video` once wi
   spoken to the viewer, saying what the pictures cannot (why, how, what it means), never what is
   on screen. An ad: the offer, a reason to come, a call to action. An explainer: actually explain,
   cause to effect, in plain words. Size: at most 2 words a second of a length the user gave (40
-  for 20 seconds; in Chinese, Japanese, or Korean about 4, 7, or 5 characters a second); without
+  for 20 seconds; Chinese characters and kanji count 4 a second, kana 7, Hangul 5); without
   one, 60 to 110 words. The voice sets the video's length, and the priced first part and
   the user's yes cover the rest. No stage directions, labels, or hashtags. A line a person says on
   camera goes in `spokenLine`.
