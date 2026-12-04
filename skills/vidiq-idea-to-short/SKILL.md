@@ -31,13 +31,19 @@ model, or a resolution: the tool decides them.
 
 ## Write the script
 
-The script is exactly what the narrator says, in the audience's language: about 45 to 55 words,
-a video of about 20 seconds, unless the creator gave a length (then at most 2 words a second of it):
-the hook in the first line (the payoff, stakes, or surprise in about 12 words, no greeting), one
-idea per sentence of 5 to 14 words, each naming something to show, and the payoff as the last
-line. Add one ask (subscribe, comment, or follow) only when the creator asked for one or named a
-goal that needs it; never more than one. Every word is read aloud: no stage
-directions, speaker labels, emojis, or hashtags, and numbers and names written as they are said.
+The script is exactly what the narrator says, in the audience's language: about 35 words (30 to
+40), about five breaths, a video of about 20 seconds, unless the creator gave a length (then at
+most 2 words a second of it). Write natural sentences of varied length, the way a good narrator
+speaks. The tool voices the script first and changes the picture at each sentence end, and at a
+comma, semicolon, colon, or dash where the voice pauses with at least 6 words on each side of it.
+So write in breaths of 6 to 9 words, each naming something to show: a sentence is one breath, or
+two or three joined by commas. A comma after fewer than 6 words does not change the picture, so
+such a sentence counts as one breath and stays within 9 words. The hook is the first sentence: one
+breath of at most 7 words with no comma (the payoff, stakes, or surprise, no greeting), because it
+is the first shot and the preview. The payoff is the last breath. No lists of bare noun phrases.
+Add one ask (subscribe, comment, or follow) only when the creator asked for one or named a goal
+that needs it; never more than one. Every word is read aloud: no stage directions, speaker labels,
+emojis, or hashtags, and numbers and names written as they are said.
 Measure the final words once with `vidiq_before_stating_script_length`. Worked examples, if
 wanted, are in [Script guide](references/script-guide.md).
 
