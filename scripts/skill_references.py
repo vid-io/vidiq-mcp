@@ -14,7 +14,8 @@ SKILLS = frozenset(
         "comment-insights", "competitor-watchlist", "get-started", "idea-to-short",
         "new-upload-review", "next-video-planner", "packaging-studio", "publishing",
         "retention-analysis", "shorts-inspiration", "trend-radar",
-        "video-breakdown", "video-editing", "video-ideas", "video-metadata", "youtube-seo",
+        "video-breakdown", "video-editing", "video-generation", "video-ideas", "video-metadata",
+        "youtube-seo",
     )
 )
 SHARED_REFERENCES = {

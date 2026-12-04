@@ -20,7 +20,8 @@ directions. Use `vidiq-next-video-planner` for choosing an upload
 from channel performance and demand evidence, `vidiq-youtube-seo` for keywords, tags, and
 descriptions, `vidiq-video-breakdown` for any public video by URL, and `vidiq-video-metadata` to
 apply an approved change to an owned video. Use `vidiq-idea-to-short` to make a narrated YouTube
-Short from an idea or a script. Use `vidiq-publishing` to adapt supplied content,
+Short from an idea or a script, and `vidiq-video-generation` for any other new video, clip, or ad
+from a prompt, a script, or pictures. Use `vidiq-publishing` to adapt supplied content,
 prepare drafts across connected accounts, publish approved versions, or check delivery. Use
 `vidiq-video-editing` for any edit to a video, alongside the creator's own editing skill or tool
 when they have one, and to open a cut for the creator's frame-accurate notes or apply those

@@ -5,8 +5,6 @@ description: Take a creator from an idea to a narrated YouTube Short in one sitt
 
 # vidIQ Idea to Short
 
-Read [Live surface notes](references/live-surface-notes.md) first, even when using only supplied evidence.
-
 Make one narrated, vertical Short with `vidiq_generate_video` and carry it to a post. The tool
 plans the scenes, their lengths, and the cut; you bring the angle, the script, and the creator's
 approvals. If `vidiq_generate_video` is not listed, or its listed schema has no `narration` and
@@ -33,11 +31,14 @@ model, or a resolution: the tool decides them.
 
 ## Write the script
 
-Read [Script guide](references/script-guide.md). The script is exactly what the narrator says,
-about 60 to 110 words: the hook in the first line (no greeting), one idea per sentence of 5 to 14
-words, each naming something to show, and one ask at the end. End on Subscribe when the channel
-keeps making Shorts like this one; ask for a comment when the topic invites an opinion; never
-stack asks. Measure the final words once with `vidiq_before_stating_script_length`.
+The script is exactly what the narrator says, about 60 to 110 words, in the audience's language:
+the hook in the first line (the payoff, stakes, or surprise in about 12 words, no greeting), one
+idea per sentence of 5 to 14 words, each naming something to show, the payoff, then one ask with
+a reason. End on Subscribe when the channel keeps making Shorts like this one; ask for a comment
+when the topic invites an opinion; never stack asks. Every word is read aloud: no stage
+directions, speaker labels, emojis, or hashtags, and numbers and names written as they are said.
+Measure the final words once with `vidiq_before_stating_script_length`. Worked examples, if
+wanted, are in [Script guide](references/script-guide.md).
 
 Use a script the creator supplies word for word and start with it at once. If its hook is weak,
 offer one stronger opening line in the reply to the start, as an optional change; never hold the
@@ -50,8 +51,7 @@ says a yes is needed.
 
 ## Make it voice-first
 
-Read [Job lifecycle](references/job-lifecycle.md). In the same turn as the script, call
-`vidiq_generate_video` once with:
+In the same turn as the script, call `vidiq_generate_video` once with:
 
 - `prompt`: the creator's request and the look (subject, setting, style), never words to be heard;
 - `narration`: the script, character for character;
@@ -59,19 +59,21 @@ Read [Job lifecycle](references/job-lifecycle.md). In the same turn as the scrip
 
 Leave out `duration`, `scenes`, `model`, `resolution`, and `startWhole` unless the creator asked
 for them. The voice is made first and the picture is cut to it, so the script sets the length.
-Keep the returned `videoId` and follow the result's `message`.
+Keep the returned `videoId` and follow the result's `message`. When its `videoStatus` is
+`confirm` or `plan_needed`, nothing started or was charged: relay its question or next step.
 
 ## Preview, then the full video
 
 When the result holds part of the video back with a `planId`, it is a preview. Where the result
 says a card shows the video, do not poll: reply at once with the script being voiced, what
-started, what it charged, and what the rest costs, in the result's words, and that the card shows
-the preview when it is ready, with the button for the rest; ask no separate question. Changes to
-the script or the look come after the preview. Where the result says this chat shows no card,
-poll `vidiq_job_poll` with the `videoId` until the preview is ready, then say the same with its
-link. On a yes in the chat, call `vidiq_generate_video` with the result's `planId` alone.
+started, what it charged, and what the rest costs, in the result's words (credits only as the
+result states them), and that the card shows the preview when it is ready, with the button for
+the rest; ask no separate question. Changes to the script or the look come after the preview.
+Where the result says this chat shows no card, poll `vidiq_job_poll` with the `videoId` until the
+preview is ready, then say the same with its link exactly as returned. On a yes in the chat, call
+`vidiq_generate_video` with the result's `planId` alone; never resend a call because it is slow.
 
-When nothing is held back (no `planId`: a script of one or two shots, or a creator who asked for
+When a started result holds nothing back (a script of one or two shots, or a creator who asked for
 the whole video at once), the whole video started and no second yes comes. Package it in the
 reply to that start result, as below.
 
