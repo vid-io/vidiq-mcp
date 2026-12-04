@@ -54,6 +54,8 @@ After setup, use the creator's stated decision. If it is unclear, ask one compac
 - **Package an existing idea or video:** `vidiq-packaging-studio`.
 - **Discover an idea:** `vidiq-video-ideas`; feed its concept cards into packaging for an
   end-to-end request.
+- **Make a video:** `vidiq-video-generation`, from a prompt, a script, or pictures.
+- **Make a Short:** `vidiq-idea-to-short`, from an idea or a script to a narrated Short.
 - **Review performance:** the `vidiq_youtube_channel_audit` tool for the whole channel, or
   `vidiq-new-upload-review` for a recent upload.
 - **Change something on YouTube:** `vidiq-video-metadata` for a video's details or thumbnail.

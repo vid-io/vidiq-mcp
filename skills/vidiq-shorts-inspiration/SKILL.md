@@ -67,4 +67,5 @@ separate. State actual watch status and material coverage limits.
 Change subject, wording, examples, visuals, and payoff; use original or appropriately licensed
 footage/audio, preserving required attribution. Do not copy or reupload source clips. Additional
 generation requires a request and relevant source and likeness rights. Voice cloning also
-requires explicit speaker consent.
+requires explicit speaker consent. To make a chosen adaptation into a narrated Short, switch to
+`vidiq-idea-to-short` when available.
