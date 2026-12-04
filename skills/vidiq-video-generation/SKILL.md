@@ -33,7 +33,9 @@ offer the host's own method.
 ## Start it
 
 The tool starts only a priced first part and holds the rest for the user's yes, so the request
-approves the first call: ask nothing before it. Call `vidiq_generate_video` once with:
+approves the first call: ask nothing before it. When the user asks for the price first, add
+`quoteOnly: true`: nothing starts or is charged, and the result's `planId` starts the chosen way
+on their yes. Call `vidiq_generate_video` once with:
 
 - `prompt`: the user's request, whole, in their words; never words to be heard.
 - `duration`: only when the user gave a length ("20 second video" is `20`).
