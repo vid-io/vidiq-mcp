@@ -6,8 +6,9 @@ and every sentence is something to show.
 
 ## Size
 
-- Aim for about 60 to 110 words, roughly 25 to 50 seconds spoken. Go longer only when the creator
-  asks; YouTube treats an upright video of up to three minutes as a Short.
+- Without a length from the creator, aim for about 45 to 55 words, a video of about 20 seconds.
+  With a length, write at most 2 words a second of it. Go longer only when the creator asks;
+  YouTube treats an upright video of up to three minutes as a Short.
 - Measure the final words once with `vidiq_before_stating_script_length` and report the runtime
   as an estimate. The finished video's real length comes from the voice; the result states it.
 - Write sentences of about 5 to 14 words. Each becomes a shot of a few seconds; a long sentence
@@ -50,16 +51,14 @@ The creator asks, openly, "make me a Short for my channel". They run a home-baki
 troubleshooting Shorts clearly outperform their recipe Shorts. That makes the pick clear, so the
 assistant writes "why banana bread sinks" and starts it in the same turn, naming two other
 troubleshooting angles in the reply. With a named topic it would also go straight to the script
-and the call. The creator asked for no call to action, so the script ends on the payoff. Script, 86
+and the call. The creator asked for no call to action, so the script ends on the payoff. Script, 51
 words:
 
-> Your banana bread sinks in the middle because it isn't done yet.
-> The edges set first, so the top looks ready long before the center is.
+> Your banana bread sinks because it isn't done yet.
+> The edges set first, so the top looks ready too early.
 > Skip the timer and grab a skewer.
-> Push it into the very middle of the loaf.
-> If wet batter clings to it, bake ten more minutes.
-> Cover the top with foil so it doesn't burn.
-> Then let it cool in the tin for fifteen minutes before you turn it out.
+> Push it into the middle of the loaf.
+> Wet batter means ten more minutes.
 > The skewer, not the clock, tells you when it's done.
 
 In the same turn as the script, the call is:
@@ -67,7 +66,7 @@ In the same turn as the script, the call is:
 ```json
 {
   "prompt": "A YouTube Short for my baking channel on why banana bread sinks in the middle. Look: a bright home kitchen, close-ups of the loaf, a skewer, hands, warm daylight.",
-  "narration": "Your banana bread sinks in the middle because it isn't done yet. The edges set first, so the top looks ready long before the center is. Skip the timer and grab a skewer. Push it into the very middle of the loaf. If wet batter clings to it, bake ten more minutes. Cover the top with foil so it doesn't burn. Then let it cool in the tin for fifteen minutes before you turn it out. The skewer, not the clock, tells you when it's done.",
+  "narration": "Your banana bread sinks because it isn't done yet. The edges set first, so the top looks ready too early. Skip the timer and grab a skewer. Push it into the middle of the loaf. Wet batter means ten more minutes. The skewer, not the clock, tells you when it's done.",
   "voiceover": "on",
   "aspectRatio": "9:16"
 }

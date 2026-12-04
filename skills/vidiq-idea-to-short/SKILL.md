@@ -31,7 +31,8 @@ model, or a resolution: the tool decides them.
 
 ## Write the script
 
-The script is exactly what the narrator says, about 60 to 110 words, in the audience's language:
+The script is exactly what the narrator says, in the audience's language: about 45 to 55 words,
+a video of about 20 seconds, unless the creator gave a length (then at most 2 words a second of it):
 the hook in the first line (the payoff, stakes, or surprise in about 12 words, no greeting), one
 idea per sentence of 5 to 14 words, each naming something to show, and the payoff as the last
 line. Add one ask (subscribe, comment, or follow) only when the creator asked for one or named a
