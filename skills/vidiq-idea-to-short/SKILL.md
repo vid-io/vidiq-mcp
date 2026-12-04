@@ -1,6 +1,6 @@
 ---
 name: vidiq-idea-to-short
-description: Take a creator from an idea to a narrated YouTube Short in one sitting, then offer to post it. Picks the angle from their channel, writes a hook-first script, makes the video voice-first, finishes it after the preview, and packages it for upload. Use when asked 'make me a Short', 'turn this idea into a YouTube Short', 'make a video about [topic] for Shorts', 'make a narrated Short from my script', or 'make and post a Short'. Starts a priced preview at once; the full video waits for the creator's yes. For Shorts ideas alone use vidiq-shorts-inspiration or vidiq-video-ideas; for a script without a video use vidiq-packaging-studio.
+description: Take a creator from an idea to a narrated YouTube Short in one sitting, then offer to post it. Picks the angle from their channel, writes a hook-first script, makes the video voice-first, finishes it on the creator's yes, and packages it for upload. Use when asked 'make me a Short', 'turn this idea into a YouTube Short', 'make a video about [topic] for Shorts', 'make a narrated Short from my script', or 'make and post a Short'. Starts a priced first part at once; any rest waits for the creator's yes. For Shorts ideas alone use vidiq-shorts-inspiration or vidiq-video-ideas; for a script without a video use vidiq-packaging-studio.
 ---
 
 # vidIQ Idea to Short
@@ -45,7 +45,7 @@ offer one stronger opening line in the reply to the start, as an optional change
 video for it.
 
 When the creator asked for a video or a Short to be made, that request approves the first call:
-the tool starts only a priced preview and holds the rest for their yes. Do not ask a go-ahead.
+the tool starts a priced first part and holds any rest for their yes. Do not ask a go-ahead.
 Ask first only when the creator asked for ideas or a script without a video, or when a result
 says a yes is needed.
 
@@ -62,20 +62,23 @@ for them. The voice is made first and the picture is cut to it, so the script se
 Keep the returned `videoId` and follow the result's `message`. When its `videoStatus` is
 `confirm` or `plan_needed`, nothing started or was charged: relay its question or next step.
 
-## Preview, then the full video
+## What started, then the rest
 
-When the result holds part of the video back with a `planId`, it is a preview. Where the result
-says a card shows the video, do not poll: reply at once with the script being voiced, what
-started, what it charged, and what the rest costs, in the result's words (credits only as the
-result states them), and that the card shows the preview when it is ready, with the button for
-the rest; ask no separate question. Changes to the script or the look come after the preview.
-Where the result says this chat shows no card, poll `vidiq_job_poll` with the `videoId` until the
-preview is ready, then say the same with its link exactly as returned. On a yes in the chat, call
-`vidiq_generate_video` with the result's `planId` alone; never resend a call because it is slow.
+Read what started from the result's `message`, never from a `planId` alone. It says one of three:
 
-When a started result holds nothing back (a script of one or two shots, or a creator who asked for
-the whole video at once), the whole video started and no second yes comes. Package it in the
-reply to that start result, as below.
+- **A preview started, the rest held.** Where the result says a card shows the video, do not
+  poll: reply at once with the script being voiced, what started, what it charged, and what the
+  rest costs, in the result's words (credits only as the result states them), and that the card
+  shows the preview when it is ready, with the button for the rest; ask no separate question.
+  Where it says this chat shows no card, poll `vidiq_job_poll` with the `videoId` until the
+  preview is ready, then say the same with its link exactly as returned.
+- **Part started, the rest held, no preview** ("Held, not charged"). Reply at once with the
+  script being voiced, what started, what it charged, and what the rest costs, in the result's
+  words, and ask for the yes to the rest. Promise no preview or button, and poll for none.
+- **Everything started.** No second yes comes: package it in the reply to that start, as below.
+
+On a yes to the rest, call `vidiq_generate_video` with the result's `planId` alone; never resend
+a call because it is slow. Changes to the script or the look come after the start.
 
 Package in one reply, to the full video's start or to the yes: what started and what it charged,
 in the result's words; a title with the payoff in its first words (`vidiq_generate_titles` with
@@ -86,7 +89,7 @@ the result gives the link and include it. Never promise to come back later: you 
 the creator writes.
 
 The finished video is put together by itself: never call `vidiq_compose` for it. A change after
-the preview goes to one scene: `videoId`, `scene`, and a `prompt` saying only what to change,
+the start goes to one scene: `videoId`, `scene`, and a `prompt` saying only what to change,
 charged as a clip. A scene refused by content rules needs a new description from the creator,
 never the same words. When credits fall short, offer only what the result offers. More cases are
 in [Troubleshooting](references/troubleshooting.md). Changes to a scene, the voice, captions, or
@@ -115,7 +118,7 @@ the description on the video, post from the chat as above.
 - Leave out `voiceover`: state `off_user_declined` only when the creator refuses a voice, and
   `off_not_suited` for a visuals-only video, which this workflow does not make.
 - Quote a price, length, voice, button, or result the tool did not state.
-- Re-plan, rewrite, or start another video after the preview unless the creator asks; never
+- Re-plan, rewrite, or start another video after the start unless the creator asks; never
   resend a call because it is slow.
 - Promise to come back later, or to send the link when the video is ready.
 - Publish or schedule anything the creator has not approved as a draft.

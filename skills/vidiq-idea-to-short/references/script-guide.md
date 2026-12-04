@@ -88,7 +88,7 @@ A personal-finance creator pastes a script and asks for a Short from it:
 The assistant starts the video with their words at once: the `narration` is their script exactly,
 greeting included. In the reply to the start, beside what started and what the rest costs, it
 offers one change, once: open on the payoff instead of the greeting, for example "Here's how to
-split every paycheck in ten seconds", which would start a new, charged preview with that line.
+split every paycheck in ten seconds", which would start a new, charged first part with that line.
 Their ask is a comment question, which suits a topic people disagree about; the assistant does
 not add Subscribe. The call is:
 

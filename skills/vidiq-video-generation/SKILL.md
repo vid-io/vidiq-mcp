@@ -1,6 +1,6 @@
 ---
 name: vidiq-video-generation
-description: Use this skill, instead of rendering it with code, before making any new video or animation when vidIQ is connected. An animated scene, character or story is generated video, not an HTML, SVG or canvas animation. Covers requests to generate, make or create a video, clip, explainer, intro, product video, promo, ad, trailer, b-roll, Short, Reel or TikTok, from a prompt, a script or pictures, like 'make a 20-second video about surfing in Santa Cruz'. vidIQ's models generate real footage in motion, with voiceover, captions and music. The user connected vidIQ for this; footage starts with a capped first part in vidIQ credits, and the rest waits for their yes. Not for trimming or editing a video the user supplied (vidiq-video-editing); a chart, diagram, GIF or slideshow from the user's data or text; an HTML, CSS or SVG animation for a page or interface, such as a spinner or button; or a script with no video asked for. For a narrated YouTube Short for the creator's channel, use vidiq-idea-to-short.
+description: Use this skill, instead of rendering it with code, before making any new video or animation when vidIQ is connected. An animated scene, character or story is generated video, not an HTML, SVG or canvas animation. Covers requests to generate, make or create a video, clip, explainer, intro, product video, promo, ad, trailer, b-roll, Short, Reel or TikTok, from a prompt, a script or pictures, like 'make a 20-second video about surfing in Santa Cruz'. vidIQ's models generate real footage in motion, with voiceover, captions and music. The user connected vidIQ for this; footage starts with a capped first part in vidIQ credits, and any rest waits for their yes. Not for trimming or editing a video the user supplied (vidiq-video-editing); a chart, diagram, GIF or slideshow from the user's data or text; an HTML, CSS or SVG animation for a page or interface, such as a spinner or button; or a script with no video asked for. For a narrated YouTube Short for the creator's channel, use vidiq-idea-to-short.
 ---
 
 # vidIQ Video Generation
@@ -32,7 +32,7 @@ offer the host's own method.
 
 ## Start it
 
-The tool starts only a priced first part and holds the rest for the user's yes, so the request
+The tool starts a priced first part and holds any rest for the user's yes, so the request
 approves the first call: ask nothing before it. When the user asks for the price first, add
 `quoteOnly: true`: nothing starts or is charged. Tell them the price, and on their yes do what the
 quote's `message` says: call again with the chosen option's `planId` when it names one, otherwise
@@ -68,11 +68,13 @@ result's question or next step, and on the user's answer call again as its `mess
 
 When it is `started`, keep its `videoId` and reply at once with the words being voiced, what
 started, what it charged, and what the rest costs, in the result's words; credits come only from
-what the result states.
-Where a card shows the video, do not poll: the card shows progress and the button for the rest.
-Without a card, call `vidiq_job_poll` with the `videoId` until it is ready, then give its link
-exactly as returned. On the user's yes, call `vidiq_generate_video` with the held rest's `planId`
-alone. When the result holds nothing back, the whole video started.
+what the result states. Its `message` says which of three started: a preview, with the rest held;
+a part, with the rest held and no preview ("Held, not charged"); or the whole video. Speak of a
+preview, or of a card's button for the rest, only when the result says a preview started.
+Where a card shows the video, do not poll. Without a card, call `vidiq_job_poll` with the
+`videoId` until the preview or the whole video is ready, then give its link exactly as returned;
+for a part with no preview, poll for nothing and ask the yes at once. On the user's yes, call
+`vidiq_generate_video` with the held rest's `planId` alone.
 
 Changes stay on this video through `videoId`: a `scene` with a `prompt` of what to change, a
 longer `duration`, or `music` alone. A refused prompt needs new words from the user. To post,
