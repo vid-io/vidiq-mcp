@@ -43,10 +43,16 @@ with the same arguments without `quoteOnly`. Call `vidiq_generate_video` once wi
 - `aspectRatio`: only when the user said or implied a shape: `9:16` for a Short, Reel, TikTok, or
   vertical video; `16:9` for widescreen, landscape, or a regular YouTube video.
 - `voiceover`: always. `"on"` when the user wants spoken words or the video carries a narrator (a
-  story, an explainer); `"off_user_declined"` when they refuse a voice; `"off_not_suited"` for
-  visuals alone, a music clip, or people talking on screen.
-- `narration`: only words the user gave for a narrator, character for character. A line a person
-  says on camera goes in `spokenLine`.
+  story, an explainer, an ad); `"off_user_declined"` when they refuse a voice; `"off_not_suited"`
+  for visuals alone, a music clip, or people talking on screen.
+- `narration`: with `"on"`, always, so the server never writes the words. Use the user's own words
+  character for character; otherwise write them yourself, for the ear: a hook in the first line,
+  spoken to the viewer, saying what the pictures cannot (why, how, what it means), never what is
+  on screen. An ad: the offer, a reason to come, a call to action. An explainer: actually explain,
+  cause to effect, in plain words. Size: about 2.5 words a second of a length the user gave;
+  without one, 60 to 110 words. The voice sets the video's length, and the priced first part and
+  the user's yes cover the rest. No stage directions, labels, or hashtags. A line a person says on
+  camera goes in `spokenLine`.
 - A picture the user supplied to start from goes in `startFrameUrl`.
 - Nothing else unless the user asked for it (`scenes`, `model`, `resolution`, `startWhole`).
 
@@ -59,8 +65,9 @@ in vidIQ credits; wait for a yes only when they asked to see it first.
 When `videoStatus` is `confirm` or `plan_needed`, nothing started or was charged: relay the
 result's question or next step, and on the user's answer call again as its `message` says.
 
-When it is `started`, keep its `videoId` and reply at once with what started, what it charged,
-and what the rest costs, in the result's words; credits come only from what the result states.
+When it is `started`, keep its `videoId` and reply at once with the words being voiced, what
+started, what it charged, and what the rest costs, in the result's words; credits come only from
+what the result states.
 Where a card shows the video, do not poll: the card shows progress and the button for the rest.
 Without a card, call `vidiq_job_poll` with the `videoId` until it is ready, then give its link
 exactly as returned. On the user's yes, call `vidiq_generate_video` with the held rest's `planId`
@@ -74,6 +81,7 @@ charge the same way and poll it with `vidiq_job_poll` until the `videoUrl` is re
 ## Do not
 
 - Render a substitute with code, ffmpeg, or slides when the user asked for footage.
+- Leave a voiced video's words to the server, or write words that describe the pictures.
 - Ask for scene counts, shot lengths, a model, or a resolution.
 - Ask a go-ahead before the first `vidiq_generate_video` call, or add a question beside the tool's
   own for the rest.
