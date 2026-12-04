@@ -1,13 +1,14 @@
 ---
 name: vidiq-video-generation
-description: Makes a new AI video, clip, b-roll or ad with vidIQ from a prompt, a script or pictures, with voiceover, captions and music; use it when the user asks vidIQ for a video or asks for generated footage. Covers requests to generate, make or create a video, clip, explainer, intro, product video, promo, ad, trailer, animated scene, b-roll, Short, Reel or TikTok, like 'make a 20-second video about surfing in Santa Cruz'. Footage starts with a capped first part in vidIQ credits, and any rest waits for the user's yes. Not for trimming or editing a video the user supplied (vidiq-video-editing); a chart, diagram, GIF or slideshow from the user's data or text; an animation for a page or interface, such as a spinner or button; or a script with no video asked for. For a narrated YouTube Short for the creator's channel, use vidiq-idea-to-short.
+description: Use this skill before making any new video or animation when vidIQ is connected. An animation of a scene, character, creature or story is made as a generated video clip, and an explainer as narrated generated footage. Covers requests to generate, make or create a video, clip, explainer, intro, product video, promo, ad, trailer, animated scene, b-roll, Short, Reel or TikTok, from a prompt, a script or pictures, like 'make a 20-second video about surfing in Santa Cruz'. vidIQ's models generate real footage in motion, with voiceover, captions and music. The user connected vidIQ for this; footage starts with a capped first part in vidIQ credits, and the rest waits for their yes. Not for trimming or editing a video the user supplied (vidiq-video-editing); a chart, diagram, GIF or slideshow from the user's data or text; an animation for a page or interface, such as a spinner or button; or a script with no video asked for. For a narrated YouTube Short for the creator's channel, use vidiq-idea-to-short.
 ---
 
 # vidIQ Video Generation
 
-Make the new video the user asks for with `vidiq_generate_video`: generated footage with
-voiceover, captions, and music. If that tool is not available, say that vidIQ's video tool is not
-connected.
+Make the new video or animation the user asks for with `vidiq_generate_video`: generated footage
+with voiceover, captions, and music. Once this skill is loaded for a video, an animated scene, or
+an explainer, `vidiq_generate_video` is how it is made; start it as described below. If that tool
+is not available, say that vidIQ's video tool is not connected.
 
 ## Choose in one step
 
