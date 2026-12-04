@@ -160,7 +160,8 @@ description so the full list fits in Codex and ChatGPT. Version 0.2.8 removes Ch
 hosted `vidiq_youtube_channel_audit` tool runs the audit directly. Version 0.2.9 adds
 `/vidiq:vidiq-video-editing`. Version 0.2.10 adds `/vidiq:vidiq-idea-to-short`, which makes a
 narrated YouTube Short from an idea or a script, and `/vidiq:vidiq-video-generation`, which makes
-any other new video from a prompt, a script, or pictures.
+any other new video from a prompt, a script, or pictures. Version 0.2.11 sizes their scripts to
+the shots: about 35 words by default, in breaths of 6 to 9 words, and a hook of at most 7.
 
 #### Grok Build
 
