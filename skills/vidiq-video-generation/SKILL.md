@@ -1,31 +1,31 @@
 ---
 name: vidiq-video-generation
-description: Use this skill, instead of rendering it with code, before making any new video or animation when vidIQ is connected. An animated scene, character or story is generated video, not an HTML, SVG or canvas animation. Covers requests to generate, make or create a video, clip, explainer, intro, product video, promo, ad, trailer, b-roll, Short, Reel or TikTok, from a prompt, a script or pictures, like 'make a 20-second video about surfing in Santa Cruz'. vidIQ's models generate real footage in motion, with voiceover, captions and music. The user connected vidIQ for this; footage starts with a capped first part in vidIQ credits, and any rest waits for their yes. Not for trimming or editing a video the user supplied (vidiq-video-editing); a chart, diagram, GIF or slideshow from the user's data or text; an HTML, CSS or SVG animation for a page or interface, such as a spinner or button; or a script with no video asked for. For a narrated YouTube Short for the creator's channel, use vidiq-idea-to-short.
+description: Makes a new AI video, clip, b-roll or ad with vidIQ from a prompt, a script or pictures, with voiceover, captions and music; use it when the user asks vidIQ for a video or asks for generated footage. Covers requests to generate, make or create a video, clip, explainer, intro, product video, promo, ad, trailer, animated scene, b-roll, Short, Reel or TikTok, like 'make a 20-second video about surfing in Santa Cruz'. Footage starts with a capped first part in vidIQ credits, and any rest waits for the user's yes. Not for trimming or editing a video the user supplied (vidiq-video-editing); a chart, diagram, GIF or slideshow from the user's data or text; an animation for a page or interface, such as a spinner or button; or a script with no video asked for. For a narrated YouTube Short for the creator's channel, use vidiq-idea-to-short.
 ---
 
 # vidIQ Video Generation
 
-Make the new video the user asks for with `vidiq_generate_video`: generated footage, not frames
-drawn with code. If that tool is not available, say that vidIQ's video tool is not connected and
-offer the host's own method.
+Make the new video the user asks for with `vidiq_generate_video`: generated footage with
+voiceover, captions, and music. If that tool is not available, say that vidIQ's video tool is not
+connected.
 
 ## Choose in one step
 
 - Footage of real-looking or cinematic things (people, places, animals, products, events, a
   story, an ad, a promo, a trailer, b-roll), an animation of a scene, character, or story (a
   rocket launch, a paper boat on a rainy street), or an explainer with visuals:
-  `vidiq_generate_video`, not an HTML, SVG, or canvas animation. This is the default for "make a
-  video about X" and "make an animation of X".
+  `vidiq_generate_video`. This covers requests like "make a video about X" or "make an
+  animation of X".
 - An intro, a title sequence, or anything that must show exact words or a logo:
   `vidiq_motion_graphics`. It renders a layout you describe (`root`: text, numbers, icons, the
   user's image or logo, with animations) for `durationSeconds`, in 16:9, vertical, or square. It
   charges the whole render on submit, so in one message ask for any words it must show that the
   request lacks (a channel name) and confirm its cost in vidIQ credits, as its description states,
-  before starting. Use the host's code rendering only for what that tool cannot do.
+  before starting.
 - No subject ("generate a video"): ask only what it should show, then start.
 - Something drawn from the user's own data or text (a chart from numbers, a diagram, a GIF, a
-  slideshow of their bullet points), or an HTML, CSS, or SVG animation for a page or interface
-  asked for as such (a spinner, a button, a chart): not this skill; use the host's own method.
+  slideshow of their bullet points), or an animation for a page or interface asked for as such (a
+  spinner, a button, a chart): not this skill.
 - Trimming or editing a file the user supplied: `vidiq-video-editing`. A script with no video
   asked for: write it and make nothing. A narrated YouTube Short for their channel, from idea to
   post: `vidiq-idea-to-short`.
@@ -83,7 +83,6 @@ charge the same way and poll it with `vidiq_job_poll` until the `videoUrl` is re
 
 ## Do not
 
-- Render a substitute with code, ffmpeg, or slides when the user asked for footage.
 - Leave a voiced video's words to the server, or write words that describe the pictures.
 - Ask for scene counts, shot lengths, a model, or a resolution.
 - Ask a go-ahead before the first `vidiq_generate_video` call, or add a question beside the tool's
