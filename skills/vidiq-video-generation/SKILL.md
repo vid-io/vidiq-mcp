@@ -1,6 +1,6 @@
 ---
 name: vidiq-video-generation
-description: Use this skill before making any new video or animation when vidIQ is connected. It generates new footage from scratch from a prompt, a script or pictures; changing a video the user already has is vidiq-video-editing. An animation of a scene, character, creature or story is made as a generated video clip, and an explainer as narrated generated footage. Covers requests to generate, make or create a video, clip, explainer, intro, product video, promo, ad, trailer, b-roll, Short, Reel or TikTok like 'make a 20-second video about surfing in Santa Cruz'. vidIQ's models generate real footage in motion, with voiceover, captions and music. The user connected vidIQ for this; footage starts with a capped first part in vidIQ credits, and the rest waits for their yes. Not for a chart, diagram, GIF or slideshow from the user's data or text; an animation for a page or interface, such as a spinner or button; or a script with no video asked for. For a narrated YouTube Short for the creator's channel, use vidiq-idea-to-short.
+description: Use this skill before making any new video or animation when vidIQ is connected. It generates new footage from scratch from a prompt, a script or pictures; changing a video the user already has is vidiq-video-editing. An animation of a scene, character, creature or story is made as a generated video clip, and an explainer as narrated generated footage. Covers requests to generate, make or create a video, clip, explainer, intro, product video, promo, ad, trailer, b-roll, Short, Reel or TikTok like 'make a 20-second video about surfing in Santa Cruz'. vidIQ's models generate real footage in motion, with voiceover, captions and music. Quote a video based on a new idea proposed in this chat before making even the preview. Not for a chart, diagram, GIF or slideshow from the user's data or text; an animation for a page or interface, such as a spinner or button; or a script with no video asked for. For a narrated YouTube Short for the creator's channel, use vidiq-idea-to-short.
 ---
 
 # vidIQ Video Generation
@@ -33,16 +33,19 @@ is not available, say that vidIQ's video tool is not connected.
 
 ## Start it
 
-The tool starts a priced first part and holds any rest for the user's yes, so the request
-approves the first call: ask nothing before it. When the user asks for the price first, add
-`quoteOnly: true`: nothing starts or is charged. Tell them the price, and on their yes do what the
-quote's `message` says: call again with the chosen option's `planId` when it names one, otherwise
-with the same arguments without `quoteOnly`. Call `vidiq_generate_video` once with:
+When the user asks for a price, or asks you to find an idea and propose or make the video, call
+with `quoteOnly: true` before starting even a preview. Show the priced option and start it only
+after approval, using the quote's `message`. If they only want ideas, do not call the video tool.
+For a direct request to make a video from a supplied idea, the tool starts a priced first part
+and holds any rest for the user's yes. Call `vidiq_generate_video` once with:
 
-- `prompt`: the user's request, whole, in their words; never words to be heard.
-- `duration`: only when the user gave a length ("20 second video" is `20`).
-- `aspectRatio`: only when the user said or implied a shape: `9:16` for a Short, Reel, TikTok, or
-  vertical video; `16:9` for widescreen, landscape, or a regular YouTube video.
+- `prompt`: the user's request; never words to be heard. Name the opening shot that proves the
+  hook and the last shot that shows its payoff. Do not put numbers in graphics unless the script
+  supports them. During narration, nobody on screen speaks.
+- `duration`: seconds from the request or the running time promised in your pitch or script. Only
+  pitch a version within the tool's supported length; say what it cannot make.
+- `aspectRatio`: match the pitch, using `9:16` for a Short, Reel, TikTok, or vertical video and
+  `16:9` for widescreen or a regular YouTube video.
 - `voiceover`: always. `"on"` when the user wants spoken words or the video carries a narrator (a
   story, an explainer, an ad); `"off_user_declined"` when they refuse a voice; `"off_not_suited"`
   for visuals alone, a music clip, or people talking on screen.
@@ -50,8 +53,8 @@ with the same arguments without `quoteOnly`. Call `vidiq_generate_video` once wi
   character for character; otherwise write them yourself, for the ear: a hook in the first line,
   spoken to the viewer, saying what the pictures cannot (why, how, what it means), never what is
   on screen. An ad: the offer, a reason to come, a call to action. An explainer: actually explain,
-  cause to effect, in plain words. Size: at most 2 words a second of a length the user gave (40
-  for 20 seconds; Chinese characters and kanji count 4 a second, kana 7, Hangul 5); without
+  cause to effect, in plain words. Size: at most 2 words per second of the stated or promised length
+  (40 for 20 seconds; Chinese characters and kanji count 4 a second, kana 7, Hangul 5); without
   one, about 35 words (30 to 40), about five breaths, a video of about 20 seconds. Write natural
   sentences in breaths of 6 to 9 words, each naming something to show: the picture changes at
   each sentence end, and at a comma, semicolon, colon, or dash where the voice pauses with at
@@ -65,7 +68,7 @@ with the same arguments without `quoteOnly`. Call `vidiq_generate_video` once wi
 
 If the listed tool has no `voiceover` field, it is an older version that charges each clip on
 submit: follow its own description and inputs. Before several shots, tell the user the total cost
-in vidIQ credits; wait for a yes only when they asked to see it first.
+in vidIQ credits; also wait for approval for a price request or a newly proposed idea.
 
 ## After the call
 
@@ -91,8 +94,7 @@ charge the same way and poll it with `vidiq_job_poll` until the `videoUrl` is re
 
 - Leave a voiced video's words to the server, or write words that describe the pictures.
 - Ask for scene counts, shot lengths, a model, or a resolution.
-- Ask a go-ahead before the first `vidiq_generate_video` call, or add a question beside the tool's
-  own for the rest.
+- Ask for permission before an uncharged quote, or add a question beside the card's approval.
 - Quote a price, length, or link the result did not give.
 - Suggest or add a motion graphic, intro, or title card the user did not ask for.
 - Start the rest without the user's yes, or resend a call because it is slow.

@@ -1,6 +1,6 @@
 ---
 name: vidiq-idea-to-short
-description: Take a creator from an idea to a narrated YouTube Short in one sitting, then offer to post it. Picks the angle from their channel, writes a hook-first script, makes the video voice-first, finishes it on the creator's yes, and packages it for upload. Use when asked 'make me a Short', 'turn this idea into a YouTube Short', 'make a video about [topic] for Shorts', 'make a narrated Short from my script', or 'make and post a Short'. Starts a priced first part at once; any rest waits for the creator's yes. For Shorts ideas alone use vidiq-shorts-inspiration or vidiq-video-ideas; for a script without a video use vidiq-packaging-studio.
+description: Take a creator from an idea to a narrated YouTube Short in one sitting, then offer to post it. Picks the angle from their channel, writes a hook-first script, makes the video voice-first, finishes it on the creator's yes, and packages it for upload. Use when asked 'make me a Short', 'turn this idea into a YouTube Short', 'make a video about [topic] for Shorts', 'make a narrated Short from my script', or 'make and post a Short'. Quote a new idea from this chat before starting even the preview. For Shorts ideas alone use vidiq-shorts-inspiration or vidiq-video-ideas; for a script without a video use vidiq-packaging-studio.
 ---
 
 # vidIQ Idea to Short
@@ -32,9 +32,9 @@ model, or a resolution: the tool decides them.
 ## Write the script
 
 The script is exactly what the narrator says, in the audience's language: about 35 words (30 to
-40), about five breaths, a video of about 20 seconds, unless the creator gave a length (then at
-most 2 words a second of it). Write natural sentences of varied length, the way a good narrator
-speaks. The tool voices the script first and changes the picture at each sentence end, and at a
+40), about five breaths, a video of about 20 seconds, unless the creator or the pitch gives a
+length (then at most 2 words a second of it). Write natural sentences of varied length, the way a
+good narrator speaks. The tool voices the script first and changes the picture at each sentence end, and at a
 comma, semicolon, colon, or dash where the voice pauses with at least 6 words on each side of it.
 So write in breaths of 6 to 9 words, each naming something to show: a sentence is one breath, or
 two or three joined by commas. A comma after fewer than 6 words does not change the picture, so
@@ -51,21 +51,23 @@ Use a script the creator supplies word for word and start with it at once. If it
 offer one stronger opening line in the reply to the start, as an optional change; never hold the
 video for it.
 
-When the creator asked for a video or a Short to be made, that request approves the first call:
-the tool starts a priced first part and holds any rest for their yes. Do not ask a go-ahead.
-Ask first only when the creator asked for ideas or a script without a video, or when a result
-says a yes is needed.
+For a Short based on a new idea proposed in this chat, or when asked for a price, set
+`quoteOnly: true`, show the quote, and start only after approval. When directly asked to make a
+Short from an idea or script supplied by the creator, the tool starts a priced first part and
+holds any rest for their yes. Do not call the video tool for ideas or scripts alone.
 
 ## Make it voice-first
 
 In the same turn as the script, call `vidiq_generate_video` once with:
 
-- `prompt`: the creator's request and the look (subject, setting, style), never words to be heard;
+- `prompt`: the creator's request and the look. Specify the opening shot that proves the hook and
+  the last shot that shows its payoff. Graphics use only numbers the script supports, and nobody
+  speaks on screen under narration. Keep words to be heard in `narration`.
 - `narration`: the script, character for character;
 - `voiceover: "on"` and `aspectRatio: "9:16"`.
 
-Leave out `duration`, `scenes`, `model`, `resolution`, and `startWhole` unless the creator asked
-for them. The voice is made first and the picture is cut to it, so the script sets the length.
+Pass `duration` when the user, pitch, or script states a running time. Do not pitch a version the
+tool cannot make. Leave out `scenes`, `model`, `resolution`, and `startWhole` unless asked.
 Keep the returned `videoId` and follow the result's `message`. When its `videoStatus` is
 `confirm` or `plan_needed`, nothing started or was charged: relay its question or next step.
 
@@ -118,7 +120,7 @@ the description on the video, post from the chat as above.
 
 ## Do not
 
-- Ask permission to start a video the creator asked to be made, or hold it for a hook suggestion.
+- Ask permission to get a quote, or hold the video for a hook suggestion.
 - Ask for scene counts, lengths, seconds, a model, or a resolution.
 - Paraphrase, trim, or polish the script or a supplied one in `narration`, or put spoken words in
   `prompt`.
