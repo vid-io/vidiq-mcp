@@ -1,6 +1,6 @@
 ---
 name: vidiq-idea-to-short
-description: Take a creator from an idea to a narrated YouTube Short in one sitting, then offer to post it. Picks the angle from their channel, writes a hook-first script, makes the video voice-first, finishes it on the creator's yes, and packages it for upload. Use when asked 'make me a Short', 'turn this idea into a YouTube Short', 'make a video about [topic] for Shorts', 'make a narrated Short from my script', or 'make and post a Short'. Starts a priced first part at once; any rest waits for the creator's yes. For Shorts ideas alone use vidiq-shorts-inspiration or vidiq-video-ideas; for a script without a video use vidiq-packaging-studio.
+description: Take a creator from an idea to a narrated YouTube Short in one sitting, then offer to post it. Picks the angle from their channel, writes a hook-first script, makes the video voice-first, finishes it on the creator's yes, and packages it for upload. Use when asked 'make me a Short', 'turn this idea into a YouTube Short', 'make a video about [topic] for Shorts', 'make a narrated Short from my script', or 'make and post a Short'. Quote a new idea from this chat before starting even the preview. For Shorts ideas alone use vidiq-shorts-inspiration or vidiq-video-ideas; for a script without a video use vidiq-packaging-studio.
 ---
 
 # vidIQ Idea to Short
@@ -15,9 +15,8 @@ vidIQ connection whose video tool takes them.
 
 Reuse the idea, channel, and evidence already in the conversation, including results from
 `vidiq-video-ideas`, `vidiq-shorts-inspiration`, or `vidiq-next-video-planner`; never rerun their
-research. With no idea yet, call `vidiq_user_channels`, then `vidiq_channel_videos` with
-`videoFormat: "short"` and `popular: true` for the chosen channel, and `vidiq_youtube_video_idea`
-with `videoFormat: "short"`. For a deeper scan, run one of those skills and return with its pick.
+research. With no idea yet, use `vidiq-video-ideas` or `vidiq-next-video-planner`; show the
+planned paid checks and their combined cost from the listed prices before making those calls.
 
 ## Settle the angle only for an open request
 
@@ -51,10 +50,10 @@ Use a script the creator supplies word for word and start with it at once. If it
 offer one stronger opening line in the reply to the start, as an optional change; never hold the
 video for it.
 
-When the creator asked for a video or a Short to be made, that request approves the first call:
-the tool starts a priced first part and holds any rest for their yes. Do not ask a go-ahead.
-Ask first only when the creator asked for ideas or a script without a video, or when a result
-says a yes is needed.
+For a Short based on a new idea proposed in this chat, or when asked for a price, set
+`quoteOnly: true`, show the quote, and start only after approval. When directly asked to make a
+Short from an idea or script supplied by the creator, the tool starts a priced first part and
+holds any rest for their yes. Do not call the video tool for ideas or scripts alone.
 
 ## Make it voice-first
 
@@ -118,7 +117,7 @@ the description on the video, post from the chat as above.
 
 ## Do not
 
-- Ask permission to start a video the creator asked to be made, or hold it for a hook suggestion.
+- Ask permission to get a quote, or hold the video for a hook suggestion.
 - Ask for scene counts, lengths, seconds, a model, or a resolution.
 - Paraphrase, trim, or polish the script or a supplied one in `narration`, or put spoken words in
   `prompt`.

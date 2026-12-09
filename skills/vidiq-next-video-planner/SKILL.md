@@ -17,7 +17,8 @@ chosen idea.
 1. Use supplied audience, format, language/market, horizon, constraints, and goal. Ask one compact
    question only for gaps affecting tool inputs or ranking.
 2. Use a capped evidence plan: start with one call per relevant lane and expand only for facts
-   that could change the decision.
+   that could change the decision. Before a paid research call, state the planned checks and their
+   combined cost from the listed prices, and wait for one approval. Reuse an approved budget.
 3. Resolve the intended authorized channel with `vidiq_user_channels`. For recent channel fit,
    use `vidiq_channel_videos` with `popular: false` and matching `videoFormat: long`, `short`,
    or `live`.

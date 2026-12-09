@@ -19,6 +19,8 @@ including supplied examples.
 Reuse supplied channel, niche, viewer, format, language, and market context; ask only for gaps that
 change the scan. Keep the scan bounded, e.g. one or two outlier calls per mechanism lane,
 including the shared bounded correction.
+Before a paid research call, state the planned checks and their combined cost from the listed
+prices, and wait for one approval. Reuse an approved budget.
 
 Resolve canonical channel IDs from supplied context, `vidiq_user_channels`, or exact-handle
 `vidiq_channel_search`. Authorized IDs do not supply niche classifications. Reuse a supplied
