@@ -39,10 +39,13 @@ after approval, using the quote's `message`. If they only want ideas, do not cal
 For a direct request to make a video from a supplied idea, the tool starts a priced first part
 and holds any rest for the user's yes. Call `vidiq_generate_video` once with:
 
-- `prompt`: the user's request, whole, in their words; never words to be heard.
-- `duration`: only when the user gave a length ("20 second video" is `20`).
-- `aspectRatio`: only when the user said or implied a shape: `9:16` for a Short, Reel, TikTok, or
-  vertical video; `16:9` for widescreen, landscape, or a regular YouTube video.
+- `prompt`: the user's request; never words to be heard. Name the opening shot that proves the
+  hook and the last shot that shows its payoff. Do not put numbers in graphics unless the script
+  supports them. During narration, nobody on screen speaks.
+- `duration`: seconds from the request or the running time promised in your pitch or script. Only
+  pitch a version within the tool's supported length; say what it cannot make.
+- `aspectRatio`: match the pitch, using `9:16` for a Short, Reel, TikTok, or vertical video and
+  `16:9` for widescreen or a regular YouTube video.
 - `voiceover`: always. `"on"` when the user wants spoken words or the video carries a narrator (a
   story, an explainer, an ad); `"off_user_declined"` when they refuse a voice; `"off_not_suited"`
   for visuals alone, a music clip, or people talking on screen.
@@ -50,8 +53,8 @@ and holds any rest for the user's yes. Call `vidiq_generate_video` once with:
   character for character; otherwise write them yourself, for the ear: a hook in the first line,
   spoken to the viewer, saying what the pictures cannot (why, how, what it means), never what is
   on screen. An ad: the offer, a reason to come, a call to action. An explainer: actually explain,
-  cause to effect, in plain words. Size: at most 2 words a second of a length the user gave (40
-  for 20 seconds; Chinese characters and kanji count 4 a second, kana 7, Hangul 5); without
+  cause to effect, in plain words. Size: at most 2 words per second of the stated or promised length
+  (40 for 20 seconds; Chinese characters and kanji count 4 a second, kana 7, Hangul 5); without
   one, about 35 words (30 to 40), about five breaths, a video of about 20 seconds. Write natural
   sentences in breaths of 6 to 9 words, each naming something to show: the picture changes at
   each sentence end, and at a comma, semicolon, colon, or dash where the voice pauses with at

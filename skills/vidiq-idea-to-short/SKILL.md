@@ -31,9 +31,9 @@ model, or a resolution: the tool decides them.
 ## Write the script
 
 The script is exactly what the narrator says, in the audience's language: about 35 words (30 to
-40), about five breaths, a video of about 20 seconds, unless the creator gave a length (then at
-most 2 words a second of it). Write natural sentences of varied length, the way a good narrator
-speaks. The tool voices the script first and changes the picture at each sentence end, and at a
+40), about five breaths, a video of about 20 seconds, unless the creator or the pitch gives a
+length (then at most 2 words a second of it). Write natural sentences of varied length, the way a
+good narrator speaks. The tool voices the script first and changes the picture at each sentence end, and at a
 comma, semicolon, colon, or dash where the voice pauses with at least 6 words on each side of it.
 So write in breaths of 6 to 9 words, each naming something to show: a sentence is one breath, or
 two or three joined by commas. A comma after fewer than 6 words does not change the picture, so
@@ -59,12 +59,14 @@ holds any rest for their yes. Do not call the video tool for ideas or scripts al
 
 In the same turn as the script, call `vidiq_generate_video` once with:
 
-- `prompt`: the creator's request and the look (subject, setting, style), never words to be heard;
+- `prompt`: the creator's request and the look. Specify the opening shot that proves the hook and
+  the last shot that shows its payoff. Graphics use only numbers the script supports, and nobody
+  speaks on screen under narration. Keep words to be heard in `narration`.
 - `narration`: the script, character for character;
 - `voiceover: "on"` and `aspectRatio: "9:16"`.
 
-Leave out `duration`, `scenes`, `model`, `resolution`, and `startWhole` unless the creator asked
-for them. The voice is made first and the picture is cut to it, so the script sets the length.
+Pass `duration` when the user, pitch, or script states a running time. Do not pitch a version the
+tool cannot make. Leave out `scenes`, `model`, `resolution`, and `startWhole` unless asked.
 Keep the returned `videoId` and follow the result's `message`. When its `videoStatus` is
 `confirm` or `plan_needed`, nothing started or was charged: relay its question or next step.
 
