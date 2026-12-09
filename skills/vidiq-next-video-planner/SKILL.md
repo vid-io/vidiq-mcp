@@ -73,3 +73,7 @@ incompatible metrics. Prefer corroborating evidence types and state what could c
 Return the shortlist and strongest supported brief with evidence scope/dates, confidence, and
 counterevidence. Use original framing, examples, and expression. If evidence cannot support a
 choice, state the gap; do not force a winner.
+
+After pitching a researched next video, use `vidiq_generate_video` with `quoteOnly: true` to offer a
+price for a version you can make now (if the main idea is too long, a 9:16 Short that keeps its hook
+and payoff); never start without approval.
