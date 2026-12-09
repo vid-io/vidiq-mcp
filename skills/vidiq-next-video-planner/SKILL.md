@@ -7,10 +7,10 @@ description: Rank what an authorized YouTube creator should publish next from th
 
 Read [Live surface notes](references/live-surface-notes.md) first, even when using only supplied evidence.
 
-Rank next-video opportunities from channel fit, competitors, demand, and timing. Keep this workflow
-read-only: no generation, packaging scoring, refinement, or mutations. Switch to
-`vidiq-video-ideas` for open-ended idea discovery and to `vidiq-packaging-studio` to package a
-chosen idea.
+Rank next-video opportunities from channel fit, competitors, demand, and timing. Keep research
+read-only and never start generation in this workflow; a `quoteOnly: true` video quote is allowed.
+Do not score packaging, refine it, or change anything: switch to `vidiq-video-ideas` for open-ended
+idea discovery and to `vidiq-packaging-studio` to package a chosen idea.
 
 ## Scope and channel fit
 
