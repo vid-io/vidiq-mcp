@@ -17,11 +17,9 @@ chosen idea.
 1. Use supplied audience, format, language/market, horizon, constraints, and goal. Ask one compact
    question only for gaps affecting tool inputs or ranking.
 2. Use a capped evidence plan: start with one call per relevant lane and expand only for facts
-   that could change the decision. Before a paid research call, state the planned checks and their
-   combined cost from the listed prices, and wait for one approval. Reuse an approved budget.
-3. Use `vidiq_user_channels` to resolve “my channel”; if several are connected, confirm which
-   one before paid work. Reuse any exact channel already named. For recent channel fit, use
-   `vidiq_channel_videos` with `popular: false` and matching `videoFormat: long`, `short`,
+   that could change the decision.
+3. Resolve the intended authorized channel with `vidiq_user_channels`. For recent channel fit,
+   use `vidiq_channel_videos` with `popular: false` and matching `videoFormat: long`, `short`,
    or `live`.
 4. Request `vidiq_channel_analytics` with explicit dates, `dimensions: ["video"]`, and
    `filters: "video==ID1,ID2"` for those IDs in batches of at most 150. Set `maxResults` to cover
@@ -44,10 +42,9 @@ candidate opportunities, including supplied examples.
   to long-form and discovery is capped at six months. Pass supported `contentType` and `language`;
   never silently substitute English or another format. Cluster premises, audience needs, and
   payoffs. Treat absent matches as a sampling limit, not proof of an unclaimed opportunity.
-- **Search demand:** For a researched recommendation, include one focused `vidiq_keyword_research`
-  call in the budget at its listed price (normally 5 credits). Use `mode: "research"`, a seed
-  `keyword`, and optional supported `country`. For momentum, `rising` uses `period` and `language`;
-  discover `availableTopics` before supplying a `topic`. It ignores `keyword` and `country`; where declared,
+- **Search demand:** use `vidiq_keyword_research` with `mode: "research"`, seed `keyword`, and
+  optional supported `country`. For momentum, `rising` uses `period` and `language`; discover
+  `availableTopics` before supplying a `topic`. It ignores `keyword` and `country`; where declared,
   `includeKeyword` narrows results to a whole word or adjacent phrase.
   Keep measured demand/growth separate from scores or ranking; missing, stale, or
   nonpositive baselines cannot establish relative growth.

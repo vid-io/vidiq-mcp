@@ -19,13 +19,9 @@ including supplied examples.
 Reuse supplied channel, niche, viewer, format, language, and market context; ask only for gaps that
 change the scan. Keep the scan bounded, e.g. one or two outlier calls per mechanism lane,
 including the shared bounded correction.
-Before a paid research call, state the planned checks and their combined cost from the listed
-prices, and wait for one approval. Reuse an approved budget.
 
-Confirm which channel the creator means before paid work if they say “my channel” and several
-are connected. Reuse any exact channel already named. Resolve canonical channel IDs from supplied
-context, `vidiq_user_channels`, or exact-handle `vidiq_channel_search`. Authorized IDs do not
-supply niche classifications. Reuse a supplied
+Resolve canonical channel IDs from supplied context, `vidiq_user_channels`, or exact-handle
+`vidiq_channel_search`. Authorized IDs do not supply niche classifications. Reuse a supplied
 niche; otherwise search a known handle/title and verify the returned `channelId` before using
 `niche` or `subNiches`. Use `vidiq_get_channels_by_ids` for a missing title only if necessary.
 Missing classification stays unknown or needs creator input.
@@ -68,8 +64,7 @@ Keep these evidence lanes distinct:
    and market. Nonpositive or tiny baselines cannot establish reliable relative uplift.
    Favor feasible small-channel examples without excluding larger sources.
    Parse outlier `videoPublishedAt` as epoch seconds before comparing ages with ISO dates.
-   For a researched recommendation, include one focused `vidiq_keyword_research` call in the
-   budget at its listed price (normally 5 credits); use `mode: "research"` for the leading topic.
+   Validate adapted-topic demand with `vidiq_keyword_research`, `mode: research`, only if useful.
 
 For recurring scans, exclude previously shown video IDs; persist lanes and the seen list in a
 client file/project note only when the creator wants a standing workflow.

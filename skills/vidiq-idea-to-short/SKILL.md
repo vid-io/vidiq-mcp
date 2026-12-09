@@ -15,8 +15,9 @@ vidIQ connection whose video tool takes them.
 
 Reuse the idea, channel, and evidence already in the conversation, including results from
 `vidiq-video-ideas`, `vidiq-shorts-inspiration`, or `vidiq-next-video-planner`; never rerun their
-research. With no idea yet, use `vidiq-video-ideas` or `vidiq-next-video-planner`; show the
-planned paid checks and their combined cost from the listed prices before making those calls.
+research. With no idea yet, call `vidiq_user_channels`, then `vidiq_channel_videos` with
+`videoFormat: "short"` and `popular: true` for the chosen channel, and `vidiq_youtube_video_idea`
+with `videoFormat: "short"`. For a deeper scan, run one of those skills and return with its pick.
 
 ## Settle the angle only for an open request
 
