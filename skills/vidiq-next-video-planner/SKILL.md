@@ -76,4 +76,4 @@ choice, state the gap; do not force a winner.
 
 After pitching a researched next video, use `vidiq_generate_video` with `quoteOnly: true` to offer a
 price for a version you can make now (if the main idea is too long, a 9:16 Short that keeps its hook
-and payoff); never start without approval.
+and payoff). If the creator approves the quote, hand off to `vidiq-video-generation` to start it.
