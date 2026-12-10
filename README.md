@@ -162,6 +162,8 @@ hosted `vidiq_youtube_channel_audit` tool runs the audit directly. Version 0.2.9
 narrated YouTube Short from an idea or a script, and `/vidiq:vidiq-video-generation`, which makes
 any other new video from a prompt, a script, or pictures. Version 0.2.11 sizes their scripts to
 the shots: about 35 words by default, in breaths of 6 to 9 words, and a hook of at most 7.
+Version 0.2.12 has Idea to Short study the channel's best Shorts first and write a channel's
+Short, or any story or explainer topic, at the length its form or story needs, quoted first.
 
 #### Grok Build
 
@@ -455,7 +457,7 @@ request.
 | [Video Metadata](skills/vidiq-video-metadata/SKILL.md) | Apply an approved title, description, tags, schedule, or thumbnail change to a video you own, with a snapshot and readback. | “Update my video with this title and these tags.” |
 | [Shorts Inspiration](skills/vidiq-shorts-inspiration/SKILL.md) | Study short-form content patterns and develop original YouTube Shorts ideas. | “What's working on TikTok in my niche that I could adapt for Shorts?” |
 | [Video Generation](skills/vidiq-video-generation/SKILL.md) | Generate a new video, clip, b-roll, or ad from a prompt, a script, or pictures: real footage in motion, with voiceover, captions, and music, previewed before the rest is made. | “Make a 20-second video about surfing in Santa Cruz.” |
-| [Idea to Short](skills/vidiq-idea-to-short/SKILL.md) | Go from an idea to a narrated YouTube Short in one sitting: choose the angle from your channel, write a hook-first script, see the preview start at once, finish the video on your yes, and post it once you approve the draft. | “Make me a Short about why banana bread sinks, and post it to my channel.” |
+| [Idea to Short](skills/vidiq-idea-to-short/SKILL.md) | Go from an idea or a story to a narrated YouTube Short: watch your channel's best Shorts, take their form, pick an idea with proof of demand, check the facts, see the quote, finish the video on your yes, and post it once you approve the draft. | “Make me a Short for my channel that gets views, and post it.” |
 | [Video Editing](skills/vidiq-video-editing/SKILL.md) | Edit a video with the editor you already use, or with vidIQ's tools. After a cut, mark changes on exact frames in a review player and get your notes applied as the next version. | “Cut the dead air from this take, then let me mark what to change.” |
 | [Publishing](skills/vidiq-publishing/SKILL.md) | Adapt supplied content for connected social accounts, review drafts, publish or schedule approved versions, and track delivery. | “Prepare this clip for Reels, TikTok, and Shorts tomorrow, and show me the drafts.” |
 
