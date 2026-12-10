@@ -71,7 +71,9 @@ and holds any rest for the user's yes. Call `vidiq_generate_video` once with:
   part and the user's yes cover the rest. No stage directions, labels, or
   hashtags. A line a person says on camera goes in `spokenLine`.
 - A picture the user supplied to start from goes in `startFrameUrl`.
-- Nothing else unless the user asked for it (`scenes`, `model`, `resolution`, `startWhole`).
+- Nothing else unless the user asked for it (`scenes`, `model`, `resolution`, `startWhole`). With
+  shots and narration in the call (the user's or yours), where the tool lists `narrationFrom`,
+  give each shot the first words of its first sentence there, exactly as `narration` has them.
 
 If the listed tool has no `voiceover` field, it is an older version that charges each clip on
 submit: follow its own description and inputs. Before several shots, tell the user the total cost
