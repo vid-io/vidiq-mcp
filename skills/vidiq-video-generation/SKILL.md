@@ -16,7 +16,7 @@ is not available, say that vidIQ's video tool is not connected.
   story, an ad, a promo, a trailer, b-roll), an animation of a scene, character, or story (a
   rocket launch, a paper boat on a rainy street), or an explainer with visuals:
   `vidiq_generate_video`. This covers requests like "make a video about X" or "make an
-  animation of X".
+  animation of X"; a story or explainer topic with no script follows the rule below.
 - A motion graphic the user asks for by name (an animated title card, kinetic text, a lower
   third, a stat or milestone card): `vidiq_motion_graphics`. It renders a layout you describe
   (`root`: text, numbers, icons, the user's image or logo, with animations) for
@@ -24,6 +24,14 @@ is not available, say that vidIQ's video tool is not connected.
   one message ask for any words it must show that the request lacks (a channel name) and confirm
   its cost in vidIQ credits, as its description states, before starting.
 - No subject ("generate a video"): ask only what it should show, then start.
+- A story or explainer topic with no script (an event, a person, history, a mystery, a how or
+  why question, a claim that needs facts: "a video about the Mona Lisa theft", "why octopuses
+  change colour"): it is never one clip. Follow `vidiq-idea-to-short`: facts checked with sources,
+  a script with a hook and an arc at the length the story needs, a narrated video of several
+  scenes, its price in one line first, no other question. A visual subject (what to see: "a fox
+  running through snow", "coffee being poured") is made as asked. When it could be either ("a
+  video of the Titanic sinking"), take the story path and offer the clip in one line of the reply
+  ("or just the sinking, as a clip").
 - Something drawn from the user's own data or text (a chart from numbers, a diagram, a GIF, a
   slideshow of their bullet points), or an animation for a page or interface asked for as such (a
   spinner, a button, a chart): not this skill.

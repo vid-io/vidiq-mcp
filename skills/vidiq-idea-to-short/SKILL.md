@@ -1,75 +1,172 @@
 ---
 name: vidiq-idea-to-short
-description: Take a creator from an idea to a narrated YouTube Short in one sitting, then offer to post it. Picks the angle from their channel, writes a hook-first script, makes the video voice-first, finishes it on the creator's yes, and packages it for upload. Use when asked 'make me a Short', 'turn this idea into a YouTube Short', 'make a video about [topic] for Shorts', 'make a narrated Short from my script', or 'make and post a Short'. Quote a new idea from this chat before starting even the preview. For Shorts ideas alone use vidiq-shorts-inspiration or vidiq-video-ideas; for a script without a video use vidiq-packaging-studio.
+description: Make a Short worth posting when the request asks for an outcome or a story, not a clip. Watches the channel's best Shorts, takes the form of the strongest, picks a new idea with proof of demand, checks the facts with sources, writes the script at the length that form or story needs, quotes it, then makes the narrated video, finishes it on the creator's yes, and offers to post it. Use for 'make me a Short for my channel', 'what Short should I make, then make it', 'turn this idea into a YouTube Short', 'make and post a Short', a story or explainer topic with no script ('a video about the Mona Lisa theft'), or 'make a narrated Short from my script'. Not for a visual subject, a clip, b-roll, or a model or length for one take, which go to vidiq-video-generation.
 ---
 
 # vidIQ Idea to Short
 
-Make one narrated, vertical Short with `vidiq_generate_video` and carry it to a post. The tool
-plans the scenes, their lengths, and the cut; you bring the angle, the script, and the creator's
-approvals. If `vidiq_generate_video` is not listed, or its listed schema has no `narration` and
-`voiceover` fields, deliver the script and the package, and say that a narrated video needs a
-vidIQ connection whose video tool takes them.
+A Short that works is a new idea told in a form this channel's viewers already proved they watch.
+Copy the form of the channel's best Shorts closely; never copy their story. Make it with
+`vidiq_generate_video` and carry it to a post. If `vidiq_generate_video` is not listed, or its
+listed schema has no `narration` and `voiceover` fields, deliver the script and the package, and
+say that a narrated video needs a vidIQ connection whose video tool takes them.
 
-## Start from what works
+## Only for a request that asks for an outcome or a story
+
+Read what the request brings, and what its topic is, before anything else.
+
+- **It brings the content or the controls** (its own shots, a picture, an exact description of a
+  clip, a model, a length for one take, b-roll, a product shot), **or names a visual subject**
+  (what to see: a fox running through snow, a drone shot over mountains, coffee being poured):
+  this skill does not apply. Follow `vidiq-video-generation` and make what was sent, at the quoted
+  price, with nothing added: no research, no rewritten shots, no voiceover it did not ask for, no
+  question.
+- **It brings its own script for a narrated Short**: skip steps 1 to 6 and follow
+  [A script the creator wrote](#a-script-the-creator-wrote).
+- **It asks for an outcome** (a Short or video for my channel, one that gets views): follow this
+  skill from step 1.
+- **It names a story or explainer topic** with no script (an event, a person, a piece of history,
+  a mystery, a how or why question, a claim that needs facts): it is a story, and a story is never
+  one clip. With a channel named or connected, follow this skill from step 1. With none, skip the
+  donor steps and go to step 4's idea check only if the topic is open; check the facts (step 5),
+  write a script with a hook, rising stakes, tension, a payoff and a reframe at the length the story
+  needs (about 150 to 250 words, 60 to 100 seconds, unless a length was stated), and make it as a
+  narrated video of several scenes (step 7).
 
 Reuse the idea, channel, and evidence already in the conversation, including results from
 `vidiq-video-ideas`, `vidiq-shorts-inspiration`, or `vidiq-next-video-planner`; never rerun their
-research. With no idea yet, call `vidiq_user_channels`, then `vidiq_channel_videos` with
-`videoFormat: "short"` and `popular: true` for the chosen channel, and `vidiq_youtube_video_idea`
-with `videoFormat: "short"`. For a deeper scan, run one of those skills and return with its pick.
+research, and with an idea already chosen skip step 4. In steps 1 to 7, each paid step is priced
+first, in one line; ask no other question. Never ask for scene counts, shot or video lengths, a
+model, or a resolution.
 
-## Settle the angle only for an open request
+Each part of the method applies only where it helps:
 
-When the creator names a concrete topic or supplies a script, skip this step and ask nothing:
-write the script and start the video in the same turn. For an open request ("make me a Short for
-my channel"), start with the angle the channel's data supports best, and name the two or three
-other angles in the reply. Only when the data points to no clear pick, offer two or three angles
-in one message, each a one-line hook and payoff, with your pick, and ask anything else that
-changes the script, such as its language. Never ask for scene counts, shot or video lengths, a
-model, or a resolution: the tool decides them.
+| Part | Use it when | Never when |
+|---|---|---|
+| Study the channel's best Shorts | the channel, or its niche, has Shorts that beat its typical views; a narrated story or explainer | a clip, an ad from a given brief, b-roll, a product shot |
+| Bend the best Short's form | a donor was studied and its form is narration over pictures | the creator gave a script or shots; the winners are a person on camera |
+| Length from the donor | no length was stated | a length was stated: keep it |
+| Lines said on camera between narration | the donors have them, or the creator asks | otherwise; never under the narration |
+| Demo of the first 30 seconds | the video is over 45 seconds or its quote is over 300 credits: propose it | shorter or cheaper videos |
+| Storyboard and take review | several shots with recurring people or props | one clip, b-roll, a single take |
+| The creator's own voice, music | offered once, with its price | never assumed |
 
-## Write the script
+## 1. Pick the donors (5 credits)
 
-The script is exactly what the narrator says, in the audience's language: about 35 words (30 to
-40), about five breaths, a video of about 20 seconds, unless the creator or the pitch gives a
-length (then at most 2 words a second of it). Write natural sentences of varied length, the way a
-good narrator speaks. The tool voices the script first and changes the picture at each sentence end, and at a
-comma, semicolon, colon, or dash where the voice pauses with at least 6 words on each side of it.
-So write in breaths of 6 to 9 words, each naming something to show: a sentence is one breath, or
-two or three joined by commas. A comma after fewer than 6 words does not change the picture, so
-such a sentence counts as one breath and stays within 9 words. The hook is the first sentence: one
-breath of at most 7 words with no comma (the payoff, stakes, or surprise, no greeting), because it
-is the first shot and the preview. The payoff is the last breath. No lists of bare noun phrases.
-Add one ask (subscribe, comment, or follow) only when the creator asked for one or named a goal
-that needs it; never more than one. Every word is read aloud: no stage directions, speaker labels,
-emojis, or hashtags, and numbers and names written as they are said.
-Measure the final words once with `vidiq_before_stating_script_length`. Worked examples, if
-wanted, are in [Script guide](references/script-guide.md).
+Say in one line that the study costs about 60 credits, then start it; do not ask, except which
+channel when `vidiq_user_channels` says to ask. Call `vidiq_user_channels`, then
+`vidiq_channel_videos` with `videoFormat: "short"` and `popular: true`. The donors are the two or
+three Shorts with the most views that are well above the channel's typical Short (a
+`breakoutScore` above 1.5, or three times the median of the list). With none, take donors from
+`vidiq_outliers` with `contentType: "short"` in the channel's niche and say so. When the winners
+are a person on camera (a host testing, cooking or talking to the lens), say so plainly: that form
+needs the creator, and a generated copy of it does not work. Do not bend a presenter script; offer
+in one message what can be made instead: a narrated Short that carries the idea, b-roll for their
+own edit, or a cold open, each with its price.
 
-Use a script the creator supplies word for word and start with it at once. If its hook is weak,
-offer one stronger opening line in the reply to the start, as an optional change; never hold the
-video for it.
+## 2. Watch and read them (10 + 5 credits each)
 
-For a Short based on a new idea proposed in this chat, or when asked for a price, set
-`quoteOnly: true`, show the quote, and start only after approval. When directly asked to make a
-Short from an idea or script supplied by the creator, the tool starts a priced first part and
-holds any rest for their yes. Do not call the video tool for ideas or scripts alone.
+Always watch the best donor, at least: a transcript has the words but not the form (how often the
+shot changes, the look, who speaks on camera and when), and the script and the shots are written
+to that form. Without the watch, the look is guessed and comes out wrong. If
+`vidiq_watch_shortform_content` or `vidiq_job_poll` is not loaded, search the tools with the
+pattern `^vidiq_watch|^vidiq_job_poll$` on its own; never skip the watch because a search missed
+it. Start every watch first: `vidiq_watch_shortform_content` with the donor's Shorts URL and this
+prompt, unchanged: "Shot by shot with timestamps: what is on screen, the look (style, palette,
+lighting), framing and camera move, how it changes to the next shot, captions, music and sound.
+Write down every spoken word, each line marked NARRATOR or CHARACTER (who). End with the hook in
+the first 3 seconds, the story beats, the ending, and the look in one sentence a picture prompt
+could reuse." While they run, call `vidiq_video_transcript` for each donor; then poll
+`vidiq_job_poll` for the watches.
 
-## Make it voice-first
+## 3. Write the skeleton and the style sheet
 
-In the same turn as the script, call `vidiq_generate_video` once with:
+From the best donor, checked against the others. Every field is a number or a quote:
 
-- `prompt`: the creator's request and the look. Specify the opening shot that proves the hook and
-  the last shot that shows its payoff. Graphics use only numbers the script supports, and nobody
-  speaks on screen under narration. Keep words to be heard in `narration`.
-- `narration`: the script, character for character;
-- `voiceover: "on"` and `aspectRatio: "9:16"`.
+- **Trigger:** the donor's mechanic as a template with one slot, such as "a person does an
+  ordinary thing in the middle of [a famous crime]".
+- **Hook:** the first sentence verbatim and its formula: usually the strangest moment, in the
+  middle of the action, in the present tense, often a paradox.
+- **Beat map:** one row per beat: its words, its job (hook, context, escalation, character line,
+  turn, payoff, reframe), and the connector into the next ("But", "Then,", "Now").
+- **Length:** words, seconds, words per minute. The new script lands within 10% of it.
+- **Character lines:** how many, how long, where they fall, who says them.
+- **Close:** the last line verbatim and its device (reframe, time jump, callback).
+- **Style sheet:** the look in one sentence; shot types and camera moves; how often the framing
+  changes; caption style; music and sound.
 
-Pass `duration` when the user, pitch, or script states a running time. Do not pitch a version the
-tool cannot make. Leave out `scenes`, `model`, `resolution`, and `startWhole` unless asked.
-Keep the returned `videoId` and follow the result's `message`. When its `videoStatus` is
-`confirm` or `plan_needed`, nothing started or was charged: relay its question or next step.
+Show the skeleton to the creator in five lines or fewer.
+
+## 4. Pick an idea that fits the slot (5 credits per search)
+
+List ten ideas that fill the slot from the channel's niche; drop any the channel or the donors
+already told. For the best three, call `vidiq_youtube_search` with `type: ["video"]`,
+`videoDuration: "short"` and `order: "viewCount"`. Proof is several Shorts on that topic well
+above the channel's typical views; unique is no strong Short that tells it in this form. Pick the
+one with the best proof, check its search phrase once with `vidiq_keyword_research` at its listed
+price, and give its evidence in one line. Never fake demand.
+
+## 5. Check the facts
+
+Every name, date, number and quote needs a source you opened with web search. Mark legend as
+legend or leave it out. Keep the facts, each with its link, under the script.
+
+## 6. Write the script to the skeleton
+
+Beat by beat at the donor's word counts, with its connectors and rhythm, in the channel's voice as
+the transcripts show it, in the audience's language. The first line states the astonishing fact
+as a picture; the second beat raises the stakes; tension comes before the payoff; names, places
+and numbers; the last line changes how the viewer sees the story. With a stated length, keep it,
+at the donor's words per second (about 2.5 without a donor). Where the donors have character
+lines, put the same number at the same places, each at most 12 words, marked `CHARACTER (who):`.
+Until the video tool can voice a line between narration sentences, the narrator reads it as a
+quote: in `narration` it is a quote with no label, and the shot's `prompt` says the speaker's
+mouth stays closed. Add one ask (subscribe, comment, or follow) only when the creator asked for
+one or named a goal that needs it. In `narration` every word is read aloud: no stage directions,
+labels, emojis, or hashtags, and numbers and names written as they are said.
+
+Show the whole script with its length against the donor's and the fact list. Measure it once with
+`vidiq_before_stating_script_length`. More on the script is in
+[Script guide](references/script-guide.md).
+
+## 7. Make it
+
+In the same turn as the script, call `vidiq_generate_video` with `quoteOnly: true`,
+`aspectRatio: "9:16"`, `voiceover: "on"`, the narration character for character, `duration` set
+to the stated length or else the script's measured running time, and:
+
+- `prompt`: the style sheet, the opening shot that proves the hook, and the last shot that shows
+  its payoff. Graphics use only numbers the script supports, and nobody speaks on screen under
+  narration.
+- `scenes`: your shots, at most 20, in order, the first proving the hook. Each covers one whole
+  sentence of the narration, or a few short consecutive ones, and its `prompt` describes that one
+  shot: the look sentence, the recurring people as described everywhere else, then what this shot
+  shows. Give no shot a `duration`: a shot length keeps the tool from cutting each shot to its
+  sentence.
+
+Read the quote before you show it. Only where it says the narration was voiced first and each of
+your shots is kept, cut to its own sentence, tell the creator their shots are made as written.
+Otherwise say in one line how the tool planned it (how many scenes, how long, whose wording) and
+that pictures may drift from the words. Keep a length the creator stated. Over 45 seconds or 300
+credits, offer a demo first: the same call with the script up to its first turn and its shots, so
+the creator judges look, voice and opening where a change is cheap. Start only on a yes, as the
+quote's `message` says. When a result's `videoStatus` is `confirm` or `plan_needed`, nothing
+started or was charged: relay its question or next step. Keep the returned `videoId`.
+
+When the result shows the stills before the clips, look at them on one sheet and have redrawn any
+that does not prove its sentence (a hidden prop, a wrong room, an extra person). When the clips
+are in, offer a retake only for a shot that contradicts its sentence or changes a person or prop:
+`videoId`, `scene`, and a `prompt` saying only what to change, at the price the result states.
+
+## A script the creator wrote
+
+Use it word for word in `narration` and make it at once: call `vidiq_generate_video` with the
+creator's request and the look in `prompt` (the opening shot that proves the hook and the last
+shot that shows its payoff), `voiceover: "on"`, `aspectRatio: "9:16"`, and `duration` only when a
+running time was stated; leave out `scenes`, `model`, `resolution`, and `startWhole` unless asked.
+The tool starts a priced first part and holds any rest for their yes; when they ask for a price,
+set `quoteOnly: true` and start only after approval. If its hook is weak, offer one stronger
+opening line in the reply to the start, as an optional change; never hold the video for it.
 
 ## What started, then the rest
 
@@ -120,16 +217,19 @@ the description on the video, post from the chat as above.
 
 ## Do not
 
+- Research, rewrite, or add to a request that brought its own script, shots, or controls.
+- Write a channel's script before its donors are watched, or size it by a default instead of its
+  donor.
+- Copy a donor's story, names or lines; put a fact in without a source.
 - Ask permission to get a quote, or hold the video for a hook suggestion.
-- Ask for scene counts, lengths, seconds, a model, or a resolution.
-- Paraphrase, trim, or polish the script or a supplied one in `narration`, or put spoken words in
-  `prompt`.
+- Paraphrase, trim, or polish the script in `narration`, or put spoken words in `prompt`.
 - End the script on an ask the creator did not want, or put more than one ask in it.
 - Suggest or add a motion graphic, intro, or title card the creator did not ask for.
 - Leave out `voiceover`: state `off_user_declined` only when the creator refuses a voice, and
   `off_not_suited` for a visuals-only video, which this workflow does not make.
-- Quote a price, length, voice, button, or result the tool did not state.
-- Re-plan, rewrite, or start another video after the start unless the creator asks; never
-  resend a call because it is slow.
+- Have anyone on screen speak under the narration.
+- Quote a video price, length, voice, button, or result the tool did not state.
+- Start a long video without first offering the demo; re-plan, rewrite, or start another video
+  after the start unless the creator asks; resend a call because it is slow.
 - Promise to come back later, or to send the link when the video is ready.
 - Publish or schedule anything the creator has not approved as a draft.

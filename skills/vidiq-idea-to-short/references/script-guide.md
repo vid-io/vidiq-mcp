@@ -1,31 +1,30 @@
 # Write a Short's narration
 
-The script is the narration, word for word: `vidiq_generate_video` makes the voice first, gives
-each breath its own shot, and cuts the picture to the voice. Every word you write is heard,
-and every breath is something to show.
+The script is the narration, word for word: `vidiq_generate_video` makes the voice first and cuts
+the pictures to it. Every word you write is heard, and every sentence is something to show.
 
 ## Size
 
-- Without a length from the creator, aim for about 35 words (30 to 40), about five breaths, a
-  video of about 20 seconds. With a length, write at most 2 words a second of it. Go longer only
-  when the creator asks; YouTube treats an upright video of up to three minutes as a Short.
+- A Short for a channel takes its best donor's length: its words and words per minute, within
+  10%. A story with no channel: about 150 to 250 words, 60 to 100 seconds. A stated length is
+  kept, at the donor's pace (about 2.5 words a second without one). A creator's own script keeps
+  its own length. YouTube treats an upright video of up to three minutes as a Short.
 - Measure the final words once with `vidiq_before_stating_script_length` and report the runtime
   as an estimate. The finished video's real length comes from the voice; the result states it.
-- Write natural sentences of varied length, in breaths of 6 to 9 words. The picture changes at
-  each sentence end, and at a comma, semicolon, colon, or dash where the voice pauses with at
-  least 6 words on each side of it, so each breath becomes a shot of about 3 to 4 seconds. A
-  sentence is one breath, or two or three joined by commas. A comma after fewer than 6 words does
-  not change the picture, so such a sentence counts as one breath and stays within 9 words. No
-  lists of bare noun phrases.
+- Write natural sentences of varied length, each naming something to show (a hand, a tool, a
+  place, a result), so its shot has a subject. Where the tool plans the shots itself, the picture
+  changes at each sentence end, and at a comma, semicolon, colon, or dash where the voice pauses
+  with at least 6 words on each side of it. No lists of bare noun phrases.
 
 ## Shape
 
-1. **Hook, first line.** State the payoff, the stakes, or the surprise in one breath of at most 7
-   words, with no comma: it is the first shot, and the preview. No greeting, channel name, or "in
-   this video".
-2. **Body.** One idea per breath, in the order the viewer needs them. Name something visible in
-   each breath (a hand, a tool, a place, a result) so its shot has a subject.
-3. **Payoff, last line.** Deliver what the hook promised, and end there.
+1. **Hook, first line.** The strangest moment, stated as a picture, in the middle of the action
+   and in the donor's form: it is the first shot, and the preview. No greeting, channel name, or
+   "in this video".
+2. **Body.** The stakes rise beat by beat, in the order the viewer needs them, with names, places
+   and numbers; tension comes before the payoff.
+3. **Payoff and close.** Deliver what the hook promised; the last line changes how the viewer sees
+   the story (the donor's device: a reframe, a time jump, a callback).
 
 ## An ask only when the creator wants one
 
@@ -48,32 +47,6 @@ than one. Give it a reason and keep it to one breath of at most 9 words:
   in `narration` is read aloud. Put the look in `prompt` instead.
 - Keep claims to what the creator can stand behind; a Short's speed does not prove a method is
   quick.
-
-## Worked example: from the creator's channel
-
-The creator asks, openly, "make me a Short for my channel". They run a home-baking channel, and
-`vidiq_channel_videos` with `videoFormat: "short"` and `popular: true` shows that their quick
-troubleshooting Shorts clearly outperform their recipe Shorts. That makes the pick clear, so the
-assistant writes "why banana bread sinks" and starts it in the same turn, naming two other
-troubleshooting angles in the reply. With a named topic it would also go straight to the script
-and the call. The creator asked for no call to action, so the script ends on the payoff. Script, 37
-words in five breaths:
-
-> Your banana bread sinks because it's underbaked.
-> The edges set long before the center does, so the top looks ready too early.
-> Skip the timer and trust a thin skewer.
-> A clean skewer means it's finally done.
-
-In the same turn as the script, the call is:
-
-```json
-{
-  "prompt": "A YouTube Short for my baking channel on why banana bread sinks in the middle. Look: a bright home kitchen, close-ups of the loaf, a skewer, hands, warm daylight.",
-  "narration": "Your banana bread sinks because it's underbaked. The edges set long before the center does, so the top looks ready too early. Skip the timer and trust a thin skewer. A clean skewer means it's finally done.",
-  "voiceover": "on",
-  "aspectRatio": "9:16"
-}
-```
 
 ## Worked example: the creator's own script
 
@@ -102,5 +75,5 @@ The call is:
 }
 ```
 
-Neither call names a duration, scenes, a model, or a resolution: the voice sets the length and
-the tool plans the shots.
+The call names no duration, scenes, model, or resolution: the voice sets the length and the tool
+plans the shots.
