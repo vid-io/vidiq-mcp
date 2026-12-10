@@ -145,7 +145,8 @@ to the stated length or else the script's measured running time, and:
   sentence of the narration, or a few short consecutive ones, and its `prompt` describes that one
   shot: the look sentence, the recurring people as described everywhere else, then what this shot
   shows. Give no shot a `duration`: a shot length keeps the tool from cutting each shot to its
-  sentence.
+  sentence. Where the tool lists `narrationFrom`, give each shot the first words of its first
+  sentence there, exactly as `narration` has them.
 
 Read the quote before you show it. Only where it says the narration was voiced first and each of
 your shots is kept, cut to its own sentence, tell the creator their shots are made as written.
