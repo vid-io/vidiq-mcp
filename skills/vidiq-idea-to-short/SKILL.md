@@ -27,11 +27,11 @@ Read what the request brings, and what its topic is, before anything else.
   skill from step 1.
 - **It names a story or explainer topic** with no script (an event, a person, a piece of history,
   a mystery, a how or why question, a claim that needs facts): it is a story, and a story is never
-  one clip. With a channel named or connected, follow this skill from step 1. With none, skip the
-  donor steps and go to step 4's idea check only if the topic is open; check the facts (step 5),
-  write a script with a hook, rising stakes, tension, a payoff and a reframe at the length the story
-  needs (about 150 to 250 words, 60 to 100 seconds, unless a length was stated), and make it as a
-  narrated video of several scenes (step 7).
+  one clip. With a channel named, or a video asked for the creator's channel, follow this skill
+  from step 1. Otherwise skip the donor steps and go to step 4's idea check only if the topic is
+  open; check the facts (step 5), write a script with a hook, rising stakes, tension, a payoff and
+  a reframe at the length the story needs (about 150 to 250 words, 60 to 100 seconds, unless a
+  length was stated), and make it as a narrated video of several scenes (step 7).
 
 Reuse the idea, channel, and evidence already in the conversation, including results from
 `vidiq-video-ideas`, `vidiq-shorts-inspiration`, or `vidiq-next-video-planner`; never rerun their

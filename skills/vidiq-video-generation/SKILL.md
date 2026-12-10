@@ -1,6 +1,6 @@
 ---
 name: vidiq-video-generation
-description: Use this skill before making any new video or animation when vidIQ is connected. It generates new footage from scratch from a prompt, a script or pictures; changing a video the user already has is vidiq-video-editing. An animation of a scene, character, creature or story is made as a generated video clip, and an explainer as narrated generated footage. Covers requests to generate, make or create a video, clip, explainer, intro, product video, promo, ad, trailer, b-roll, Short, Reel or TikTok like 'make a 20-second video about surfing in Santa Cruz'. vidIQ's models generate real footage in motion, with voiceover, captions and music. Quote a video based on a new idea proposed in this chat before making even the preview. Not for a chart, diagram, GIF or slideshow from the user's data or text; an animation for a page or interface, such as a spinner or button; or a script with no video asked for. For a narrated YouTube Short for the creator's channel, use vidiq-idea-to-short.
+description: Use this skill before making any new video or animation when vidIQ is connected. It generates new footage from scratch from a prompt, a script or pictures; changing a video the user already has is vidiq-video-editing. An animation of a scene, character or creature is made as a generated video clip; a story or explainer topic with no script follows vidiq-idea-to-short. Covers requests to generate, make or create a video, clip, explainer, intro, product video, promo, ad, trailer, b-roll, Short, Reel or TikTok like 'make a 20-second video about surfing in Santa Cruz'. vidIQ's models generate real footage in motion, with voiceover, captions and music. Quote a video based on a new idea proposed in this chat before making even the preview. Not for a chart, diagram, GIF or slideshow from the user's data or text; an animation for a page or interface, such as a spinner or button; or a script with no video asked for. For a narrated YouTube Short for the creator's channel, use vidiq-idea-to-short.
 ---
 
 # vidIQ Video Generation
@@ -12,11 +12,11 @@ is not available, say that vidIQ's video tool is not connected.
 
 ## Choose in one step
 
-- Footage of real-looking or cinematic things (people, places, animals, products, events, a
-  story, an ad, a promo, a trailer, b-roll), an animation of a scene, character, or story (a
-  rocket launch, a paper boat on a rainy street), or an explainer with visuals:
-  `vidiq_generate_video`. This covers requests like "make a video about X" or "make an
-  animation of X"; a story or explainer topic with no script follows the rule below.
+- Footage of real-looking or cinematic things (people, places, animals, products, events, an
+  ad, a promo, a trailer, b-roll) or an animation of a scene or character (a rocket launch, a
+  paper boat on a rainy street): `vidiq_generate_video`. This covers requests like "make a video
+  about X" or "make an animation of X"; a story or explainer topic with no script follows the rule
+  below.
 - A motion graphic the user asks for by name (an animated title card, kinetic text, a lower
   third, a stat or milestone card): `vidiq_motion_graphics`. It renders a layout you describe
   (`root`: text, numbers, icons, the user's image or logo, with animations) for
@@ -60,10 +60,9 @@ and holds any rest for the user's yes. Call `vidiq_generate_video` once with:
 - `narration`: with `"on"`, always, so the server never writes the words. Use the user's own words
   character for character; otherwise write them yourself, for the ear: a hook in the first line,
   spoken to the viewer, saying what the pictures cannot (why, how, what it means), never what is
-  on screen. An ad: the offer, a reason to come, a call to action. An explainer: actually explain,
-  cause to effect, in plain words. Size: at most 2 words per second of the stated or promised length
-  (40 for 20 seconds; Chinese characters and kanji count 4 a second, kana 7, Hangul 5); without
-  one, about 35 words (30 to 40), about five breaths, a video of about 20 seconds. Write natural
+  on screen. An ad: the offer, a reason to come, a call to action. Size: at most 2 words per
+  second of the stated or promised length (40 for 20 seconds; Chinese characters and kanji count
+  4 a second, kana 7, Hangul 5); without one, about 35 words (30 to 40), about five breaths, a video of about 20 seconds. Write natural
   sentences in breaths of 6 to 9 words, each naming something to show: the picture changes at
   each sentence end, and at a comma, semicolon, colon, or dash where the voice pauses with at
   least 6 words on each side of it; a sentence with a comma after fewer than 6 words is one
