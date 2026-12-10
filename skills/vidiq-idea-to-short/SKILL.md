@@ -53,8 +53,9 @@ Each part of the method applies only where it helps:
 
 ## 1. Pick the donors (5 credits)
 
-Say in one line that the study costs about 60 credits, then start it; do not ask, except which
-channel when `vidiq_user_channels` says to ask. Call `vidiq_user_channels`, then
+Say in one line what the study costs, the sum of the prices of the calls in steps 1, 2 and 4 as
+their tools list them, then start it; do not ask, except which channel when `vidiq_user_channels`
+says to ask. Call `vidiq_user_channels`, then
 `vidiq_channel_videos` with `videoFormat: "short"` and `popular: true`. The donors are the two or
 three Shorts with the most views that are well above the channel's typical Short (a
 `breakoutScore` above 1.5, or three times the median of the list). With none, take donors from
