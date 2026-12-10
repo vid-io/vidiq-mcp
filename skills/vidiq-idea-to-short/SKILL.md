@@ -55,15 +55,11 @@ Each part of the method applies only where it helps:
 
 Say in one line what the study costs, the sum of the prices of the calls in steps 1, 2 and 4 as
 their tools list them, then start it; do not ask, except which channel when `vidiq_user_channels`
-says to ask. Call `vidiq_user_channels`, then
-`vidiq_channel_videos` with `videoFormat: "short"` and `popular: true`. The donors are the two or
-three Shorts with the most views that are well above the channel's typical Short (a
-`breakoutScore` above 1.5, or three times the median of the list). With none, take donors from
-`vidiq_outliers` with `contentType: "short"` in the channel's niche and say so. When the winners
-are a person on camera (a host testing, cooking or talking to the lens), say so plainly: that form
-needs the creator, and a generated copy of it does not work. Do not bend a presenter script; offer
-in one message what can be made instead: a narrated Short that carries the idea, b-roll for their
-own edit, or a cold open, each with its price.
+says to ask. Call `vidiq_user_channels`, then `vidiq_channel_videos` with `videoFormat: "short"`
+and `popular: true`. The donors are the two or three Shorts with the most views that are well
+above the channel's typical Short (a `breakoutScore` above 1.5, or three times the median of the
+list). With none, take donors from `vidiq_outliers` with `contentType: "short"` in the channel's
+niche and say so. Go on to step 2 whatever the titles suggest, a presenter channel included.
 
 ## 2. Watch and read them (10 + 5 credits each)
 
@@ -79,6 +75,12 @@ Write down every spoken word, each line marked NARRATOR or CHARACTER (who). End 
 the first 3 seconds, the story beats, the ending, and the look in one sentence a picture prompt
 could reuse." While they run, call `vidiq_video_transcript` for each donor; then poll
 `vidiq_job_poll` for the watches.
+
+Only once the watch is in, judge the form. When the winners are a person on camera (a host
+testing, cooking or talking to the lens), say so plainly: that form needs the creator, and a
+generated copy of it does not work. Do not bend a presenter script; offer in one message what
+can be made instead: a narrated Short that carries the idea, b-roll for their own edit, or a cold
+open, each with its price.
 
 ## 3. Write the skeleton and the style sheet
 
