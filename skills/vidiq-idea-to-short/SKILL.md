@@ -42,7 +42,7 @@ model, or a resolution.
 Each part of the method applies only where it helps:
 
 | Part | Use it when | Never when |
-|---|---|---|
+| --- | --- | --- |
 | Study the channel's best Shorts | the channel, or its niche, has Shorts that beat its typical views; a narrated story or explainer | a clip, an ad from a given brief, b-roll, a product shot |
 | Bend the best Short's form | a donor was studied and its form is narration over pictures | the creator gave a script or shots; the winners are a person on camera |
 | Length from the donor | no length was stated | a length was stated: keep it |
