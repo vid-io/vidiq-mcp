@@ -12,9 +12,9 @@ SKILLS = frozenset(
     f"vidiq-{name}"
     for name in (
         "comment-insights", "competitor-watchlist", "get-started", "idea-to-short",
-        "new-upload-review", "next-video-planner", "packaging-studio", "publishing",
+        "new-upload-review", "packaging-studio", "publishing",
         "retention-analysis", "shorts-inspiration", "trend-radar",
-        "video-breakdown", "video-editing", "video-generation", "video-ideas", "video-metadata",
+        "video-breakdown", "video-editing", "video-generation", "video-metadata",
         "youtube-seo",
     )
 )
@@ -23,15 +23,15 @@ SHARED_REFERENCES = {
     "discovery-evidence.md": frozenset(
         f"vidiq-{name}"
         for name in (
-            "comment-insights", "competitor-watchlist", "next-video-planner",
+            "comment-insights", "competitor-watchlist",
             "packaging-studio", "shorts-inspiration",
-            "trend-radar", "video-breakdown", "video-ideas", "youtube-seo",
+            "trend-radar", "video-breakdown", "youtube-seo",
         )
     ),
     "job-lifecycle.md": frozenset(
         f"vidiq-{name}"
         for name in (
-            "comment-insights", "idea-to-short", "next-video-planner", "packaging-studio",
+            "comment-insights", "idea-to-short", "packaging-studio",
             "publishing", "retention-analysis", "shorts-inspiration",
             "video-breakdown", "video-metadata",
         )

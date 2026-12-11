@@ -23,8 +23,6 @@ vidIQ account.
 | Creator asks | Skill |
 | --- | --- |
 | Connect vidIQ, a YouTube channel, or a social account, check channels or credits, fix errors, recover a job | `vidiq-get-started` |
-| What should I post next for my channel | `vidiq-next-video-planner` |
-| Video ideas, what's working in my niche, outliers | `vidiq-video-ideas` |
 | Keywords, search volume, tags, description, YouTube SEO | `vidiq-youtube-seo` |
 | What's trending, is this trend worth it, timing | `vidiq-trend-radar` |
 | Who are my competitors, similar channels, watchlist changes | `vidiq-competitor-watchlist` |
@@ -40,8 +38,8 @@ vidIQ account.
 | Post, cross-post, tweet, save or edit a social draft, schedule posts, check delivery | `vidiq-publishing` |
 | Edit a video (cuts, trims, clips, captions, music, voiceover), mark changes on a cut, or apply review notes | `vidiq-video-editing` |
 
-For end-to-end "find an idea and package it" requests, run `vidiq-video-ideas` first and feed its
-concept cards into `vidiq-packaging-studio`. When the creator already has a script draft, a rough idea
+For end-to-end "find an idea and package it" requests, call `vidiq_youtube_video_idea` first and take
+the chosen idea into `vidiq-packaging-studio`. When the creator already has a script draft, a rough idea
 pitch, or a published video that needs repackaging, go straight to `vidiq-packaging-studio`; it handles
 diagnosis and reference discovery itself. For a focused title or thumbnail edit, use only the relevant
 studio stage; its compare section handles distinct creative directions. Apply approved changes to an
@@ -63,6 +61,8 @@ claims, and [Job lifecycle](references/job-lifecycle.md) before asynchronous wor
 
 Tools with no workflow of their own, and the rule for each:
 
+- **Video ideas:** for "video ideas", "what's working in my niche", "what should my next video
+  be", or "what should I post next", call `vidiq_youtube_video_idea` first and follow its reply.
 - **Channel audit:** for "how is my channel doing", "views or subscribers dropped", a 30-, 60-, or
   90-day review, or "audit my channel", call `vidiq_youtube_channel_audit`, then
   `vidiq_job_poll` with the returned `mcpJobId` until the written audit returns. If no channel is

@@ -45,8 +45,6 @@ workflow guidance for the hosted service.
 ## Workflow skills
 
 - [Get Started](skills/vidiq-get-started/SKILL.md): Connect vidIQ, check channels and credits, troubleshoot, recover jobs
-- [Next Video Planner](skills/vidiq-next-video-planner/SKILL.md): Decide what to publish next from channel data and demand
-- [Video Ideas](skills/vidiq-video-ideas/SKILL.md): Video ideas from outlier videos in the niche and adjacent niches
 - [YouTube SEO](skills/vidiq-youtube-seo/SKILL.md): Keyword research, search demand, tags, descriptions, title angles
 - [Trend Radar](skills/vidiq-trend-radar/SKILL.md): Which trends are urgent, durable, mature, or misleading
 - [Competitor Watchlist](skills/vidiq-competitor-watchlist/SKILL.md): Find competitors and manage the tracked list
