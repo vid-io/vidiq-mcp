@@ -9,7 +9,7 @@ Read [Live surface notes](references/live-surface-notes.md) first, even when usi
 
 Study Instagram Reels or TikTok examples and adapt their abstract mechanisms into original
 YouTube Shorts concepts. Transfer hypotheses need evidence from the target platform. For
-long-form YouTube ideas switch to `vidiq-video-ideas`.
+long-form YouTube ideas use the `vidiq_youtube_video_idea` tool.
 
 ## Research a bounded sample
 

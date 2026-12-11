@@ -34,7 +34,7 @@ Read what the request brings, and what its topic is, before anything else.
   length was stated), and make it as a narrated video of several scenes (step 7).
 
 Reuse the idea, channel, and evidence already in the conversation, including results from
-`vidiq-video-ideas`, `vidiq-shorts-inspiration`, or `vidiq-next-video-planner`; never rerun their
+the `vidiq_youtube_video_idea` tool or `vidiq-shorts-inspiration`; never rerun their
 research, and with an idea already chosen skip step 4. In steps 1 to 7, each paid step is priced
 first, in one line; ask no other question. Never ask for scene counts, shot or video lengths, a
 model, or a resolution.

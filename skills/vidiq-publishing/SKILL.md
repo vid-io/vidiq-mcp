@@ -17,8 +17,8 @@ Read [Live surface notes](references/live-surface-notes.md) first, even when usi
 | Check delivery, find posts, or resolve a failure | Read [Delivery and recovery](references/delivery-and-recovery.md); use status or history without creating a draft. |
 
 Use live tool schemas. If a tool is missing, complete supported preparation and name the gap.
-Use `vidiq-video-metadata` for existing YouTube video changes, and `vidiq-video-ideas` or
-`vidiq-shorts-inspiration` for discovery when available. Research and new media require that scope.
+Use `vidiq-video-metadata` for existing YouTube video changes, and the `vidiq_youtube_video_idea`
+tool or `vidiq-shorts-inspiration` for discovery when available. Research and new media require that scope.
 
 ## Resolve the publication brief
 

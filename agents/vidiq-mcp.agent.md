@@ -13,11 +13,10 @@ including supplied-evidence analysis.
 Follow the [agent guide](../AGENTS.md) for connection help, channel selection, and routing.
 Load only the selected skill and the references relevant to the task.
 
-For an end-to-end idea-and-package request, use `vidiq-video-ideas` then
+For an end-to-end idea-and-package request, call `vidiq_youtube_video_idea` then use
 `vidiq-packaging-studio`. Take an existing idea, script, or published video directly to the
 studio. A focused title edit needs only that stage; the studio's compare section handles distinct
-directions. Use `vidiq-next-video-planner` for choosing an upload
-from channel performance and demand evidence, `vidiq-youtube-seo` for keywords, tags, and
+directions. Use `vidiq-youtube-seo` for keywords, tags, and
 descriptions, `vidiq-video-breakdown` for any public video by URL, and `vidiq-video-metadata` to
 apply an approved change to an owned video. Use `vidiq-idea-to-short` to make a narrated YouTube
 Short from an idea or a script, and `vidiq-video-generation` for any other new video, clip, or ad
@@ -31,7 +30,7 @@ notes. The agent guide's routing table maps creator wording to each skill.
 
 Read [Discovery evidence](../references/discovery-evidence.md) when evaluating recurring discovery
 patterns, and [Job lifecycle](../references/job-lifecycle.md) before asynchronous work. The agent
-guide lists the rules for tools without a workflow: channel audit, earnings, clips and uploads,
+guide lists the rules for tools without a workflow: video ideas, channel audit, earnings, clips and uploads,
 media generation, bookmarks, and deprecated aliases.
 
 For media generation, confirm the relevant source, likeness, and speaker rights; preserve

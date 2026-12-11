@@ -52,8 +52,8 @@ Help the creator connect, diagnose a problem, or choose a workflow. Run only the
 After setup, use the creator's stated decision. If it is unclear, ask one compact question and offer:
 
 - **Package an existing idea or video:** `vidiq-packaging-studio`.
-- **Discover an idea:** `vidiq-video-ideas`; feed its concept cards into packaging for an
-  end-to-end request.
+- **Discover an idea or choose the next video:** the `vidiq_youtube_video_idea` tool; take the
+  chosen idea into packaging for an end-to-end request.
 - **Make a video:** `vidiq-video-generation`, from a prompt, a script, or pictures.
 - **Make a Short:** `vidiq-idea-to-short`, from an idea or a script to a narrated Short.
 - **Review performance:** the `vidiq_youtube_channel_audit` tool for the whole channel, or

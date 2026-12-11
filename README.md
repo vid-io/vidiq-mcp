@@ -164,6 +164,8 @@ any other new video from a prompt, a script, or pictures. Version 0.2.11 sizes t
 the shots: about 35 words by default, in breaths of 6 to 9 words, and a hook of at most 7.
 Version 0.2.12 has Idea to Short study the channel's best Shorts first and write a channel's
 Short, or any story or explainer topic, at the length its form or story needs, quoted first.
+Version 0.2.13 removes Video Ideas and Next Video Planner; the hosted `vidiq_youtube_video_idea`
+tool handles idea and next-video requests directly.
 
 #### Grok Build
 
@@ -434,8 +436,6 @@ request.
 | Workflow | Best for | Say |
 | --- | --- | --- |
 | [Get Started](skills/vidiq-get-started/SKILL.md) | Connect vidIQ, check channels and credits, troubleshoot errors, recover jobs, and choose a workflow. | “Is vidIQ connected, and which channel is linked?” |
-| [Next Video Planner](skills/vidiq-next-video-planner/SKILL.md) | Build an evidence-backed next-video brief from channel fit, search demand, trends, outliers, and competitor patterns. | “What should my next video be?” |
-| [Video Ideas](skills/vidiq-video-ideas/SKILL.md) | Scan outliers across the creator's channel, niche, and adjacent-audience niches for adaptable concept candidates. | “Give me 10 video ideas based on what's breaking out in my niche.” |
 | [YouTube SEO](skills/vidiq-youtube-seo/SKILL.md) | Research keywords and search demand, then draft tags, a description, and title angles. | “Which keywords should I target for a video about `[topic]`?” |
 | [Trend Radar](skills/vidiq-trend-radar/SKILL.md) | Separate urgent breakouts and short-lived spikes from durable search demand. | “What's trending in `[niche]` this week, and is it too late?” |
 | [Competitor Watchlist](skills/vidiq-competitor-watchlist/SKILL.md) | Propose precise additions and removals before changing the competitors tracked in vidIQ. | “Who are my competitors, and should I track any emerging channels?” |
@@ -473,7 +473,7 @@ verification, and your approval of the exact change.
 | --- | --- | --- |
 | Account, jobs, and bookmarks | *`vidiq_user_channels`*, *`vidiq_balance`*, *`vidiq_connect_youtube_channel`*, *`vidiq_authorize_with_youtube`*, *`vidiq_jobs_list`*, *`vidiq_job_poll`*, *`vidiq_bookmarks_list`*, *`vidiq_bookmarks_save`*, *`vidiq_bookmarks_remove`*, *`vidiq_submit_feedback`* | all except `vidiq_connect_youtube_channel`, `vidiq_authorize_with_youtube` |
 | Keyword and topic research | `vidiq_keyword_research`, `vidiq_trending_videos`, *`vidiq_trend_categories`*, `vidiq_youtube_search` | all |
-| Ideas and outliers | `vidiq_outliers`, `vidiq_similar_videos`, `vidiq_similar_thumbnails`, `vidiq_instagram_tiktok_outlier_search` | all |
+| Ideas and outliers | `vidiq_youtube_video_idea`, `vidiq_outliers`, `vidiq_similar_videos`, `vidiq_similar_thumbnails`, `vidiq_instagram_tiktok_outlier_search` | all |
 | Channels and competitors | `vidiq_channel_search`, `vidiq_channel_stats`, `vidiq_get_channels_by_ids`, `vidiq_similar_channels`, `vidiq_channel_videos`, *`vidiq_list_competitors`*, *`vidiq_update_competitors`* | all |
 | Video evidence | `vidiq_get_videos_by_ids`, `vidiq_video_stats`, `vidiq_video_change_history`, `vidiq_video_transcript`, `vidiq_video_comments`, `vidiq_comment_insights` (async), `vidiq_video_watch` (async), `vidiq_watch_shortform_content` (async), `vidiq_video_earnings_estimate`, `vidiq_earnings_calculate` | all except `vidiq_comment_insights` |
 | Private analytics (authorized channel) | `vidiq_youtube_channel_audit` (async; public-only for other channels), `vidiq_channel_analytics`, `vidiq_channel_performance_trends`, `vidiq_subscriber_insights`, `vidiq_user_videos` | all |
