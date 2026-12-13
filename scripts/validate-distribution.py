@@ -87,6 +87,8 @@ ALLOWED_FILES = {
     "skills/vidiq-publishing/references/platforms-and-media.md",
     "skills/vidiq-publishing/references/delivery-and-recovery.md",
     "skills/vidiq-publishing/references/platform-limits.md",
+    "skills/vidiq-video-editing/references/shorts-montage.md",
+    "skills/vidiq-video-generation/references/product-video.md",
 } | {
     relative
     for skill in EXPECTED_SKILLS

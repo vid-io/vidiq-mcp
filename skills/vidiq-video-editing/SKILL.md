@@ -38,6 +38,8 @@ services, leave the review offer out.
   `vidiq_voiceover_generate` for the audio. A free step a tool asks for, such as an import,
   needs no approval. Cost approval follows the Live surface notes and the tools'
   own descriptions.
+- For a Short, Reel, or TikTok cut from several of the creator's clips with vidIQ's tools, follow
+  [Shorts montage](references/shorts-montage.md).
 - Add no review step before the cut is delivered: no review upload, account check, or setup.
 
 With no editing workflow in play, cut with the tools this session has, as you would without this
