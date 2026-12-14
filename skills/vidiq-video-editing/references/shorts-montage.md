@@ -24,14 +24,15 @@ theirs is in play. When one is, theirs makes the cut.
 
 ## Sound
 
-Choose one, from what the creator said:
+Choose one based on the creator's request. Wait for cost approval before generating any audio.
 
 - **Their own sound**: footage of people talking, or a moment whose sound is the point. Set
   `keepNativeAudio: true` on those scenes. Add captions of that speech with
   `captions.speechFrom: "native_audio"` only when asked.
-- **Music**: a track the creator supplied, or one made for the montage. When they have not said
-  how it should sound, offer styles with `vidiq_audio_style_list` (free), then make the track
-  with `vidiq_audio_generate`. Pass it as `music` with `loop` when it is shorter than the cut.
+- **Music**: use the creator's track if supplied. For new music, use `vidiq_audio_generate`.
+  If the creator hasn't picked a style, offer samples with the free `vidiq_audio_style_list`
+  or ask what sound they want if that tool is unavailable.
+  Pass the track as `music` with `loop` when it is shorter than the cut.
   Cuts do not snap to the beat; do not promise beat-matched edits.
 - **A voiceover**, only when the creator wants one: make it with `vidiq_voiceover_generate` and
   size the scenes to it.
@@ -40,8 +41,13 @@ Add `soundEffects` or text `overlays` (a title, a hook line) only when the creat
 
 ## Cost and delivery
 
-Before the first paid call, tell the creator in one line what will be charged: the music track
-and the composition, each priced as its tool's description states. Then call `vidiq_compose`
-once with every scene. Poll `vidiq_job_poll` with its `mcpJobId` until done and give the
-`videoUrl` exactly as returned. Changes after that are a new composition from the same scene
-list with the change applied; keep everything the creator did not ask to change.
+Before the first paid call, show the cost of composition plus any new music and voiceover
+in one line, with the total in credits. Use the tools' prices and label any upper bound.
+If a price is unknown, pause and offer a version you can price, such as the clips' own sound.
+Wait for the creator's explicit approval before starting paid work. Reuse approval only
+within the agreed scope and budget.
+
+Generate any approved audio first, then call `vidiq_compose` once with every scene.
+Poll `vidiq_job_poll` with its `mcpJobId` until done and give the `videoUrl` exactly as returned.
+Changes after delivery cost another composition. Check approval again and keep everything
+the creator did not ask to change.
