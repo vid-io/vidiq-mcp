@@ -481,7 +481,7 @@ verification, and your approval of the exact change.
 | Script preparation and spoken length | *`vidiq_before_scripts_outlines_and_edits`*, *`vidiq_before_stating_script_length`* | Check the connected client's tool list |
 | Changes to your channel (owner access, approval required) | `vidiq_update_video`, `vidiq_update_video_thumbnail` | none |
 | Media production | *`vidiq_file_upload`* (client-dependent), *`vidiq_video_upload`*, `vidiq_generate_clips` (async), `vidiq_generate_broll`, `vidiq_compose` (async), `vidiq_edit_media` (async), `vidiq_motion_graphics` (async), `vidiq_generate_music` (async), *`vidiq_voiceover_list_voices`*, `vidiq_voiceover_generate` (async), `vidiq_generate_video` (async) | all except `vidiq_file_upload`, `vidiq_video_upload`, `vidiq_generate_music`, `vidiq_voiceover_list_voices`, `vidiq_voiceover_generate`, `vidiq_generate_video` |
-| Instagram | `vidiq_ig_profile`, `vidiq_ig_profile_reels`, `vidiq_instagram_account_discovery`, `vidiq_instagram_owner_insights`, `vidiq_instagram_publish_reel` | all except `vidiq_instagram_owner_insights`, `vidiq_instagram_publish_reel` |
+| Instagram | `vidiq_ig_profile`, `vidiq_ig_profile_reels`, `vidiq_instagram_account_discovery`, `vidiq_instagram_owner_insights` | all except `vidiq_instagram_owner_insights` |
 | TikTok | `vidiq_tiktok_profile`, `vidiq_tiktok_profile_videos`, `vidiq_tiktok_video_comments`, `vidiq_tiktok_account_discovery` | all |
 | Social publishing | *`vidiq_social_account_list`*, *`vidiq_social_account_connect`*, *`vidiq_upload_image`*, *`vidiq_social_post_draft_create`*, *`vidiq_social_post_draft_get`*, *`vidiq_social_post_draft_update`*, `vidiq_social_post_publish`, *`vidiq_social_post_list`*, *`vidiq_social_post_status`* | all |
 
