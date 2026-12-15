@@ -51,17 +51,22 @@ that any uploaded clip will appear as a Short.
 
 ## Instagram Trial Reels and AI labels
 
-`vidiq_instagram_publish_reel` is the separate path when the request requires a Trial Reel or its
-AI-generated label. Select the Instagram account through `vidiq_social_account_list`; this tool
-uses `videoUrl`, such as the hosted URL from `vidiq_video_upload`, rather than a library ID.
-Inspect its current contract and publishing eligibility. Prepare and show the
-exact account, video, caption, regular/Trial setting, and label choice before approval: this tool
-publishes directly, not through the social draft review.
+Check the current Instagram destination schema. When available, use the social draft tools for
+regular and Trial Reels, including scheduled posts. For a Trial Reel, use a single video and set
+`trialParams.graduationStrategy` to the creator's choice of `MANUAL` or `SS_PERFORMANCE`.
+Never substitute a regular Reel for a trial.
 
-If combined with other platforms, keep this Instagram destination out of the regular social draft
-and explain the separate submission. Preserve the tool's `mcpJobId` or `containerId` and account
-across continuations. Follow its job/container protocol, not social-post status; a preparation job
-finishing alone does not publish. Stop on an error and inspect the outcome before any retry.
+When the creator requests Instagram's AI info label, set `isAiGenerated` to `true` on the Instagram
+destination. It applies to the entire post, including a carousel. Show the account, media, caption,
+trial setting, disclosure choice and timing for approval. If the draft does not reflect a requested
+setting, stop before publishing.
+
+If a required option is unavailable in the draft tools, check whether
+`vidiq_instagram_publish_reel` supports the exact request. This separate flow accepts a video URL
+and requires a separate publish call after preparation. Get approval before starting. Never use it for
+a scheduled post, image or carousel. Keep the same account and `mcpJobId` or `containerId` for
+continuations. Polling alone does not publish. Check an uncertain outcome before retrying. Never
+create a second draft or container for the same publication.
 
 ## Scheduling and cost boundaries
 
