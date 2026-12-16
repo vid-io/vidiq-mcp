@@ -38,8 +38,8 @@ long-form YouTube ideas use the `vidiq_youtube_video_idea` tool.
    watch time, and skip rate. Publishing eligibility does not establish insights access.
    If insights are unavailable, report the returned reason; public Reel data from
    `vidiq_ig_profile_reels` can supplement the review when labeled as public.
-   To publish the resulting content, switch to `vidiq-publishing` when available; it
-   prepares regular Reels as drafts and handles the separate Trial Reel and AI-label path.
+   To publish the resulting content, switch to `vidiq-publishing` when available. Use social
+   drafts for all new Reels with the requested Trial Reel and AI label settings.
 
 ## Verify transfer to Shorts
 

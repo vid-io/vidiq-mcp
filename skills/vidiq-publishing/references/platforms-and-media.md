@@ -51,8 +51,8 @@ that any uploaded clip will appear as a Short.
 
 ## Instagram Trial Reels and AI labels
 
-Check the current Instagram destination schema. When available, use the social draft tools for
-regular and Trial Reels, including scheduled posts. For a Trial Reel, use a single video and set
+Check the current Instagram destination schema. Use the social draft tools for all new Reels,
+including scheduled posts. For a Trial Reel, use a single video and set
 `trialParams.graduationStrategy` to the creator's choice of `MANUAL` or `SS_PERFORMANCE`.
 Never substitute a regular Reel for a trial.
 
@@ -61,12 +61,13 @@ destination. It applies to the entire post, including a carousel. Show the accou
 trial setting, disclosure choice and timing for approval. If the draft does not reflect a requested
 setting, stop before publishing.
 
-If a required option is unavailable in the draft tools, check whether
-`vidiq_instagram_publish_reel` supports the exact request. This separate flow accepts a video URL
-and requires a separate publish call after preparation. Get approval before starting. Never use it for
-a scheduled post, image or carousel. Keep the same account and `mcpJobId` or `containerId` for
-continuations. Polling alone does not publish. Check an uncertain outcome before retrying. Never
-create a second draft or container for the same publication.
+If the Instagram destination lacks a requested setting, stop and ask the creator to refresh their
+tools. Do not drop the setting or switch publishing tools.
+
+For a Reel already started in the older workflow, polling checks preparation but does not publish
+the Reel. Once preparation finishes, resume the already-approved publish operation with the same
+account and existing `mcpJobId` or `containerId`. If you cannot resume it or the outcome is
+uncertain, stop. Never create a second container or draft for the same publication.
 
 ## Scheduling and cost boundaries
 
