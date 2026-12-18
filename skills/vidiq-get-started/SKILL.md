@@ -35,8 +35,8 @@ Help the creator connect, diagnose a problem, or choose a workflow. Run only the
    An empty or unexpected list can indicate the wrong account; suggest reconnecting with the
    intended account without claiming token expiry. When no channel is connected, or another
    tool reports that no YouTube channel is connected, call `vidiq_connect_youtube_channel`, show
-   its widget, wait for the creator to finish, then retry the original request. The connection
-   and authorization tools are free and are not exposed by the Claude.ai directory connector.
+   its widget, wait for the creator to finish, then retry the original request.
+   The connection and authorization tools are free.
 4. Resolve the intended channel only before channel-specific work. If several IDs are returned,
    use the user's explicit selection; do not pick the first or largest. Enrich titles with
    `vidiq_get_channels_by_ids` only when needed. A channel outside the authorized
