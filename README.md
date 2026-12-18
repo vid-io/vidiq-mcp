@@ -464,14 +464,13 @@ request.
 ## Tools the workflows use
 
 The hosted server exposes these tools; the workflows call them by name and check the live list
-first because availability varies by account and client. The Claude.ai directory connector omits
-the tools in the last column; adding `https://mcp.vidiq.com/mcp` as a custom connector with
-browser sign-in exposes the full set. Changes to your channel need owner access, YouTube
-verification, and your approval of the exact change.
+first because availability varies by account and client. The last column shows which tools the
+Claude.ai directory connector supports. Changes to your channel require browser sign-in (not an
+API key), owner access, YouTube verification, and your approval of the exact change.
 
 | Job | Tools (free tools in italics; async tools return a job to poll) | Claude.ai directory connector |
 | --- | --- | --- |
-| Account, jobs, and bookmarks | *`vidiq_user_channels`*, *`vidiq_balance`*, *`vidiq_connect_youtube_channel`*, *`vidiq_authorize_with_youtube`*, *`vidiq_jobs_list`*, *`vidiq_job_poll`*, *`vidiq_bookmarks_list`*, *`vidiq_bookmarks_save`*, *`vidiq_bookmarks_remove`*, *`vidiq_submit_feedback`* | all except `vidiq_connect_youtube_channel`, `vidiq_authorize_with_youtube` |
+| Account, jobs, and bookmarks | *`vidiq_user_channels`*, *`vidiq_balance`*, *`vidiq_connect_youtube_channel`*, *`vidiq_authorize_with_youtube`*, *`vidiq_jobs_list`*, *`vidiq_job_poll`*, *`vidiq_bookmarks_list`*, *`vidiq_bookmarks_save`*, *`vidiq_bookmarks_remove`*, *`vidiq_submit_feedback`* | all |
 | Keyword and topic research | `vidiq_keyword_research`, `vidiq_trending_videos`, *`vidiq_trend_categories`*, `vidiq_youtube_search` | all |
 | Ideas and outliers | `vidiq_youtube_video_idea`, `vidiq_outliers`, `vidiq_similar_videos`, `vidiq_similar_thumbnails`, `vidiq_instagram_tiktok_outlier_search` | all |
 | Channels and competitors | `vidiq_channel_search`, `vidiq_channel_stats`, `vidiq_get_channels_by_ids`, `vidiq_similar_channels`, `vidiq_channel_videos`, *`vidiq_list_competitors`*, *`vidiq_update_competitors`* | all |
@@ -479,7 +478,7 @@ verification, and your approval of the exact change.
 | Private analytics (authorized channel) | `vidiq_youtube_channel_audit` (async; public-only for other channels), `vidiq_channel_analytics`, `vidiq_channel_performance_trends`, `vidiq_subscriber_insights`, `vidiq_user_videos` | all |
 | Titles, thumbnails, chapters, and comment replies | `vidiq_generate_titles`, `vidiq_score_title`, `vidiq_generate_thumbnail` (async), `vidiq_refine_thumbnail` (async), `vidiq_score_thumbnail`, `vidiq_generate_video_chapters` (async), `vidiq_generate_comment_replies` | all except `vidiq_generate_thumbnail`, `vidiq_refine_thumbnail`, `vidiq_generate_video_chapters`, `vidiq_generate_comment_replies` |
 | Script preparation and spoken length | *`vidiq_before_scripts_outlines_and_edits`*, *`vidiq_before_stating_script_length`* | Check the connected client's tool list |
-| Changes to your channel (owner access, approval required) | `vidiq_update_video`, `vidiq_update_video_thumbnail` | none |
+| Changes to your channel (owner access, approval required) | `vidiq_update_video`, `vidiq_update_video_thumbnail` | both with browser sign-in |
 | Media production | *`vidiq_file_upload`* (client-dependent), *`vidiq_video_upload`*, `vidiq_generate_clips` (async), `vidiq_generate_broll`, `vidiq_compose` (async), `vidiq_edit_media` (async), `vidiq_motion_graphics` (async), `vidiq_generate_music` (async), *`vidiq_voiceover_list_voices`*, `vidiq_voiceover_generate` (async), `vidiq_generate_video` (async) | all except `vidiq_file_upload`, `vidiq_video_upload`, `vidiq_generate_music`, `vidiq_voiceover_list_voices`, `vidiq_voiceover_generate`, `vidiq_generate_video` |
 | Instagram | `vidiq_ig_profile`, `vidiq_ig_profile_reels`, `vidiq_instagram_account_discovery`, `vidiq_instagram_owner_insights` | all except `vidiq_instagram_owner_insights` |
 | TikTok | `vidiq_tiktok_profile`, `vidiq_tiktok_profile_videos`, `vidiq_tiktok_video_comments`, `vidiq_tiktok_account_discovery` | all |
