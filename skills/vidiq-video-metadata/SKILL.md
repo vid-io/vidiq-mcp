@@ -13,9 +13,8 @@ to other skills; this workflow applies one exact change safely.
 ## Confirm scope and ownership
 
 1. Confirm the live tool list includes `vidiq_update_video` (title, description, tags, privacy,
-   scheduled publish time) or `vidiq_update_video_thumbnail`. If absent, stop: the Claude.ai directory
-   connector and API-key connections expose no write tools, so the creator needs the custom connector
-   URL with browser sign-in. Route to `vidiq-get-started`; do not improvise with another tool.
+   scheduled publish time) or `vidiq_update_video_thumbnail`. If the required tool is missing, stop.
+   Use `vidiq-get-started` to check the connection. Do not substitute another tool.
 2. Resolve the owner with `vidiq_user_channels` and the target video with `vidiq_user_videos` (the
    owning `channelId`, with `privacyStatus`, `videoType`, `search`, `order: "newest"` or
    `"oldest"`, `limit`, and `pageToken` filters; it lists public, unlisted, and private videos) or

@@ -1,7 +1,6 @@
 # vidIQ MCP agent guide
 
-This repository packages connection metadata and creator-workflow skills for the hosted vidIQ MCP
-service across Claude, Codex, Cursor, GitHub Copilot, Gemini, Grok Build, Hermes Agent, and OpenClaw.
+This plugin connects creator workflows to the hosted vidIQ MCP service.
 
 Apply this guide to vidIQ requests and vidIQ MCP calls. Do not start onboarding, account checks,
 or creator research for an unrelated task. Read
@@ -10,9 +9,9 @@ Load only the selected skill and references relevant to the request.
 
 ## Connect
 
-Follow the client-specific flow in [README.md](README.md). The hosted Streamable HTTP endpoint is
-`https://mcp.vidiq.com/mcp`; compatible clients open a browser for vidIQ authorization. Never ask
-the user to paste credentials into chat or save them in shared configuration.
+Follow the [connection instructions](README.md#connect-your-account).
+The Streamable HTTP endpoint is `https://mcp.vidiq.com/mcp`.
+Use browser authorization. Never ask for credentials in chat or store them in shared configuration.
 
 If vidIQ tools are not visible, help the user confirm that the plugin or MCP connection is enabled
 and authorized. If the wrong account or channel appears, suggest reconnecting with the intended

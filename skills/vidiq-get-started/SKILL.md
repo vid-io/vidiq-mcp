@@ -33,10 +33,11 @@ Help the creator connect, diagnose a problem, or choose a workflow. Run only the
 3. Call `vidiq_user_channels` once and report the returned authorized IDs.
    Account labels are optional and useful only for diagnosis.
    An empty or unexpected list can indicate the wrong account; suggest reconnecting with the
-   intended account without claiming token expiry. When no channel is connected, or another
-   tool reports that no YouTube channel is connected, call `vidiq_connect_youtube_channel`, show
-   its widget, wait for the creator to finish, then retry the original request. The connection
-   and authorization tools are free and are not exposed by the Claude.ai directory connector.
+   intended account without claiming token expiry. If no YouTube channel is connected,
+   check for `vidiq_connect_youtube_channel`. If available, call it and show its widget.
+   Otherwise, ask the creator to connect the channel in vidIQ.
+   Wait for the creator to finish before you retry the original request.
+   The connection and authorization tools are free.
 4. Resolve the intended channel only before channel-specific work. If several IDs are returned,
    use the user's explicit selection; do not pick the first or largest. Enrich titles with
    `vidiq_get_channels_by_ids` only when needed. A channel outside the authorized
@@ -44,8 +45,9 @@ Help the creator connect, diagnose a problem, or choose a workflow. Run only the
 5. Use `vidiq_balance` to explain returned renewable and
    add-on credits, preserving `unlimited` and `null`.
 6. Before a write workflow (video details or thumbnail) or when a tool returns
-   `status: verification_required`, call `vidiq_authorize_with_youtube`, show its widget, and wait
-   for the creator to use it. Do not repeat the write until they confirm verification is complete.
+   `status: verification_required`, check for `vidiq_authorize_with_youtube`.
+   If it is missing, stop and explain that verification is unavailable.
+   Otherwise, call it and show its widget. Wait for the creator to confirm verification before you continue.
 
 ## Choose the next step
 
