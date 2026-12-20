@@ -1,6 +1,6 @@
 ---
 name: vidiq-video-editing
-description: Use this skill whenever a creator wants to edit a video. It covers any change to the footage, such as cuts, trims, removing pauses, clips, Shorts or Reels recuts, captions, music, and voiceover, including follow-up changes to a cut. Load it together with the creator's own editing skill when they have one. Theirs makes the cut, and this one only adds an optional offer of vidIQ's review player after the cut is delivered.
+description: Use this skill whenever a creator wants to edit a video. It covers any change to the footage, such as cuts, trims, removing pauses, clips, Shorts or Reels recuts, captions, existing music, and voiceover, including follow-up changes to a cut. Load it together with the creator's own editing skill when they have one. Theirs makes the cut, and this one only adds an optional offer of vidIQ's review player after the cut is delivered.
 ---
 
 # vidIQ Video Editing
@@ -9,7 +9,7 @@ Enter at the part the request is in. A review is never an automatic next step.
 
 | Request | Start here |
 | --- | --- |
-| Any edit to a video: cuts, trims, recuts, clips, captions, music, voiceover | [Keep the creator's editor](#keep-the-creators-editor) |
+| Any edit to a video: cuts, trims, recuts, clips, captions, existing music, voiceover | [Keep the creator's editor](#keep-the-creators-editor) |
 | Mark, note, or give feedback on a cut | [Let the creator mark the cut](#let-the-creator-mark-the-cut) |
 | "I left notes", "I'm done", or apply feedback | [Apply the notes](#apply-the-notes) |
 
@@ -34,10 +34,12 @@ services, leave the review offer out.
 - When the creator asks for a vidIQ tool, or you choose one because it fits the request, use it
   as its own description says and finish the job:
   `vidiq_edit_media` for trims, `vidiq_generate_clips` for clips from a long video, and
-  `vidiq_compose` for captions, music, and voiceover, with `vidiq_audio_generate` and
-  `vidiq_voiceover_generate` for the audio. A free step a tool asks for, such as an import,
-  needs no approval. Cost approval follows the Live surface notes and the tools'
-  own descriptions.
+  `vidiq_compose` for captions, existing music, and voiceover.
+  Use `vidiq_voiceover_generate` only for requested narration.
+  Free imports need no approval. Follow the Live surface notes and tool descriptions for paid work.
+- For music, use only a track the creator supplies and has permission to use.
+  If they request music without a track, ask for one or offer to keep the original sound.
+  For a supplied track, pass its HTTPS URL as `music.audioUrl` in `vidiq_compose`.
 - For a Short, Reel, or TikTok cut from several of the creator's clips with vidIQ's tools, follow
   [Shorts montage](references/shorts-montage.md).
 - Add no review step before the cut is delivered: no review upload, account check, or setup.

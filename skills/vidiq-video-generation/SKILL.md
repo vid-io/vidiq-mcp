@@ -1,14 +1,14 @@
 ---
 name: vidiq-video-generation
-description: Use this skill before making any new video or animation when vidIQ is connected. It generates new footage from scratch from a prompt, a script or pictures; changing a video the user already has is vidiq-video-editing. An animation of a scene, character or creature is made as a generated video clip; a story or explainer topic with no script follows vidiq-idea-to-short. Covers requests to generate, make or create a video, clip, explainer, intro, product video, promo, ad, trailer, b-roll, Short, Reel or TikTok like 'make a 20-second video about surfing in Santa Cruz'. vidIQ's models generate real footage in motion, with voiceover, captions and music. Quote a video based on a new idea proposed in this chat before making even the preview. Not for a chart, diagram, GIF or slideshow from the user's data or text; an animation for a page or interface, such as a spinner or button; or a script with no video asked for. For a narrated YouTube Short for the creator's channel, use vidiq-idea-to-short.
+description: Use this skill before making any new video or animation when vidIQ is connected. It generates new footage from scratch from a prompt, a script or pictures; changing a video the user already has is vidiq-video-editing. An animation of a scene, character or creature is made as a generated video clip; a story or explainer topic with no script follows vidiq-idea-to-short. Covers requests to generate, make or create a video, clip, explainer, intro, product video, promo, ad, trailer, b-roll, Short, Reel or TikTok like 'make a 20-second video about surfing in Santa Cruz'. vidIQ's models generate real footage in motion, with voiceover and captions. Quote a video based on a new idea proposed in this chat before making even the preview. Not for a chart, diagram, GIF or slideshow from the user's data or text; an animation for a page or interface, such as a spinner or button; or a script with no video asked for. For a narrated YouTube Short for the creator's channel, use vidiq-idea-to-short.
 ---
 
 # vidIQ Video Generation
 
-Make the new video or animation the user asks for with `vidiq_generate_video`: generated footage
-with voiceover, captions, and music. Once this skill is loaded for a video, an animated scene, or
-an explainer, `vidiq_generate_video` is how it is made; start it as described below. If that tool
-is not available, say that vidIQ's video tool is not connected.
+Use `vidiq_generate_video` for new videos, animations and explainers.
+If the tool is unavailable, say that vidIQ's video tool is not connected.
+Leave the `music` field out of video calls. For background music, use only an existing track
+the creator supplies and has permission to use. Add it to the finished cut with `vidiq-video-editing`.
 
 ## Choose in one step
 
@@ -47,8 +47,9 @@ after approval, using the quote's `message`. If they only want ideas, do not cal
 For a direct request to make a video from a supplied idea, the tool starts a priced first part
 and holds any rest for the user's yes. Call `vidiq_generate_video` once with:
 
-- `prompt`: the user's request; never words to be heard. Name the opening shot that proves the
-  hook and the last shot that shows its payoff. Do not put numbers in graphics unless the script
+- `prompt`: describe the requested visuals. Omit music instructions and spoken words.
+  Name the opening shot and the last shot that shows its payoff.
+  Do not put numbers in graphics unless the script
   supports them. During narration, nobody on screen speaks.
 - `duration`: seconds from the request or the running time promised in your pitch or script. Only
   pitch a version within the tool's supported length; say what it cannot make.
@@ -56,7 +57,7 @@ and holds any rest for the user's yes. Call `vidiq_generate_video` once with:
   `16:9` for widescreen or a regular YouTube video.
 - `voiceover`: always. `"on"` when the user wants spoken words or the video carries a narrator (a
   story, an explainer, an ad); `"off_user_declined"` when they refuse a voice; `"off_not_suited"`
-  for visuals alone, a music clip, or people talking on screen.
+  for visuals alone, footage for an existing track, or people talking on screen.
 - `narration`: with `"on"`, always, so the server never writes the words. Use the user's own words
   character for character; otherwise write them yourself, for the ear: a hook in the first line,
   spoken to the viewer, saying what the pictures cannot (why, how, what it means), never what is
@@ -97,9 +98,10 @@ Where a card shows the video, do not poll. Without a card, call `vidiq_job_poll`
 for a part with no preview, poll for nothing and ask the yes at once. On the user's yes, call
 `vidiq_generate_video` with the held rest's `planId` alone.
 
-Changes stay on this video through `videoId`: a `scene` with a `prompt` of what to change, a
-longer `duration`, or `music` alone. A refused prompt needs new words from the user. To post,
-follow `vidiq-publishing`. A `vidiq_motion_graphics` result gives an `mcpJobId`: report its
+Use `videoId` with `scene` and `prompt` to change a scene.
+Use `videoId` with `duration` to extend the video.
+A refused prompt needs new words from the user. To post, follow `vidiq-publishing`.
+A `vidiq_motion_graphics` result gives an `mcpJobId`: report its
 charge the same way and poll it with `vidiq_job_poll` until the `videoUrl` is ready.
 
 ## Do not

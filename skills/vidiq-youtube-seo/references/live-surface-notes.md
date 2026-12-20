@@ -5,6 +5,7 @@
 - Unknown input keys may be ignored; a successful call does not prove its filters worked.
 - Confirm unapproved spending, media work, or account changes; reuse approval within scope and budget.
   Pause calls with unknown prices.
+- Do not generate music. Use only recordings the creator supplies and has permission to use.
 - Retry only after ruling out prior effects.
 - If a referenced workflow is missing, complete the supported stages.
 - Report charges only from `_credits.used`, once per call; missing values are unknown.

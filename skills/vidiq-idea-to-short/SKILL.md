@@ -49,7 +49,7 @@ Each part of the method applies only where it helps:
 | Lines said on camera between narration | the donors have them, or the creator asks | otherwise; never under the narration |
 | Demo of the first 30 seconds | the video is over 45 seconds or its quote is over 300 credits: propose it | shorter or cheaper videos |
 | Storyboard and take review | several shots with recurring people or props | one clip, b-roll, a single take |
-| The creator's own voice, music | offered once, with its price | never assumed |
+| The creator's own voice | offered once, with its price | never assumed |
 
 ## 1. Pick the donors (5 credits)
 
@@ -134,6 +134,9 @@ Show the whole script with its length against the donor's and the fact list. Mea
 
 ## 7. Make it
 
+Leave music out of the video request and scene descriptions.
+If the creator supplies a track, add it during editing after the video is complete.
+
 In the same turn as the script, call `vidiq_generate_video` with `quoteOnly: true`,
 `aspectRatio: "9:16"`, `voiceover: "on"`, the narration character for character, `duration` set
 to the stated length or else the script's measured running time, and:
@@ -202,17 +205,18 @@ The finished video is put together by itself: never call `vidiq_compose` for it.
 the start goes to one scene: `videoId`, `scene`, and a `prompt` saying only what to change,
 charged as a clip. A scene refused by content rules needs a new description from the creator,
 never the same words. When credits fall short, offer only what the result offers. More cases are
-in [Troubleshooting](references/troubleshooting.md). Changes to a scene, the voice, captions, or
-music stay on this video through `videoId`; for a cut of the finished file, or frame-exact notes in
-a review player, hand over to `vidiq-video-editing`.
+in [Troubleshooting](references/troubleshooting.md). Use `videoId` to change a scene, the voice or captions.
+For cuts, review notes or an existing track, use `vidiq-video-editing` on the finished file.
+Use only music the creator supplies and has permission to use.
 
 ## Post on the creator's word
 
 Follow `vidiq-publishing`. First settle where it goes: `vidiq_social_account_list` for YouTube;
 with several channels, ask which and use its exact `platformAccountId`; in the same question
-confirm the title and ask the privacy. Then read the finished `videoUrl` with `vidiq_job_poll` and
-the `videoId`, import it with `vidiq_video_upload` exactly as returned, and wait for its
-`uploadId`. Only then call `vidiq_social_post_draft_create` with `text` set to the description (on
+confirm the title and ask the privacy.
+Use the final approved cut, including any edits. For an unedited Short, get the `videoUrl`
+from `vidiq_job_poll` with the `videoId`. Import the exact URL with `vidiq_video_upload`.
+Wait for its `uploadId`. Only then call `vidiq_social_post_draft_create` with `text` set to the description (on
 YouTube, `text` is the description), that `uploadId` as the video in `media`, and a YouTube
 destination carrying the account, title, and privacy; show the draft and publish only on approval.
 Call it posted only once `vidiq_social_post_status` shows the destination completed, with its

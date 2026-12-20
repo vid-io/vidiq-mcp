@@ -39,7 +39,7 @@ Choose from the request; a product named with no other cue is a narrated ad.
   person is generated: do not present them as a real customer or the video as a real
   testimonial.
 - **Product showcase (no words)**: `voiceover: "off_not_suited"`, a prompt of shots that show
-  the product from its best sides and in use, with music.
+  the product from its best sides and in use.
 
 Use `9:16` for a Short, Reel, TikTok or a vertical ad, `16:9` for a website or a YouTube ad,
 unless the user said otherwise.

@@ -36,7 +36,7 @@ vidIQ account.
 | Generate, make, or create a new video, clip, animation, b-roll, or ad from a prompt, a script, or pictures | `vidiq-video-generation` |
 | Make a Short, turn an idea or a script into a narrated YouTube Short, make and post a Short | `vidiq-idea-to-short` |
 | Post, cross-post, tweet, save or edit a social draft, schedule posts, check delivery | `vidiq-publishing` |
-| Edit a video (cuts, trims, clips, captions, music, voiceover), mark changes on a cut, or apply review notes | `vidiq-video-editing` |
+| Edit a video (cuts, trims, clips, captions, existing music, voiceover), mark changes on a cut, or apply review notes | `vidiq-video-editing` |
 
 For end-to-end "find an idea and package it" requests, call `vidiq_youtube_video_idea` first and take
 the chosen idea into `vidiq-packaging-studio`. When the creator already has a script draft, a rough idea
@@ -76,10 +76,12 @@ Tools with no workflow of their own, and the rule for each:
   first. `vidiq_video_upload` imports an MP4 or public URL and returns a hosted `videoUrl` at no
   charge.
 - **Media generation:** `vidiq_generate_broll`, `vidiq_compose`, `vidiq_edit_media`,
-  `vidiq_motion_graphics`, `vidiq_generate_music`, and the `vidiq_voiceover_*` tools are
-  asynchronous jobs; confirm the cost before starting. A Short the creator asks to be made follows
+  `vidiq_motion_graphics`, and the `vidiq_voiceover_*` tools start asynchronous jobs.
+  Confirm the cost before starting. A Short the creator asks to be made follows
   `vidiq-idea-to-short`, and any other new video follows `vidiq-video-generation`:
   `vidiq_generate_video` starts a priced first part at once and holds any rest for the user's yes.
+- Use music only from a recording the creator supplies and has permission to use.
+  If they request music without a recording, ask for a track or offer to keep the original sound.
 - **Bookmarks:** `vidiq_bookmarks_save`, `vidiq_bookmarks_list`, and `vidiq_bookmarks_remove` keep
   the creator's saved research; save or remove only on an explicit request.
 - **Deprecated aliases:** `vidiq_breakout_channels`, `vidiq_ig_reel_watch`,

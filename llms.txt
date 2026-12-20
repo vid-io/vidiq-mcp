@@ -67,6 +67,6 @@ stats and growth, video stats and title or thumbnail change history, transcripts
 niche-wide comment insights, earnings estimates, channel audits, audience retention and channel analytics, own-video
 listing, title and thumbnail scoring and generation, script preparation and length checks, chapters, comment reply drafts,
 competitor tracking, bookmarks, approved updates to owned videos, media
-production (clips, uploads, b-roll, compose, music, voiceover, video), Instagram and TikTok
+production (clips, uploads, b-roll, compose, voiceover, video), Instagram and TikTok
 research, and approved social publishing to YouTube, Instagram, TikTok, X, Facebook Pages, and Bluesky.
 See [Tools the workflows use](README.md#tools-the-workflows-use).
