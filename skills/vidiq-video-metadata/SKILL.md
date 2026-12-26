@@ -59,9 +59,15 @@ to other skills; this workflow applies one exact change safely.
 3. A `verification_required` status means the write is waiting on YouTube verification, not that it
    failed. Show the returned verification step, wait until the creator confirms it is complete, then
    repeat the same approved call once; it needs no new approval.
-4. Read back with `vidiq_get_videos_by_ids` and compare every approved field. Report any
-   discrepancy, partial update, or limit failure; never silently retry, roll back, or resubmit. If
-   the readback fails, label the result unverified and distinguish response-confirmed state.
+4. Verify from the write response; do not make a second lookup call to verify the write. For
+   `vidiq_update_video`, `video` is present only after the owner's view of the video shows every
+   requested value, so its presence confirms all approved fields; compare the title and privacy it
+   carries, `updatedFields`, and the returned values with the approved diff. If `video` is absent,
+   label the result unverified, not failed, and distinguish response-confirmed state. For
+   `vidiq_update_video_thumbnail`, `status: "updated"` confirms that YouTube accepted the image;
+   the response does not show the image and the thumbnail URL may stay the same, so ask the creator
+   to check it in YouTube Studio. Report any discrepancy, partial update, or limit failure; never
+   silently retry, roll back, or resubmit.
 
 ## Deliver
 
