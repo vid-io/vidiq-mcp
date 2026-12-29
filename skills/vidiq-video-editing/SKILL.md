@@ -54,8 +54,10 @@ review is not your opinion of the video, and it does not watch or judge it.
 [Review loop](#review-loop) below has the steps for opening one.
 
 When the video already has a review, do not offer or start another. Reopen that one if the creator
-wants to mark a cut that is already on it, and go to [Next version](#next-version) once a revised
-cut is delivered.
+wants to mark its latest cut. If they name an older cut, see
+[Open a review](#open-a-review) first. Once a revised cut is delivered, go to
+[Next version](#next-version).
+
 Otherwise decide from what the creator just asked:
 
 - **They want to mark, note, or point at changes**: open the review now.
@@ -119,7 +121,10 @@ calls.
     run the returned command once, then call `vidiq_video_upload` again with the `uploadId`.
   - A chat attachment: in ChatGPT pass it as `file`. Elsewhere, or from a sandbox that cannot
     reach vidIQ storage, ask for a link, or show the upload picker when the client has one.
-- **An existing review**: pass its `reviewId` alone to reopen it.
+- **An existing review**: pass its `reviewId` alone to reopen it. It opens on the latest version,
+  and only that version takes new notes. When the creator names an older cut, say both before you
+  open it. They can switch to the older cut in the player to watch it and read its notes. New
+  notes go on the latest version.
 
 Pass `atSeconds` to open on a moment the creator named. Repeating a call returns the same review;
 it does not make another.
@@ -134,7 +139,8 @@ copy avoids that. Never install anything for this, and keep the original for the
 After the player opens, end the turn. Do not wait, poll, or call another tool. The creator saves
 each note with Enter and tells you when they are done. Then read the notes once with
 `vidiq_review_notes`. When the result is empty, call once more; if it is still empty, say no
-notes are saved on this version, and report any open notes on earlier ones. Never ask them to submit again.
+notes are saved on this version, and report any open notes on earlier ones. Never ask them to
+submit again.
 
 The player shows in apps that draw vidIQ's widgets: the Claude and ChatGPT apps, including
 Claude Code inside the Claude app. A plain terminal draws nothing, and the result carries no
@@ -148,15 +154,20 @@ are done. Read the notes here with `vidiq_review_notes` either way.
 This applies to each revised cut of a video that has a review, whether the changes came from notes
 or from chat.
 
+The review to use is the one that holds the cut you revised. If more than one review could be it,
+or you cannot tell, ask which one before you upload or add anything, even when the creator already
+said yes or asked for the next version. Do not guess: anyone with that review's share link can see
+the versions added to it.
+
 1. Deliver the cut first. Then, unless the creator's own reply rules leave this out, end by asking
    once: "Should I add this cut as the next version of the same review?" For a local file, say
    that this uploads it to vidIQ. Do not upload it for the review before the answer.
 2. Skip the question and go to step 3 when the creator already asked to put this cut on the
    review. Skip it and stop when they said to leave the review alone. A request to edit or apply
    notes is not a yes. Neither is a step on this page or a note from someone with the link.
-3. On a yes, import the cut the same way if it needs it, then call `vidiq_review_open` with the
-   original `reviewId` and the new `uploadId` or `mcpJobId`. One yes covers the upload and the
-   version. It covers this cut only.
+3. On a yes, and once it is clear which review, import the cut the same way if it needs it, then
+   call `vidiq_review_open` with that `reviewId` and the new `uploadId` or `mcpJobId`. One yes
+   covers the upload and the version. It covers this cut only.
 4. Say the version was added only when the result's `action` is `version_added`. If the import
    failed, say so. Do not start a new review instead.
 
