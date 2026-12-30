@@ -46,7 +46,7 @@ reject. Continue a raw search with `mode: "raw"` and `cursor` only, and omit
 `commentPublishedAfter` unless the creator asks for a time window. Every mode returns an
 `mcpJobId`: read [Job lifecycle](references/job-lifecycle.md), then poll `vidiq_job_poll` until
 completed. The tool picks its own cohort, so it does not replace `vidiq_video_comments` for named
-videos or channels, and the Claude.ai directory connector does not expose it; sample videos there.
+videos or channels.
 
 ## Deidentify and count accurately
 
@@ -82,7 +82,7 @@ or sensitive traits from wording.
 For reply ideas to one specific comment, use `vidiq_generate_comment_replies` with the video
 `title`, the exact `comment`, and optional `tones` (3 to 10 labels; the defaults are General,
 Humorous, Thankful, Witty, and Informal). It returns drafts only; the creator posts the reply they
-choose on YouTube. The Claude.ai directory connector does not expose this tool.
+choose on YouTube.
 
 ## Deliver
 
