@@ -25,12 +25,11 @@ videos, research a whole niche, or draft replies, as the request requires.
    asserting a recurring pattern. Inspect thumbnails only
    if visual context changes source selection; missing image access does not invalidate comment
    analysis. Fetch independent samples in parallel within scope.
-4. Start `vidiq_video_comments` with `videoId`, explicit `order`, and singular `maxResult`
-   (1–100 threads per page). Report the sample cap and selection bias. Count actual returned
-   replies; `replyCount` is not the number inspected. When the live tool returns `nextPageToken`,
-   continue within the sample limit using `pageToken` and the same source, `order`, and
-   `minLikes`. Like filtering can leave a page short or empty while more pages remain.
-   Filter dates locally; undated comments have unknown recency.
+4. Sample comments using `vidiq_video_comments`. Prefer recent comments when assessing
+   current audience sentiment. Report the sample size and explain how selection may skew
+   the results. Count only replies you inspected. Stay within the sample limit, and remember
+   that a short or empty filtered page can still have more results. For date-specific
+   requests, check timestamps and treat undated comments as having unknown recency.
 5. Use representative `vidiq_video_transcript` results only when useful; `transcription` is
    untimed creator language, not viewer evidence.
 
