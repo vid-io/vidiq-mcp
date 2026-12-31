@@ -61,7 +61,7 @@ Run only the requested check:
    intended account without claiming token expiry. When the creator asks to connect
    YouTube or the requested task requires a missing connection, call `vidiq_connect_youtube_channel`, show
    its widget, wait for the creator to finish, then resume any pending task. The connection
-   and authorization tools are free and are not exposed by the Claude.ai directory connector.
+   and authorization tools are free.
 4. Resolve the intended channel only before channel-specific work. If several IDs are returned,
    use the user's explicit selection; do not pick the first or largest. Enrich titles with
    `vidiq_get_channels_by_ids` only when needed. A channel outside the authorized
