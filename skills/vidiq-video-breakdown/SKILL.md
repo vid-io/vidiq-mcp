@@ -33,9 +33,9 @@ private analytics are neither required nor assumed.
 - **Content:** `vidiq_video_transcript` returns untimed `transcription`; use it for the hook,
   promise, structure, and payoff. Read [Discovery evidence](references/discovery-evidence.md) before
   claiming a pattern from the transcript or from similar videos.
-- **Audience response:** sample `vidiq_video_comments` with explicit `order` and singular
-  `maxResult`. Summarize themes with paraphrases; never reproduce usernames or full comments. Hand a
-  deeper language bank to `vidiq-comment-insights`.
+- **Audience response:** Sample comments using `vidiq_video_comments`. Prefer recent comments
+  when assessing current audience sentiment. Paraphrase themes without reproducing usernames
+  or full comments. Use `vidiq-comment-insights` for deeper analysis of viewer language.
 - **Independent executions:** `vidiq_similar_videos` with the live `matchOn` and
   `excludeSeedChannel: true` shows whether the premise works for other channels; inspect
   `signalsUsed`, `signalsFailed`, and `matchedBy` first.
