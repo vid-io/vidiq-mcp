@@ -49,6 +49,18 @@ A YouTube destination has no switch that forces Shorts classification. For a Sho
 check the source's format and current eligibility; identify uncertainty rather than promising
 that any uploaded clip will appear as a Short.
 
+## YouTube altered or synthetic content
+
+Check that the YouTube destination in the social draft tool supports `containsSyntheticMedia`.
+Use the creator's answer about realistic altered or synthetic content. Set it to `true` for yes
+or `false` for no. Leave it out if the creator hasn't answered. An Instagram or TikTok AI label
+doesn't answer the YouTube question.
+
+To edit a saved YouTube draft, omit the field to keep its value or send `null` to clear it.
+Show the saved answer with the title, privacy and timing before asking for approval. If the
+tool lacks a requested setting or the saved answer differs from the creator's choice, stop
+before publishing or scheduling. After a change, show the updated draft for fresh approval.
+
 ## Instagram Trial Reels and AI labels
 
 Check the current Instagram destination schema. Use the social draft tools for all new Reels,
